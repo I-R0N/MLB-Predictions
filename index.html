@@ -82,8 +82,9 @@
     notice.textContent = STATUS_TEXT[s.status] ? s.name + STATUS_TEXT[s.status] : "";
     main.innerHTML = "";
 
-    // A sport that has never published has no page yet.
-    fetch(s.page, {method: "HEAD", cache: "no-store"}).then(function (r) {
+    // A sport that has never published has no page yet. (GET, not HEAD:
+    // raw.githack.com does not answer HEAD requests.)
+    fetch(s.page, {cache: "no-store"}).then(function (r) {
       if (!r.ok) throw new Error(r.status);
       var f = document.createElement("iframe");
       f.title = s.name + " predictions";
