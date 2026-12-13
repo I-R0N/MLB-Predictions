@@ -1,0 +1,9 @@
+{
+  "_comment": "Tabs on index.html, in this order. status: active, paused (until next season) or off. page: the report published beside index.html.",
+  "sports": [
+    {"id": "cbb", "name": "College basketball", "short": "CBB", "page": "cbb.html", "status": "active"},
+    {"id": "mlb", "name": "MLB", "short": "MLB", "page": "mlb.html", "status": "paused"},
+    {"id": "nba", "name": "NBA", "short": "NBA", "page": "nba.html", "status": "off"},
+    {"id": "nfl", "name": "NFL", "short": "NFL", "page": "nfl.html", "status": "off"}
+  ]
+}
