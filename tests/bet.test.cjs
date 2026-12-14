@@ -38,8 +38,12 @@ test('Iowa State does not match Iowa', () => {
   assert.equal(B.matchPick(pick('Iowa State Cyclones', 'Western Illinois Leathernecks', '2026-12-14T23:00Z'), events), null);
 });
 
-test('a game on another day does not match', () => {
-  assert.equal(B.matchPick(pick('Washington Huskies', 'UCLA Bruins', '2026-12-20T01:00Z'), events), null);
+test('a game two days away does not match; the closest start wins', () => {
+  const later = { ...events[0], startTime: '2026-12-15T01:00:00Z', markets: [{ ...events[0].markets[0], slug: 'later' }] };
+  assert.equal(B.matchPick(pick('Washington Huskies', 'UCLA Bruins', '2026-12-15T00:00Z'), [events[0], later]).market.slug, 'later');
+});
+test('a game far off does not match', () => {
+  assert.equal(B.matchPick(pick('Washington Huskies', 'UCLA Bruins', '2026-12-16T01:00Z'), events), null);
 });
 
 test('buying the long team costs the ask; the short team costs 1 - bid, priced on the long side', () => {

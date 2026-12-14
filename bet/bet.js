@@ -105,13 +105,17 @@
   }
 
   // Find the Polymarket US event and moneyline market for one pick.
-  // Returns null unless both teams fit and the start times are within 12 h.
+  // Returns null unless both teams fit and the start times are within 36 h.
+  // (Wide on purpose: in Dec 2026 the CBB report's game days ran a day
+  // behind Polymarket US's. Two teams rarely meet twice in 36 hours, and
+  // the closest start time wins.)
   function matchPick(pick, events) {
     var best = null;
     var start = pick.start_time ? Date.parse(pick.start_time) : NaN;
     (events || []).forEach(function (ev) {
       var es = eventStart(ev);
-      if (isFinite(start) && es != null && Math.abs(es - start) > 12 * 3600e3) return;
+      var gap = isFinite(start) && es != null ? Math.abs(es - start) : 0;
+      if (gap > 36 * 3600e3) return;
       var teams = eventTeams(ev);
       var home = null, away = null, hs = 0, as = 0;
       teams.forEach(function (t) {
@@ -125,7 +129,8 @@
       })[0];
       if (!market) return;
       var score = hs + as;
-      if (!best || score > best.score) best = {event: ev, market: market, home: home, away: away, score: score};
+      if (!best || score > best.score || (score === best.score && gap < best.gap))
+        best = {event: ev, market: market, home: home, away: away, score: score, gap: gap};
     });
     return best;
   }
