@@ -1,0 +1,466 @@
+/*
+ * Polymarket US prices and tap-to-bet for the predictions page.
+ *
+ * What this does
+ *   - Reads the model's picks for the open sport from picks/<sport>.json.
+ *   - Reads public Polymarket US market data (no key needed) and shows the
+ *     price of each pick beside the model's probability.
+ *   - With betting turned on in sports.json AND API keys entered on this
+ *     device, each pick gets a Bet button. A bet takes two taps: Bet opens a
+ *     summary, Place bet sends one limit order. Nothing is ever sent without
+ *     that second tap; there is no automatic or scheduled betting here.
+ *
+ * Keys
+ *   - The Key ID and Secret are typed in on the device and kept in this
+ *     page's memory only. They are never written to this repo, sent anywhere
+ *     but api.polymarket.us, or saved unless "Keep on this device" is ticked,
+ *     which is refused on shared hosts such as raw.githack.com, where pages
+ *     from every other GitHub repo share the same browser storage.
+ *   - Orders are signed in the browser with Ed25519 (Web Crypto), as the
+ *     Polymarket US authentication docs describe: sign
+ *     timestamp + METHOD + path with the secret's 32-byte seed.
+ */
+(function (root) {
+  "use strict";
+
+  var GATEWAY = "https://gateway.polymarket.us";
+  var API = "https://api.polymarket.us";
+  var SHARED_HOSTS = ["raw.githack.com", "rawcdn.githack.com", "raw.githubusercontent.com"];
+  var STORE_KEY = "pmus-keys-v1";
+
+  // ── Pure helpers (tested in tests/bet.test.cjs) ─────────────────────────
+
+  function esc(x) {
+    return String(x == null ? "" : x).replace(/[&<>"']/g, function (c) {
+      return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c];
+    });
+  }
+
+  function norm(s) {
+    return String(s || "").toLowerCase()
+      .replace(/&/g, " and ").replace(/\bst\.?\b/g, "state")
+      .replace(/[^a-z0-9]+/g, " ").trim();
+  }
+
+  function num(a) {
+    if (a == null) return null;
+    var v = typeof a === "object" ? a.value : a;
+    var n = parseFloat(v);
+    return isFinite(n) ? n : null;
+  }
+
+  // Names a Polymarket US team can go by: "UCLA Bruins", "UCLA", "Bruins".
+  function teamNames(t) {
+    if (!t) return [];
+    var out = [];
+    [t.name, t.safeName].forEach(function (n) {
+      if (!n) return;
+      if (t.alias) out.push(norm(n + " " + t.alias));
+      out.push(norm(n));
+    });
+    return out.filter(Boolean);
+  }
+
+  // How well a model team name (ESPN display name, e.g. "UCLA Bruins")
+  // fits a Polymarket US team: 2 = full name with nickname, 1 = school name
+  // followed by a nickname, 0 = no fit.
+  function teamScore(modelName, t) {
+    var m = norm(modelName);
+    if (!m || !t) return 0;
+    var names = teamNames(t);
+    if (t.alias && names[0] === m) return 2;
+    for (var i = 0; i < names.length; i++) {
+      if (m === names[i]) return 2;
+    }
+    var school = norm(t.name);
+    if (school && m.indexOf(school + " ") === 0) {
+      // "Iowa State Cyclones" must not match "Iowa": the rest has to be the
+      // nickname when the nickname is known.
+      var rest = m.slice(school.length + 1);
+      if (!t.alias || norm(t.alias) === rest) return 1;
+    }
+    return 0;
+  }
+
+  function eventTeams(ev) {
+    var byId = {};
+    (ev.teams || []).forEach(function (t) { byId[t.id] = t; });
+    (ev.markets || []).forEach(function (m) {
+      (m.marketSides || []).forEach(function (s) {
+        if (s.team && s.team.id != null) byId[s.team.id] = Object.assign({}, byId[s.team.id] || {}, s.team);
+      });
+    });
+    return Object.keys(byId).map(function (k) { return byId[k]; });
+  }
+
+  function eventStart(ev) {
+    var t = ev.startTime || ev.startDate || (ev.markets && ev.markets[0] && ev.markets[0].gameStartTime);
+    var d = t ? Date.parse(t) : NaN;
+    return isFinite(d) ? d : null;
+  }
+
+  function isMoneyline(m) {
+    var t = String(m.sportsMarketType || m.marketType || "").toLowerCase();
+    return t.indexOf("moneyline") >= 0 || /full_game_winner|game_winner$/.test(t);
+  }
+
+  // Find the Polymarket US event and moneyline market for one pick.
+  // Returns null unless both teams fit and the start times are within 12 h.
+  function matchPick(pick, events) {
+    var best = null;
+    var start = pick.start_time ? Date.parse(pick.start_time) : NaN;
+    (events || []).forEach(function (ev) {
+      var es = eventStart(ev);
+      if (isFinite(start) && es != null && Math.abs(es - start) > 12 * 3600e3) return;
+      var teams = eventTeams(ev);
+      var home = null, away = null, hs = 0, as = 0;
+      teams.forEach(function (t) {
+        var h = teamScore(pick.home.name, t), a = teamScore(pick.away.name, t);
+        if (h > hs) { hs = h; home = t; }
+        if (a > as) { as = a; away = t; }
+      });
+      if (!home || !away || home.id === away.id) return;
+      var market = (ev.markets || []).filter(function (m) {
+        return isMoneyline(m) && (m.marketSides || []).some(function (s) { return s.teamId === home.id || (s.team && s.team.id === home.id); });
+      })[0];
+      if (!market) return;
+      var score = hs + as;
+      if (!best || score > best.score) best = {event: ev, market: market, home: home, away: away, score: score};
+    });
+    return best;
+  }
+
+  // The order for buying the picked team, and what one contract costs.
+  // Polymarket US quotes every market on its long side: buying the long team
+  // costs the best ask; buying the short team costs 1 minus the best bid, and
+  // its order price is still written as the long price (docs: "price.value
+  // always represents the long side's price").
+  function sideQuote(market, teamId, bbo) {
+    var side = (market.marketSides || []).filter(function (s) {
+      return s.teamId === teamId || (s.team && s.team.id === teamId);
+    })[0];
+    if (!side) return null;
+    var bid = num(bbo ? bbo.bestBid : market.bestBidQuote);
+    var ask = num(bbo ? bbo.bestAsk : market.bestAskQuote);
+    if (side.long) {
+      return {intent: "ORDER_INTENT_BUY_LONG", cost: ask, longPrice: ask, tradable: side.tradable !== false};
+    }
+    return {
+      intent: "ORDER_INTENT_BUY_SHORT",
+      cost: bid == null ? null : round(1 - bid, 4),
+      longPrice: bid,
+      tradable: side.tradable !== false
+    };
+  }
+
+  function round(x, d) { var p = Math.pow(10, d); return Math.round(x * p) / p; }
+
+  function tickDecimals(market) {
+    var t = num(market.orderPriceMinTickSize) || 0.01;
+    var s = String(t);
+    return s.indexOf(".") < 0 ? 0 : s.split(".")[1].length;
+  }
+
+  // Whole contracts that fit in the amount, and what they cost at most.
+  function sizeBet(amountUsd, cost, market) {
+    if (!(amountUsd > 0) || !(cost > 0) || cost >= 1) return null;
+    var min = num(market && market.minimumTradeQty) || 1;
+    var qty = Math.floor(amountUsd / cost + 1e-9);
+    if (qty < min) return null;
+    return {quantity: qty, maxCost: round(qty * cost, 2), payout: qty};
+  }
+
+  function buildOrder(market, quote, quantity) {
+    return {
+      marketSlug: market.slug,
+      type: "ORDER_TYPE_LIMIT",
+      intent: quote.intent,
+      price: {value: quote.longPrice.toFixed(tickDecimals(market)), currency: "USD"},
+      quantity: quantity,
+      // Fill now at this price or better, or not at all: no order is left
+      // resting on the book after the tap.
+      tif: "TIME_IN_FORCE_IMMEDIATE_OR_CANCEL",
+      manualOrderIndicator: "MANUAL_ORDER_INDICATOR_MANUAL"
+    };
+  }
+
+  // PKCS#8 wrapper for a 32-byte Ed25519 seed (RFC 8410).
+  function pkcs8FromSecret(secretB64) {
+    var raw = b64decode(String(secretB64 || "").trim());
+    if (raw.length !== 32 && raw.length !== 64) throw new Error("The Secret Key doesn't look right. It should be the Base64 text shown once when you made the key.");
+    var seed = raw.slice(0, 32);
+    var head = [0x30, 0x2e, 0x02, 0x01, 0x00, 0x30, 0x05, 0x06, 0x03, 0x2b, 0x65, 0x70, 0x04, 0x22, 0x04, 0x20];
+    var out = new Uint8Array(48);
+    out.set(head, 0); out.set(seed, 16);
+    return out;
+  }
+
+  function b64decode(s) {
+    var bin = typeof atob === "function" ? atob(s) : Buffer.from(s, "base64").toString("binary");
+    var u = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+    return u;
+  }
+
+  function b64encode(u8) {
+    var s = "";
+    for (var i = 0; i < u8.length; i++) s += String.fromCharCode(u8[i]);
+    return typeof btoa === "function" ? btoa(s) : Buffer.from(s, "binary").toString("base64");
+  }
+
+  function signingMessage(ts, method, path) { return String(ts) + method.toUpperCase() + path; }
+
+  var api = {esc: esc, norm: norm, teamScore: teamScore, matchPick: matchPick, sideQuote: sideQuote,
+    sizeBet: sizeBet, buildOrder: buildOrder, pkcs8FromSecret: pkcs8FromSecret, b64encode: b64encode,
+    signingMessage: signingMessage, isSharedHost: function (h) { return SHARED_HOSTS.indexOf(h) >= 0; }};
+  root.PMUSBet = api;
+  if (typeof module !== "undefined") module.exports = api;
+  if (typeof document === "undefined") return;
+
+  // ── Browser part ─────────────────────────────────────────────────────────
+
+  var keys = null;          // {id, secret} in memory only
+  var cryptoKey = null;
+  var config = {};          // from sports.json: live_betting, bet_amount_usd
+  var panel, list, status;
+
+  function loadKeys() {
+    try {
+      var s = localStorage.getItem(STORE_KEY);
+      if (s && !api.isSharedHost(location.hostname)) keys = JSON.parse(s);
+      else if (s) localStorage.removeItem(STORE_KEY);
+    } catch (e) { /* storage off */ }
+  }
+
+  async function signer() {
+    if (cryptoKey) return cryptoKey;
+    cryptoKey = await crypto.subtle.importKey("pkcs8", pkcs8FromSecret(keys.secret), {name: "Ed25519"}, false, ["sign"]);
+    return cryptoKey;
+  }
+
+  async function authed(method, path, body, idem) {
+    var ts = Date.now();
+    var sig = new Uint8Array(await crypto.subtle.sign({name: "Ed25519"}, await signer(),
+      new TextEncoder().encode(signingMessage(ts, method, path))));
+    var h = {"X-PM-Access-Key": keys.id, "X-PM-Timestamp": String(ts), "X-PM-Signature": b64encode(sig)};
+    if (body) h["Content-Type"] = "application/json";
+    if (idem) h["Idempotency-Key"] = idem;
+    return fetch(API + path, {method: method, headers: h, body: body ? JSON.stringify(body) : undefined,
+      cache: "no-store", referrerPolicy: "no-referrer"});
+  }
+
+  async function getJSON(url) {
+    var r = await fetch(url, {cache: "no-store", referrerPolicy: "no-referrer"});
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    return r.json();
+  }
+
+  async function leagueEvents(league) {
+    var all = [];
+    for (var off = 0; off < 400; off += 100) {
+      var d = await getJSON(GATEWAY + "/v2/leagues/" + encodeURIComponent(league) + "/events?limit=100&offset=" + off);
+      var evs = d.events || [];
+      all = all.concat(evs);
+      if (evs.length < 100) break;
+    }
+    return all;
+  }
+
+  function cents(x) { return x == null ? "–" : Math.round(x * 100) + "¢"; }
+  function pct(x) { return x == null ? "–" : Math.round(x * 100) + "%"; }
+  function money(x) { return "$" + Number(x).toFixed(2); }
+
+  function setStatus(t) { status.textContent = t || ""; }
+
+  async function show(sport) {
+    panel.hidden = !sport || !sport.polymarket_league;
+    list.innerHTML = "";
+    if (panel.hidden) return;
+    setStatus("Loading " + sport.short + " picks and Polymarket US prices…");
+    var picks, events;
+    try {
+      picks = await getJSON("picks/" + sport.id + ".json");
+    } catch (e) {
+      setStatus("No " + sport.name + " picks file yet. It appears after the next model run.");
+      return;
+    }
+    try {
+      events = await leagueEvents(sport.polymarket_league);
+    } catch (e) {
+      setStatus("Couldn't load Polymarket US prices (" + e.message + ").");
+      return;
+    }
+    var games = (picks.games || []).filter(function (g) { return !g.start_time || Date.parse(g.start_time) > Date.now() - 3 * 3600e3; });
+    var rows = games.map(function (g) {
+      var m = matchPick(g, events);
+      var team = g[g.pick];
+      var r = {g: g, m: m, team: team, q: null};
+      if (m) r.q = sideQuote(m.market, (g.pick === "home" ? m.home : m.away).id);
+      return r;
+    });
+    var matched = rows.filter(function (r) { return r.m; }).length;
+    setStatus(matched + " of " + games.length + " picks have a Polymarket US market. Prices as of " +
+      new Date().toLocaleTimeString([], {hour: "numeric", minute: "2-digit"}) + "." +
+      (config.live_betting ? (keys ? "" : " Connect your API key to bet.") : " Betting is off."));
+    rows.forEach(function (r) { list.appendChild(rowEl(r, sport)); });
+  }
+
+  function rowEl(r, sport) {
+    var g = r.g;
+    var li = document.createElement("li");
+    var edge = r.q && r.q.cost != null ? g.pick_prob - r.q.cost : null;
+    var when = g.start_time ? new Date(g.start_time).toLocaleString([], {weekday: "short", hour: "numeric", minute: "2-digit"}) : "";
+    li.innerHTML =
+      '<div class="pm-game"><span class="pm-when">' + esc(when) + '</span> ' +
+      esc(g.away.name) + ' <span class="pm-at">@</span> ' + esc(g.home.name) + '</div>' +
+      '<div class="pm-pick">Pick: <strong>' + esc(r.team.name) + '</strong> · model ' + pct(g.pick_prob) +
+      (r.m ? ' · price ' + cents(r.q && r.q.cost) + (edge == null ? "" : ' · <span class="' + (edge > 0 ? "pm-pos" : "pm-neg") + '">edge ' + (edge > 0 ? "+" : "") + Math.round(edge * 100) + ' pts</span>') : ' · <span class="pm-dim">no Polymarket US market found</span>') +
+      '</div>';
+    if (r.m && r.q && r.q.cost != null && r.q.tradable) {
+      var b = document.createElement("button");
+      b.className = "pm-bet";
+      b.textContent = "Bet";
+      b.disabled = !config.live_betting || !keys;
+      b.title = !config.live_betting ? "Betting is off in sports.json" : (!keys ? "Connect your Polymarket US API key first" : "");
+      b.addEventListener("click", function () { openConfirm(r, b); });
+      li.appendChild(b);
+    }
+    return li;
+  }
+
+  // ── Confirm sheet: the only place an order is sent ──────────────────────
+  var sheet;
+  function openConfirm(r, btn) {
+    if (!config.live_betting || !keys) return;
+    var amount = Number(config.bet_amount_usd) || 5;
+    sheet.innerHTML =
+      '<form method="dialog" class="pm-sheet">' +
+      '<h2>Bet on ' + esc(r.team.name) + ' to win?</h2>' +
+      '<p>' + esc(r.g.away.name) + ' @ ' + esc(r.g.home.name) + '</p>' +
+      '<label>Amount (USD) <input name="amt" type="number" min="1" step="1" value="' + esc(amount) + '"></label>' +
+      '<p class="pm-sum"></p>' +
+      '<p class="pm-dim">One limit order on Polymarket US that fills now at this price or better, or is cancelled. Nothing is sent until you press Place bet.</p>' +
+      '<div class="pm-actions"><button value="cancel">Cancel</button> <button value="go" class="pm-go">Place bet</button></div>' +
+      '<p class="pm-result" role="status"></p></form>';
+    var form = sheet.querySelector("form"), sum = sheet.querySelector(".pm-sum"), go = sheet.querySelector(".pm-go"), out = sheet.querySelector(".pm-result");
+    function refresh() {
+      var s = sizeBet(Number(form.amt.value), r.q.cost, r.m.market);
+      go.disabled = !s;
+      sum.textContent = s ? s.quantity + " contracts at " + cents(r.q.cost) + " each: costs up to " + money(s.maxCost) +
+        ", pays " + money(s.payout) + " if " + r.team.name + " wins." : "That amount buys less than one contract.";
+      return s;
+    }
+    form.amt.addEventListener("input", refresh);
+    refresh();
+    go.addEventListener("click", async function (e) {
+      e.preventDefault();
+      var s = refresh();
+      if (!s) return;
+      go.disabled = true;
+      out.textContent = "Checking the price…";
+      try {
+        // Re-read the price; stop if it moved against the summary shown.
+        var bbo = (await getJSON(GATEWAY + "/v1/markets/" + encodeURIComponent(r.m.market.slug) + "/bbo")).marketData;
+        var q = sideQuote(r.m.market, (r.g.pick === "home" ? r.m.home : r.m.away).id, bbo);
+        if (!q || q.cost == null || q.cost > r.q.cost + 1e-9) {
+          out.textContent = "The price moved to " + cents(q && q.cost) + ". Nothing was sent. Close this and tap Bet again to see the new price.";
+          return;
+        }
+        out.textContent = "Sending…";
+        var order = buildOrder(r.m.market, r.q, s.quantity);
+        var idem = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random());
+        var res = await authed("POST", "/v1/orders", order, idem);
+        var body = await res.json().catch(function () { return {}; });
+        if (!res.ok) {
+          out.textContent = "Polymarket US refused the order (" + res.status + "): " + (body.message || body.error || "no reason given") + ".";
+          go.disabled = false;
+          return;
+        }
+        btn.disabled = true; btn.textContent = "Sent";
+        out.textContent = "Order sent (id " + (body.id || "?") + "). Check the Polymarket US app for whether it filled.";
+      } catch (err) {
+        // Never retry a POST automatically: a lost reply may still be an order.
+        out.textContent = "Couldn't confirm the order (" + err.message + "). Check the Polymarket US app before trying again.";
+      }
+    });
+    sheet.showModal();
+  }
+
+  // ── Key entry ───────────────────────────────────────────────────────────
+  function openKeys() {
+    var shared = api.isSharedHost(location.hostname);
+    sheet.innerHTML =
+      '<form method="dialog" class="pm-sheet">' +
+      '<h2>Polymarket US API key</h2>' +
+      '<p class="pm-dim">Make a key at polymarket.us/developer. It stays on this device and goes only to api.polymarket.us.</p>' +
+      '<label>Key ID <input name="id" autocomplete="off" spellcheck="false"></label>' +
+      '<label>Secret Key <input name="secret" type="password" autocomplete="off" spellcheck="false"></label>' +
+      '<label class="pm-check"><input name="keep" type="checkbox"' + (shared ? " disabled" : "") + '> Keep on this device</label>' +
+      (shared ? '<p class="pm-dim">Saving is off here: raw.githack.com serves every GitHub repo from one address, so any page on it could read what this page saves. The key lasts until you close this tab.</p>' : "") +
+      '<div class="pm-actions"><button value="cancel">Cancel</button> <button value="ok" class="pm-go">Use key</button>' +
+      (keys ? ' <button value="forget">Forget key</button>' : "") + '</div><p class="pm-result" role="status"></p></form>';
+    var form = sheet.querySelector("form");
+    form.addEventListener("submit", async function (e) {
+      var v = e.submitter && e.submitter.value;
+      if (v === "forget") { keys = null; cryptoKey = null; try { localStorage.removeItem(STORE_KEY); } catch (x) {} refreshAll(); return; }
+      if (v !== "ok") return;
+      e.preventDefault();
+      var out = form.querySelector(".pm-result");
+      var k = {id: form.id.value.trim(), secret: form.secret.value.trim()};
+      try { pkcs8FromSecret(k.secret); } catch (x) { out.textContent = x.message; return; }
+      keys = k; cryptoKey = null;
+      out.textContent = "Checking the key…";
+      try {
+        var r = await authed("GET", "/v1/orders/open");
+        if (!r.ok) throw new Error("Polymarket US answered " + r.status);
+        if (form.keep.checked && !shared) localStorage.setItem(STORE_KEY, JSON.stringify(keys));
+        sheet.close(); refreshAll();
+      } catch (x) {
+        keys = null; cryptoKey = null;
+        out.textContent = "The key didn't work: " + x.message + ".";
+      }
+    });
+    sheet.showModal();
+  }
+
+  async function probe() {
+    var out = document.createElement("p");
+    out.className = "pm-probe";
+    panel.appendChild(out);
+    var res = [];
+    try { await getJSON(GATEWAY + "/v2/leagues"); res.push("market data: reachable"); }
+    catch (e) { res.push("market data: blocked (" + e.message + ")"); }
+    try {
+      var r = await fetch(API + "/v1/orders/open", {headers: {"X-PM-Access-Key": "probe", "X-PM-Timestamp": String(Date.now()), "X-PM-Signature": "probe"}, cache: "no-store", referrerPolicy: "no-referrer"});
+      res.push("order API: reachable from the browser (answered " + r.status + " to a request with no valid key)");
+    } catch (e) { res.push("order API: blocked by the browser (" + e.message + ")"); }
+    out.textContent = "Connection check: " + res.join("; ") + ".";
+  }
+
+  var current = null;
+  function refreshAll() {
+    document.getElementById("pm-connect").textContent = keys ? "API key connected" : "Connect API key";
+    show(current);
+  }
+
+  root.PMUSBet.init = function (cfg, panelEl) {
+    config = cfg || {};
+    panel = panelEl;
+    panel.innerHTML =
+      '<details open><summary>Polymarket US <span class="pm-dim">· prices for these picks</span></summary>' +
+      '<div class="pm-bar"><span class="pm-status"></span> <button id="pm-connect" type="button"></button> <button id="pm-reload" type="button">Refresh prices</button></div>' +
+      '<ul class="pm-list"></ul></details><dialog class="pm-dialog"></dialog>';
+    list = panel.querySelector(".pm-list");
+    status = panel.querySelector(".pm-status");
+    sheet = panel.querySelector("dialog");
+    loadKeys();
+    document.getElementById("pm-connect").addEventListener("click", openKeys);
+    document.getElementById("pm-reload").addEventListener("click", function () { show(current); });
+    if (!config.live_betting) document.getElementById("pm-connect").hidden = true;
+    refreshAll();
+    // index.html?pmprobe=1 checks, with no key, whether this browser may call
+    // the order API from this page (a cross-origin check). Sends no order.
+    if (/[?&]pmprobe=1/.test(location.search)) probe();
+  };
+  root.PMUSBet.showSport = function (sport) { current = sport; show(sport); };
+})(typeof window === "undefined" ? globalThis : window);

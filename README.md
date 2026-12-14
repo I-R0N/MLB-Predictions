@@ -20,6 +20,26 @@ with its id, for example `index.html#cbb`.
 To add a sport, publish its report here as `<id>.html` and add an entry to
 `sports.json`. To pause or turn one off, change its `status` there.
 
+## Polymarket US prices and bets
+
+Each sport's tab shows a Polymarket US panel above its report: every pick
+from `picks/<id>.json` (written by that sport's model run) beside the
+Polymarket US price for the picked team, read from Polymarket US's public
+market data. `polymarket_league` in `sports.json` names the league.
+
+Betting is off until `live_betting` in `sports.json` is `true`. Then each
+pick gets a Bet button, which works only after a Polymarket US API key is
+typed in on that device (Connect API key). A bet takes two taps: Bet shows
+the team, price, contracts and most it can cost; Place bet sends one
+fill-now-or-cancel limit order, after re-reading the price and stopping if
+it moved. Nothing is placed automatically, and orders are never retried.
+
+The key never goes in this repo. It stays in the open tab, signed requests
+go only to `api.polymarket.us`, and "Keep on this device" is refused on
+raw.githack.com, where every GitHub repo's pages share browser storage.
+Revoke a key at polymarket.us/developer if a device is lost. Code:
+`bet/bet.js`; tests: `node --test tests/bet.test.cjs`.
+
 ## Disclaimer
 
 These predictions are for informational and entertainment purposes only. They do not constitute financial or betting advice.

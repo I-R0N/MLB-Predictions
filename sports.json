@@ -1,9 +1,12 @@
 {
-  "_comment": "Tabs on index.html, in this order. status: active, paused (until next season) or off. page: the report published beside index.html.",
+  "_comment": "Tabs on index.html, in this order. status: active, paused (until next season) or off. page: the report published beside index.html. polymarket_league: the Polymarket US league whose prices show beside that sport's picks (picks/<id>.json).",
+  "_betting": "live_betting true shows working Bet buttons: each bet takes two taps on the device and a Polymarket US API key typed in there. bet_amount_usd is the amount the bet sheet starts with.",
+  "live_betting": false,
+  "bet_amount_usd": 5,
   "sports": [
-    {"id": "cbb", "name": "College basketball", "short": "CBB", "page": "cbb.html", "status": "active"},
-    {"id": "mlb", "name": "MLB", "short": "MLB", "page": "mlb.html", "status": "paused"},
-    {"id": "nba", "name": "NBA", "short": "NBA", "page": "nba.html", "status": "off"},
-    {"id": "nfl", "name": "NFL", "short": "NFL", "page": "nfl.html", "status": "off"}
+    {"id": "cbb", "name": "College basketball", "short": "CBB", "page": "cbb.html", "status": "active", "polymarket_league": "cbb"},
+    {"id": "mlb", "name": "MLB", "short": "MLB", "page": "mlb.html", "status": "paused", "polymarket_league": "mlb"},
+    {"id": "nba", "name": "NBA", "short": "NBA", "page": "nba.html", "status": "off", "polymarket_league": "nba"},
+    {"id": "nfl", "name": "NFL", "short": "NFL", "page": "nfl.html", "status": "off", "polymarket_league": "nfl"}
   ]
 }
