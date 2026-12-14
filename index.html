@@ -43,6 +43,34 @@
   main { flex: 1; display: flex; min-height: 0; }
   iframe { flex: 1; width: 100%; border: 0; background: var(--bg); }
   .empty { margin: auto; padding: 40px 16px; text-align: center; color: var(--text-dim); }
+  /* Polymarket US panel (bet/bet.js) */
+  #pm { border-bottom: 1px solid var(--border); background: var(--card-bg); font-size: 14px; }
+  #pm details { padding: 6px 16px; }
+  #pm summary { cursor: pointer; font-weight: 600; padding: 4px 0; }
+  .pm-dim { color: var(--text-dim); font-weight: 400; }
+  .pm-bar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 4px 0 6px; color: var(--text-dim); font-size: 13px; }
+  .pm-bar .pm-status { flex: 1 1 260px; }
+  #pm button, .pm-sheet button { background: none; color: var(--text); border: 1px solid var(--border); border-radius: 999px; padding: 5px 12px; font: inherit; cursor: pointer; }
+  #pm button:disabled, .pm-sheet button:disabled { opacity: .45; cursor: not-allowed; }
+  .pm-list { list-style: none; margin: 0; padding: 0; max-height: 34vh; overflow: auto; }
+  .pm-list li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; padding: 7px 0; border-top: 1px solid var(--border); }
+  .pm-list li > div { flex: 1 1 100%; }
+  .pm-list li .pm-game { flex: 1 1 100%; }
+  .pm-list li .pm-pick { flex: 1 1 auto; color: var(--text-dim); }
+  .pm-pick strong { color: var(--text); }
+  .pm-when { color: var(--text-dim); font-size: 12px; }
+  .pm-at { color: var(--text-dim); }
+  .pm-pos { color: var(--green); } .pm-neg { color: var(--orange); }
+  #pm .pm-bet { border-color: var(--accent); color: var(--accent); }
+  .pm-probe { margin: 0; padding: 0 16px 8px; color: var(--text-dim); font-size: 13px; }
+  .pm-dialog { background: var(--card-bg); color: var(--text); border: 1px solid var(--border); border-radius: 12px; max-width: 420px; width: calc(100% - 32px); }
+  .pm-dialog::backdrop { background: rgba(0,0,0,.6); }
+  .pm-sheet h2 { font-size: 17px; margin: 0 0 6px; }
+  .pm-sheet label { display: block; margin: 10px 0; }
+  .pm-sheet input:not([type=checkbox]) { display: block; width: 100%; margin-top: 4px; padding: 8px; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 8px; font: inherit; }
+  .pm-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 12px; }
+  .pm-sheet .pm-go { border-color: var(--accent); color: var(--accent); }
+  .pm-result:empty { display: none; }
 </style>
 </head>
 <body>
@@ -51,8 +79,10 @@
   <nav id="tabs" aria-label="Sport"></nav>
 </header>
 <div class="notice" id="notice"></div>
+<section id="pm" hidden aria-label="Polymarket US"></section>
 <main id="main"></main>
 
+<script src="bet/bet.js"></script>
 <script>
 // One page for every sport. The list of sports, their order and whether
 // each is running come from sports.json beside this file; each sport's own
@@ -81,6 +111,7 @@
     document.title = s.name + " predictions";
     notice.textContent = STATUS_TEXT[s.status] ? s.name + STATUS_TEXT[s.status] : "";
     main.innerHTML = "";
+    if (window.PMUSBet && PMUSBet.showSport) PMUSBet.showSport(s);
 
     // A sport that has never published has no page yet. (GET, not HEAD:
     // raw.githack.com does not answer HEAD requests.)
@@ -105,8 +136,11 @@
     });
   }
 
-  function build(list) {
+  function build(list, cfg) {
     sports = list;
+    // Polymarket US prices and Bet buttons (bet/bet.js). Betting stays off
+    // until sports.json says "live_betting": true.
+    if (window.PMUSBet && PMUSBet.init) PMUSBet.init(cfg || {}, document.getElementById("pm"));
     tabs.innerHTML = "";
     list.forEach(function (s) {
       var a = document.createElement("a");
@@ -127,7 +161,7 @@
 
   fetch("sports.json", {cache: "no-store"})
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then(function (d) { build(d.sports && d.sports.length ? d.sports : FALLBACK); })
+    .then(function (d) { build(d.sports && d.sports.length ? d.sports : FALLBACK, d); })
     .catch(function () { build(FALLBACK); });
 })();
 </script>
