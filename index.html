@@ -129,10 +129,12 @@
       f.setAttribute("sandbox", "allow-same-origin allow-popups allow-popups-to-escape-sandbox");
       f.src = s.page;
       f.addEventListener("load", function () {
-        // Each report carries its own sport switcher; these tabs replace it.
+        // Each report carries its own sport switcher, and the MLB report its
+        // old VM server buttons; the tabs and the controls panel replace them.
         try {
-          var nav = f.contentDocument.querySelector(".sportnav");
-          if (nav) nav.style.display = "none";
+          f.contentDocument.querySelectorAll(".sportnav, .control-panel").forEach(function (n) {
+            n.style.display = "none";
+          });
         } catch (e) { /* a page from another origin keeps its switcher */ }
       });
       main.appendChild(f);
