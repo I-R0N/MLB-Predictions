@@ -43,6 +43,34 @@
   main { flex: 1; display: flex; min-height: 0; }
   iframe { flex: 1; width: 100%; border: 0; background: var(--bg); }
   .empty { margin: auto; padding: 40px 16px; text-align: center; color: var(--text-dim); }
+  /* Controls panel (controls/controls.js) */
+  #ctl { border-bottom: 1px solid var(--border); background: var(--card-bg); font-size: 14px; padding: 8px 16px; }
+  .ctl-head { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: baseline; color: var(--text-dim); font-size: 13px; }
+  .ctl-report { color: var(--text); }
+  .ctl-mode { margin-left: auto; }
+  .ctl-head a, .ctl-info a, .ctl-sheet a { color: var(--accent); }
+  .ctl-rows { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+  .ctl-row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  .ctl-info { display: flex; flex-direction: column; flex: 1 1 220px; font-size: 13px; }
+  .ctl-what { color: var(--text-dim); }
+  #ctl button, .ctl-sheet button { background: none; color: var(--text); border: 1px solid var(--border); border-radius: 999px; padding: 6px 14px; font: inherit; cursor: pointer; min-width: 190px; }
+  #ctl button:disabled, .ctl-sheet button:disabled { opacity: .45; cursor: not-allowed; }
+  #ctl .ctl-go, .ctl-sheet .ctl-go { border-color: var(--accent); color: var(--accent); }
+  .ctl-run-status.good { color: var(--green); } .ctl-run-status.bad { color: #f85149; }
+  .ctl-run-status.busy { color: var(--orange); } .ctl-run-status.dim, .ctl-dim { color: var(--text-dim); }
+  .ctl-note { margin: 6px 0 0; color: var(--orange); font-size: 13px; }
+  .ctl-later { margin: 8px 0 0; color: var(--text-dim); font-size: 12px; }
+  .ctl-dialog { background: var(--card-bg); color: var(--text); border: 1px solid var(--border); border-radius: 12px; max-width: 460px; width: calc(100% - 32px); }
+  .ctl-dialog::backdrop { background: rgba(0,0,0,.6); }
+  .ctl-sheet h2 { font-size: 17px; margin: 0 0 6px; }
+  .ctl-sheet p, .ctl-sheet ol { font-size: 13px; color: var(--text-dim); }
+  .ctl-sheet ol { padding-left: 18px; }
+  .ctl-sheet label { display: block; margin: 10px 0; }
+  .ctl-sheet input[type=password] { display: block; width: 100%; margin-top: 4px; padding: 8px; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 8px; font: inherit; }
+  .ctl-check { font-size: 13px; color: var(--text-dim); }
+  .ctl-msg:empty { display: none; }
+  .ctl-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 12px; }
+  .ctl-actions button { min-width: 0 !important; }
 </style>
 </head>
 <body>
@@ -51,8 +79,10 @@
   <nav id="tabs" aria-label="Sport"></nav>
 </header>
 <div class="notice" id="notice"></div>
+<section id="ctl" hidden aria-label="Controls"></section>
 <main id="main"></main>
 
+<script src="controls/controls.js"></script>
 <script>
 // One page for every sport. The list of sports, their order and whether
 // each is running come from sports.json beside this file; each sport's own
@@ -81,6 +111,7 @@
     document.title = s.name + " predictions";
     notice.textContent = STATUS_TEXT[s.status] ? s.name + STATUS_TEXT[s.status] : "";
     main.innerHTML = "";
+    if (window.PredControls) PredControls.showSport(s);
 
     // A sport that has never published has no page yet. (GET, not HEAD:
     // raw.githack.com does not answer HEAD requests.)
@@ -88,12 +119,22 @@
       if (!r.ok) throw new Error(r.status);
       var f = document.createElement("iframe");
       f.title = s.name + " predictions";
+      // No scripts inside the reports. They are built from outside data
+      // (team names from ESPN and others) and share this page's origin, so a
+      // script slipped into one could otherwise reach the GitHub token the
+      // controls may keep. allow-same-origin only lets this page hide the
+      // report's own sport switcher; without allow-scripts nothing in the
+      // report runs. (The old MLB server buttons in mlb.html go inert, which
+      // is right while MLB is paused.)
+      f.setAttribute("sandbox", "allow-same-origin allow-popups allow-popups-to-escape-sandbox");
       f.src = s.page;
       f.addEventListener("load", function () {
-        // Each report carries its own sport switcher; these tabs replace it.
+        // Each report carries its own sport switcher, and the MLB report its
+        // old VM server buttons; the tabs and the controls panel replace them.
         try {
-          var nav = f.contentDocument.querySelector(".sportnav");
-          if (nav) nav.style.display = "none";
+          f.contentDocument.querySelectorAll(".sportnav, .control-panel").forEach(function (n) {
+            n.style.display = "none";
+          });
         } catch (e) { /* a page from another origin keeps its switcher */ }
       });
       main.appendChild(f);
@@ -107,6 +148,7 @@
 
   function build(list) {
     sports = list;
+    if (window.PredControls) PredControls.init(document.getElementById("ctl"));
     tabs.innerHTML = "";
     list.forEach(function (s) {
       var a = document.createElement("a");
