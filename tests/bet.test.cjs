@@ -126,18 +126,20 @@ test("card shows prediction, price, $2 estimate and a disabled Bet while betting
   const h = B.cardHTML({g: G, r, amount: 2, liveBetting: false, hasKey: false, now: Date.parse("2029-12-31T00:00Z")});
   assert.match(h, /Villanova Wildcats/);
   assert.match(h, /66%/);
-  assert.match(h, /Price <b>58¢/);
-  assert.match(h, /Edge <b class="gc-pos">\+8 pts/);
-  assert.match(h, /\$2 bet: 3 contracts for \$1\.74, pays <b>\$3\.00<\/b> if Creighton Bluejays wins/);
+  assert.match(h, /<span>Market<\/span><b>58¢/);
+  assert.match(h, /<span>Edge<\/span><b class="gc-t-pos">\+8/);
+  assert.match(h, /\$2 on CREI/);
+  assert.match(h, /pays <b>\$3\.00<\/b>/);
   assert.match(h, /\+\$1\.26/);
-  assert.match(h, /<button type="button" class="gc-bet" disabled>Bet \$2 <span class="gc-why">· Betting is off/);
+  assert.match(h, /3 contracts for \$1\.74 at 58¢, before fees\. Pays nothing if Villanova Wildcats wins/);
+  assert.match(h, /<button type="button" class="gc-bet" disabled>Bet \$2 on CREI <span class="gc-why">· Betting is off/);
   assert.match(h, /Neutral/);
 });
 
 test("card with betting on and a key has a live Bet button", () => {
   const r = {m: {market: {minimumTradeQty: 0.01}}, q: {cost: 0.58, tradable: true}};
   const h = B.cardHTML({g: G, r, amount: 2, liveBetting: true, hasKey: true, now: 0});
-  assert.match(h, /<button type="button" class="gc-bet">Bet \$2<\/button>/);
+  assert.match(h, /<button type="button" class="gc-bet">Bet \$2 on CREI<\/button>/);
 });
 
 test("card without a market says so and has no Bet button", () => {
