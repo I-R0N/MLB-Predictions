@@ -127,11 +127,9 @@ test("card shows prediction, price, $2 estimate and a disabled Bet while betting
   assert.match(h, /Villanova Wildcats/);
   assert.match(h, /66%/);
   assert.match(h, /<span>Market<\/span><b>58¢/);
-  assert.match(h, /<span>Edge<\/span><b class="gc-t-pos">\+8/);
-  assert.match(h, /\$2 on CREI/);
-  assert.match(h, /pays <b>\$3\.00<\/b>/);
-  assert.match(h, /\+\$1\.26/);
-  assert.match(h, /3 contracts for \$1\.74 at 58¢, before fees\. Pays nothing if Villanova Wildcats wins/);
+  assert.match(h, /class="gc-edge gc-edge-pos"[^>]*>\+8<small> edge/);
+  assert.match(h, /<span>\$2 pays<\/span><b>\$3\.00<\/b><em class="gc-t-pos">\+\$1\.26/);
+  assert.match(h, /3 contracts of Creighton Bluejays for \$1\.74 at 58¢, before fees\. Pays nothing if Villanova Wildcats wins/);
   assert.match(h, /<button type="button" class="gc-bet" disabled>Bet \$2 on CREI <span class="gc-why">· Betting is off/);
   assert.match(h, /Neutral/);
 });

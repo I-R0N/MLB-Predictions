@@ -63,8 +63,8 @@ test('card: edge chip, model and market figures, payout and track', () => {
   assert.match(h, /class="gc-edge gc-edge-pos"[^>]*>\+29<small> edge/);
   assert.match(h, /<span>Model<\/span><b>69%/);
   assert.match(h, /<span>Market<\/span><b>40¢/);
-  assert.match(h, /pays <b>\$5\.00<\/b> <span class="gc-t-pos">\+\$3\.00/);
-  assert.match(h, /aria-label="Colgate Raiders: model 69%, market 40 cents"/);
+  assert.match(h, /<span>\$2 pays<\/span><b>\$5\.00<\/b><em class="gc-t-pos">\+\$3\.00/);
+  assert.match(h, /aria-label="Colgate Raiders: model 69%, market 40 cents, edge \+29 points"/);
   assert.match(h, /class="gc-tick" style="left:40%"/);
   assert.match(h, /gc-picked[^]*Colgate Raiders <span class="gc-tag">Pick/);
   assert.match(h, /COLG −5\.6/);
@@ -76,7 +76,6 @@ test('card for a started game: Live, no edge, a note about live prices, Bet kept
   const h = B.cardHTML({g: G('2026-12-20T01:00Z'), r: R(0.99), amount: 2, liveBetting: false, hasKey: false, now: NOW});
   assert.match(h, /<span class="gc-live">Live<\/span>/);
   assert.doesNotMatch(h, /gc-edge /);
-  assert.match(h, /<span>Edge<\/span><b class="gc-t-none">–/);
   assert.match(h, /Live in-game price/);
   assert.match(h, /class="gc-bet"/);
 });

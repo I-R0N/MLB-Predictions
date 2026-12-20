@@ -326,13 +326,14 @@
 
     var est = cost == null ? null : estimate(v.amount, cost, r.m.market);
     var modelPct = Math.round((g.pick_prob || 0) * 100), mktPct = cost == null ? null : Math.round(cost * 100);
+    var payFig = est ? '<b>' + fmtMoney(est.payout) + '</b><em class="gc-t-pos">+' + fmtMoney(est.profit) + '</em>' : '<b class="gc-t-none">–</b>';
     h += '<div class="gc-figs">' +
         '<div><span>Model</span><b>' + fmtPct(g.pick_prob) + '</b></div>' +
         '<div><span>Market</span><b>' + fmtCents(cost) + '</b></div>' +
-        '<div><span>Edge</span><b class="gc-t-' + tone + '">' + (live ? "–" : fmtEdge(pts)) + '</b></div>' +
+        '<div class="gc-fig-pay"><span>' + fmtAmt(v.amount) + ' pays</span>' + payFig + '</div>' +
       '</div>' +
       '<div class="gc-track" role="img" aria-label="' + esc(pickT.name) + ': model ' + modelPct + '%' +
-        (mktPct == null ? ', no market price' : ', market ' + mktPct + ' cents') + '">' +
+        (mktPct == null ? ', no market price' : ', market ' + mktPct + ' cents') + (pts == null ? '' : ', edge ' + fmtEdge(pts) + ' points') + '">' +
         '<span class="gc-fill" style="width:' + modelPct + '%"></span>' +
         (mktPct == null ? "" : '<i class="gc-tick" style="left:' + mktPct + '%"></i>') +
       '</div>';
@@ -340,9 +341,7 @@
     if (!est) {
       h += '<p class="gc-dim">' + (cost == null ? "No one is selling " + esc(pickT.name) + " right now." : "The " + fmtAmt(v.amount) + " bet doesn't buy a whole contract at this price.") + '</p>';
     } else {
-      h += '<div class="gc-pay"><span class="gc-pay-amt">' + fmtAmt(v.amount) + ' on ' + esc(pickT.abbr || pickT.name) + '</span>' +
-          '<span class="gc-pay-win">pays <b>' + fmtMoney(est.payout) + '</b> <span class="gc-t-pos">+' + fmtMoney(est.profit) + '</span></span></div>' +
-        '<p class="gc-fine">' + est.quantity + ' contract' + (est.quantity === 1 ? "" : "s") + ' for ' + fmtMoney(est.cost) + ' at ' + fmtCents(cost) +
+      h += '<p class="gc-fine">' + est.quantity + ' contract' + (est.quantity === 1 ? "" : "s") + ' of ' + esc(pickT.name) + ' for ' + fmtMoney(est.cost) + ' at ' + fmtCents(cost) +
           ', before fees. Pays nothing if ' + esc(other.name) + ' wins.</p>';
     }
     var can = v.liveBetting && v.hasKey && est && q.tradable;
@@ -558,8 +557,8 @@
     var matched = v.rows.filter(Boolean).length;
     setStamp("Prices " + new Date().toLocaleTimeString("en-US", {timeZone: TZ, hour: "numeric", minute: "2-digit", second: "2-digit"}) + " ET");
     if (first || manual) {
-      setStatus("Polymarket US prices for " + matched + " of " + v.games.length + " games. Winnings before fees. " +
-        (config.live_betting ? (keys ? "Each bet takes two taps." : "Connect your API key to bet.") : "Betting is off."));
+      setStatus(matched + " of " + v.games.length + " games priced · " +
+        (config.live_betting ? (keys ? "each bet takes two taps" : "connect your API key to bet") : "betting is off"));
     }
   }
 
