@@ -245,7 +245,7 @@
     h += '<div class="gc-pmrow"><span>Pick <b>' + esc(pickT.name) + '</b></span>' +
       '<span>Model <b>' + fmtPct(g.pick_prob) + '</b></span>' +
       '<span>Price <b>' + fmtCents(cost) + '</b></span>' +
-      (edge == null ? "" : '<span>Edge <b class="' + (edge > 0 ? "gc-pos" : "gc-neg") + '">' + (edge > 0 ? "+" : "") + Math.round(edge * 100) + ' pts</b></span>') +
+      (edge == null ? "" : '<span>Edge <b class="' + (edge > 0 ? "gc-pos" : "gc-neg") + '">' + (edge > 0 ? "+" : edge < 0 ? "−" : "") + Math.abs(Math.round(edge * 100)) + ' pts</b></span>') +
       '</div>';
     if (!est) {
       h += '<p class="gc-dim">' + (cost == null ? "No one is selling " + esc(pickT.name) + " right now." : "The " + fmtAmt(v.amount) + " bet doesn't buy a whole contract at this price.") + '</p>';
