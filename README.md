@@ -15,6 +15,15 @@ with its id, for example `index.html#cbb`.
 | NBA | `nba.html` | Off | MLB-Model |
 | NFL | `nfl.html` | Off | MLB-Model |
 
+## Controls
+
+Under the tabs, each active sport with a `controls` entry in `sports.json`
+gets buttons that start its GitHub Actions workflows (for CBB: run
+predictions, retrain). By default a button opens GitHub's Run workflow page.
+With a fine-grained token limited to that repo's Actions, pasted on the page,
+the page starts runs itself and shows their status. See
+`docs/one-page-plan.md` for how the token is kept and what it can do.
+
 `archive/` keeps dated copies of each report for 30 days.
 
 To add a sport, publish its report here as `<id>.html` and add an entry to
@@ -33,6 +42,9 @@ typed in on that device (Connect API key). A bet takes two taps: Bet shows
 the team, price, contracts and most it can cost; Place bet sends one
 fill-now-or-cancel limit order, after re-reading the price and stopping if
 it moved. Nothing is placed automatically, and orders are never retried.
+
+The bet sheet starts at `bet_amount_usd` ($2) with quick picks from
+`bet_amount_options` ($4, $8) and a Custom amount.
 
 The key never goes in this repo. It stays in the open tab, signed requests
 go only to `api.polymarket.us`, and "Keep on this device" is refused on

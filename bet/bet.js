@@ -166,6 +166,20 @@
     return s.indexOf(".") < 0 ? 0 : s.split(".")[1].length;
   }
 
+  // Amounts the bet sheet offers: the default first, then the quick picks.
+  // sports.json: "bet_amount_usd" (default) and "bet_amount_options".
+  function amountChoices(cfg) {
+    cfg = cfg || {};
+    var d = Number(cfg.bet_amount_usd);
+    if (!(d > 0)) d = 2;
+    var out = [d];
+    (Array.isArray(cfg.bet_amount_options) ? cfg.bet_amount_options : [4, 8]).forEach(function (v) {
+      v = Number(v);
+      if (v > 0 && out.indexOf(v) < 0) out.push(v);
+    });
+    return out;
+  }
+
   // Whole contracts that fit in the amount, and what they cost at most.
   function sizeBet(amountUsd, cost, market) {
     if (!(amountUsd > 0) || !(cost > 0) || cost >= 1) return null;
@@ -216,7 +230,7 @@
   function signingMessage(ts, method, path) { return String(ts) + method.toUpperCase() + path; }
 
   var api = {esc: esc, norm: norm, teamScore: teamScore, matchPick: matchPick, sideQuote: sideQuote,
-    sizeBet: sizeBet, buildOrder: buildOrder, pkcs8FromSecret: pkcs8FromSecret, b64encode: b64encode,
+    sizeBet: sizeBet, amountChoices: amountChoices, buildOrder: buildOrder, pkcs8FromSecret: pkcs8FromSecret, b64encode: b64encode,
     signingMessage: signingMessage, isSharedHost: function (h) { return SHARED_HOSTS.indexOf(h) >= 0; }};
   root.PMUSBet = api;
   if (typeof module !== "undefined") module.exports = api;
@@ -337,12 +351,16 @@
   var sheet;
   function openConfirm(r, btn) {
     if (!config.live_betting || !keys) return;
-    var amount = Number(config.bet_amount_usd) || 5;
+    var choices = amountChoices(config), amount = choices[0];
+    var chips = choices.map(function (v, i) {
+      return '<button type="button" class="pm-chip' + (i === 0 ? ' pm-on' : '') + '" data-amt="' + esc(v) + '">$' + esc(v % 1 ? v.toFixed(2) : v) + '</button>';
+    }).join(" ") + ' <button type="button" class="pm-chip" data-amt="custom">Custom</button>';
     sheet.innerHTML =
       '<form method="dialog" class="pm-sheet">' +
       '<h2>Bet on ' + esc(r.team.name) + ' to win?</h2>' +
       '<p>' + esc(r.g.away.name) + ' @ ' + esc(r.g.home.name) + '</p>' +
-      '<label>Amount (USD) <input name="amt" type="number" min="1" step="1" value="' + esc(amount) + '"></label>' +
+      '<div class="pm-chips" role="group" aria-label="Amount">' + chips + '</div>' +
+      '<label>Amount (USD) <input name="amt" type="number" min="1" step="0.01" inputmode="decimal" value="' + esc(amount) + '"></label>' +
       '<p class="pm-sum"></p>' +
       '<p class="pm-dim">One limit order on Polymarket US that fills now at this price or better, or is cancelled. Nothing is sent until you press Place bet.</p>' +
       '<div class="pm-actions"><button value="cancel">Cancel</button> <button value="go" class="pm-go">Place bet</button></div>' +
@@ -355,7 +373,22 @@
         ", pays " + money(s.payout) + " if " + r.team.name + " wins." : "That amount buys less than one contract.";
       return s;
     }
-    form.amt.addEventListener("input", refresh);
+    function pickChip(chip) {
+      sheet.querySelectorAll(".pm-chip").forEach(function (c) { c.classList.toggle("pm-on", c === chip); });
+    }
+    sheet.querySelectorAll(".pm-chip").forEach(function (chip) {
+      chip.addEventListener("click", function () {
+        pickChip(chip);
+        if (chip.dataset.amt === "custom") { form.amt.focus(); form.amt.select(); }
+        else { form.amt.value = chip.dataset.amt; refresh(); }
+      });
+    });
+    form.amt.addEventListener("input", function () {
+      var match = null;
+      sheet.querySelectorAll(".pm-chip").forEach(function (c) { if (Number(c.dataset.amt) === Number(form.amt.value)) match = c; });
+      pickChip(match || sheet.querySelector('.pm-chip[data-amt="custom"]'));
+      refresh();
+    });
     refresh();
     go.addEventListener("click", async function (e) {
       e.preventDefault();

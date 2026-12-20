@@ -89,3 +89,10 @@ test('shared hosts never keep keys', () => {
 });
 
 test('text from the API is escaped', () => assert.equal(B.esc('<b>"x"'), '&lt;b&gt;&quot;x&quot;'));
+
+test("bet amounts: $2 default with $4, $8 quick picks", () => {
+  assert.deepStrictEqual(B.amountChoices({}), [2, 4, 8]);
+  assert.deepStrictEqual(B.amountChoices({bet_amount_usd: 2, bet_amount_options: [4, 8]}), [2, 4, 8]);
+  assert.deepStrictEqual(B.amountChoices({bet_amount_usd: 4, bet_amount_options: [4, 8]}), [4, 8]);
+  assert.deepStrictEqual(B.amountChoices({bet_amount_usd: 0, bet_amount_options: ["x", 10]}), [2, 10]);
+});
