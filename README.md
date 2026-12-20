@@ -2,7 +2,7 @@
 
 Daily game predictions for every sport the models cover, on one page:
 
-https://raw.githack.com/I-R0N/MLB-Predictions/main/index.html
+https://i-r0n.github.io/MLB-Predictions/ (GitHub Pages, from `main`)
 
 `index.html` shows a tab for each sport listed in `sports.json`, in that
 order, and each tab shows that sport's latest report. Link straight to one
@@ -61,6 +61,28 @@ share browser storage. Any other page published at `i-r0n.github.io` shares
 that storage too, so publish only your own pages there.
 Revoke a key at polymarket.us/developer if a device is lost. Code:
 `bet/bet.js`; tests: `node --test tests/bet.test.cjs`.
+
+## Page design
+
+`index.html` is built for phones first and grows to two and three columns on
+wider screens. Styles live in `assets/app.css` (dark by default, light when the
+device is light; text colors meet WCAG AA). Game cards show times in Eastern
+time and, like Polymarket's own game cards, one outcome button per team:
+its price, what the default bet pays, and the model's chance and edge (model
+chance minus price, in points) for that team. Either team can be bet; the
+model's pick is outlined and a side with an edge of 5 points or more is green. Games that have started move
+to a collapsed "In progress" section, where the edge is hidden because the
+price is live. Sort by time or best edge and the "Value only" filter (edge of
+5 points or more) are remembered on the device. Model controls sit in a
+drawer at the top. Paused and off sports show a short panel; their last report
+opens on tap.
+
+When you change a css or js file, bump the `?v=` value on every asset in
+`index.html` (one shared value; `tests/page.test.cjs` checks). GitHub Pages
+lets browsers keep files for 10 minutes, and without the bump a phone can load
+the new page with an old script.
+
+Tests: `node --test tests/*.cjs`.
 
 ## Disclaimer
 

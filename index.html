@@ -2,253 +2,210 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Predictions</title>
-<style>
-  :root {
-    --bg: #0d1117; --card-bg: #161b22; --border: #30363d;
-    --text: #e6edf3; --text-dim: #8b949e; --accent: #58a6ff;
-    --green: #3fb950; --orange: #d29922;
-  }
-  * { box-sizing: border-box; }
-  html, body { margin: 0; }
-  body {
-    background: var(--bg); color: var(--text);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    -webkit-text-size-adjust: 100%;
-  }
-  /* Phone first: one column, the whole page scrolls, tabs stay on top. */
-  header {
-    position: sticky; top: 0; z-index: 5;
-    display: flex; align-items: center; gap: 8px 16px; flex-wrap: wrap;
-    padding: 8px 12px; padding-top: max(8px, env(safe-area-inset-top));
-    border-bottom: 1px solid var(--border); background: var(--card-bg);
-  }
-  header h1 { font-size: 17px; margin: 0; font-weight: 600; }
-  nav { display: flex; gap: 6px; flex-wrap: wrap; }
-  nav a {
-    display: inline-flex; align-items: center; gap: 6px;
-    min-height: 36px; padding: 6px 14px; border: 1px solid var(--border); border-radius: 999px;
-    color: var(--text); text-decoration: none; font-size: 14px;
-  }
-  nav a:hover { border-color: var(--text-dim); }
-  nav a.on { border-color: var(--accent); color: var(--accent); }
-  nav a.dim { color: var(--text-dim); }
-  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--text-dim); }
-  .dot.active { background: var(--green); }
-  .dot.paused { background: var(--orange); }
-  .notice {
-    padding: 8px 16px; font-size: 13px; color: var(--text-dim);
-    border-bottom: 1px solid var(--border);
-  }
-  .notice:empty { display: none; }
-  main { display: block; }
-  iframe { display: block; width: 100%; height: calc(100vh - 120px); height: calc(100dvh - 120px); min-height: 420px; border: 0; background: var(--bg); }
-  .empty { margin: auto; padding: 40px 16px; text-align: center; color: var(--text-dim); }
-  button { touch-action: manipulation; }
-  input, select { font-size: 16px !important; } /* no zoom-in on iPhone */
-  /* Controls panel (controls/controls.js) */
-  #ctl { border-bottom: 1px solid var(--border); background: var(--card-bg); font-size: 14px; padding: 8px 12px; }
-  .ctl-head { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: baseline; color: var(--text-dim); font-size: 13px; }
-  .ctl-report { color: var(--text); }
-  .ctl-mode { margin-left: auto; }
-  .ctl-head a, .ctl-info a, .ctl-sheet a { color: var(--accent); }
-  .ctl-rows { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
-  .ctl-row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
-  .ctl-info { display: flex; flex-direction: column; flex: 1 1 220px; font-size: 13px; }
-  .ctl-what { color: var(--text-dim); }
-  #ctl button, .ctl-sheet button { background: none; color: var(--text); border: 1px solid var(--border); border-radius: 999px; padding: 6px 14px; font: inherit; cursor: pointer; min-width: 190px; min-height: 40px; }
-  #ctl button:disabled, .ctl-sheet button:disabled { opacity: .45; cursor: not-allowed; }
-  #ctl .ctl-go, .ctl-sheet .ctl-go { border-color: var(--accent); color: var(--accent); }
-  .ctl-run-status.good { color: var(--green); } .ctl-run-status.bad { color: #f85149; }
-  .ctl-run-status.busy { color: var(--orange); } .ctl-run-status.dim, .ctl-dim { color: var(--text-dim); }
-  .ctl-note { margin: 6px 0 0; color: var(--orange); font-size: 13px; }
-  .ctl-later { margin: 8px 0 0; color: var(--text-dim); font-size: 12px; }
-  .ctl-dialog { background: var(--card-bg); color: var(--text); border: 1px solid var(--border); border-radius: 12px; max-width: 460px; width: calc(100% - 24px); max-height: calc(100dvh - 24px); overflow: auto; }
-  .ctl-dialog::backdrop { background: rgba(0,0,0,.6); }
-  .ctl-sheet h2 { font-size: 17px; margin: 0 0 6px; }
-  .ctl-sheet p, .ctl-sheet ol { font-size: 13px; color: var(--text-dim); }
-  .ctl-sheet ol { padding-left: 18px; }
-  .ctl-sheet label { display: block; margin: 10px 0; }
-  .ctl-sheet input[type=password] { display: block; width: 100%; margin-top: 4px; padding: 8px; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 8px; font: inherit; }
-  .ctl-check { font-size: 13px; color: var(--text-dim); }
-  .ctl-msg:empty { display: none; }
-  .ctl-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 12px; }
-  .ctl-actions button { min-width: 0 !important; }
-  /* Polymarket US status bar (bet/bet.js) */
-  #pm { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; padding: 8px 12px; border-bottom: 1px solid var(--border); color: var(--text-dim); font-size: 13px; }
-  #pm[hidden] { display: none; }
-  #pm .pm-status { flex: 1 1 240px; }
-  #pm .pm-btns { display: flex; gap: 6px; flex-wrap: wrap; }
-  #pm button, .pm-sheet button { background: none; color: var(--text); border: 1px solid var(--border); border-radius: 999px; padding: 6px 14px; min-height: 36px; font: inherit; cursor: pointer; }
-  #pm button:disabled, .pm-sheet button:disabled { opacity: .45; cursor: not-allowed; }
-  .pm-dim { color: var(--text-dim); font-weight: 400; }
-  .pm-probe { margin: 0; flex: 1 1 100%; color: var(--text-dim); font-size: 13px; }
-  /* Game cards: prediction, Polymarket US price, bet estimate and Bet */
-  .gc-list { display: grid; grid-template-columns: 1fr; gap: 10px; padding: 10px 12px; max-width: 1100px; margin: 0 auto; }
-  @media (min-width: 760px) { .gc-list { grid-template-columns: 1fr 1fr; } }
-  .gc { background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
-  .gc-top { display: flex; justify-content: space-between; align-items: center; color: var(--text-dim); font-size: 13px; }
-  .gc-live { color: var(--orange); font-weight: 600; }
-  .gc-badge { border: 1px solid var(--border); border-radius: 999px; padding: 1px 8px; font-size: 11px; }
-  .gc-teams { display: flex; flex-direction: column; gap: 4px; }
-  .gc-team { display: flex; justify-content: space-between; gap: 8px; font-size: 15px; }
-  .gc-team .gc-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .gc-team.gc-picked { font-weight: 600; }
-  .gc-team.gc-picked .gc-prob { color: var(--accent); }
-  .gc-at { color: var(--text-dim); font-weight: 400; }
-  .gc-bar { height: 6px; border-radius: 3px; background: var(--accent); overflow: hidden; }
-  .gc-bar span { display: block; height: 100%; background: #6e7681; }
-  .gc-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; font-size: 12px; }
-  .gc-stats div { display: flex; flex-direction: column; gap: 2px; background: var(--bg); border-radius: 8px; padding: 6px 8px; min-width: 0; }
-  .gc-stats span { color: var(--text-dim); }
-  .gc-stats b { font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .gc-pm { border-top: 1px solid var(--border); padding-top: 10px; display: flex; flex-direction: column; gap: 8px; font-size: 14px; }
-  .gc-pmrow { display: flex; flex-wrap: wrap; gap: 4px 14px; color: var(--text-dim); }
-  .gc-pmrow b { color: var(--text); }
-  .gc-est { margin: 0; line-height: 1.4; }
-  .gc-dim { margin: 0; color: var(--text-dim); }
-  .gc-pos { color: var(--green) !important; } .gc-neg { color: var(--orange) !important; }
-  .gc-bet { width: 100%; min-height: 44px; border-radius: 10px; border: 1px solid var(--accent); background: none; color: var(--accent); font: inherit; font-weight: 600; cursor: pointer; }
-  .gc-bet:disabled { border-color: var(--border); color: var(--text-dim); cursor: not-allowed; font-weight: 400; }
-  .gc-why { font-weight: 400; }
-  .gc-foot { text-align: center; color: var(--text-dim); font-size: 13px; padding: 4px 12px 24px; margin: 0; }
-  .gc-foot a { color: var(--accent); }
-  @media (max-width: 600px) {
-    #ctl button { width: 100%; min-width: 0; min-height: 44px; }
-    .ctl-row { flex-direction: column; align-items: stretch; gap: 4px; }
-    .ctl-info { flex: none; font-size: 12px; }
-    .ctl-rows { gap: 10px; }
-    .ctl-mode { margin-left: 0; }
-    .ctl-actions button, .pm-actions button { flex: 1; min-height: 44px; }
-    .pm-chips button { flex: 1; min-height: 44px; }
-    header h1 { font-size: 16px; }
-  }
-  .pm-dialog { background: var(--card-bg); color: var(--text); border: 1px solid var(--border); border-radius: 12px; max-width: 420px; width: calc(100% - 24px); max-height: calc(100dvh - 24px); overflow: auto; padding: 16px; }
-  .pm-dialog::backdrop { background: rgba(0,0,0,.6); }
-  .pm-sheet h2 { font-size: 17px; margin: 0 0 6px; }
-  .pm-sheet label { display: block; margin: 10px 0; }
-  .pm-sheet input:not([type=checkbox]) { display: block; width: 100%; margin-top: 4px; padding: 8px; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 8px; font: inherit; }
-  .pm-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 12px; }
-  .pm-sheet .pm-go { border-color: var(--accent); color: var(--accent); }
-  .pm-result:empty { display: none; }
-  .pm-chips { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0 0; }
-  .pm-sheet .pm-chip { padding: 5px 14px; }
-  .pm-sheet .pm-chip.pm-on { border-color: var(--accent); color: var(--accent); }
-</style>
+<meta name="description" content="Model predictions, Polymarket US prices and bet estimates for every game, on one page.">
+<meta name="theme-color" content="#0b0f14" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f3f5f8" media="(prefers-color-scheme: light)">
+<meta name="color-scheme" content="dark light">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Predictions">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<!-- ASSET_VERSION: bump this one value on every change to a css or js file
+     below (tests/page.test.cjs checks they all match). GitHub Pages lets
+     browsers keep files for 10 minutes, so without it a phone can get the
+     new page with an old script. -->
+<link rel="stylesheet" href="assets/app.css?v=2026-12-20.3">
 </head>
 <body>
-<header>
-  <h1>Predictions</h1>
-  <nav id="tabs" aria-label="Sport"></nav>
+<a class="skip" href="#main">Skip to games</a>
+<header class="top">
+  <div class="wrap">
+    <div class="top-row">
+      <h1 class="brand"><img class="brand-mark" src="assets/icon.svg" alt="" width="26" height="26">Predictions</h1>
+    </div>
+    <nav class="tabs" id="tabs" aria-label="Sports"></nav>
+  </div>
 </header>
-<div class="notice" id="notice"></div>
-<section id="ctl" hidden aria-label="Controls"></section>
-<section id="pm" hidden aria-label="Polymarket US"></section>
-<main id="main"></main>
 
-<script src="controls/controls.js"></script>
-<script src="bet/bet.js"></script>
+<div class="wrap">
+  <details class="drawer" id="ctl-drawer" hidden>
+    <summary>
+      <svg class="gear" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.4 13a7.5 7.5 0 0 0 0-2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-1.7-1L15 3.5h-4l-.4 2.5a7 7 0 0 0-1.7 1l-2.4-1-2 3.4 2 1.6a7.5 7.5 0 0 0 0 2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 1.7 1l.4 2.5h4l.4-2.5a7 7 0 0 0 1.7-1l2.4 1 2-3.4-2-1.6zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg>
+      Model controls
+      <span class="sum-sub" id="ctl-sub"></span>
+    </summary>
+    <section id="ctl" hidden aria-label="Model controls"></section>
+  </details>
+  <section id="pm" hidden aria-label="Polymarket US prices"></section>
+  <main id="main" tabindex="-1">
+    <div class="gc-wrap" aria-hidden="true"><div class="gc-list">
+      <article class="gc gc-skel"><div class="sk sk-s"></div><div class="sk"></div><div class="sk"></div><div class="sk sk-s"></div><div class="sk sk-b"></div></article>
+      <article class="gc gc-skel"><div class="sk sk-s"></div><div class="sk"></div><div class="sk"></div><div class="sk sk-s"></div><div class="sk sk-b"></div></article>
+      <article class="gc gc-skel"><div class="sk sk-s"></div><div class="sk"></div><div class="sk"></div><div class="sk sk-s"></div><div class="sk sk-b"></div></article>
+    </div></div>
+  </main>
+</div>
+
+<script src="controls/controls.js?v=2026-12-20.3"></script>
+<script src="bet/bet.js?v=2026-12-20.3"></script>
 <script>
 // One page for every sport. The list of sports, their order and whether
-// each is running come from sports.json beside this file; each sport's own
-// report (cbb.html, mlb.html, ...) is shown below the tabs. To add a sport,
-// publish its page here and add an entry to sports.json.
+// each is running come from sports.json beside this file. A sport with a
+// picks file gets game cards (bet/bet.js); an active sport without one shows
+// its own report (cbb.html, mlb.html, ...); a paused or off sport shows a
+// short panel with its last report one tap away. To add a sport, publish
+// its page here and add an entry to sports.json.
 (function () {
   var FALLBACK = [
     {id: "cbb", name: "College basketball", short: "CBB", page: "cbb.html", status: "active"}
   ];
-  var STATUS_TEXT = {
-    active: "",
-    paused: " is paused until next season. This is the last page it published.",
-    off: " is turned off. This is the last page it published."
-  };
   var tabs = document.getElementById("tabs");
-  var notice = document.getElementById("notice");
   var main = document.getElementById("main");
+  var drawer = document.getElementById("ctl-drawer");
+  var ctl = document.getElementById("ctl");
+  var ctlSub = document.getElementById("ctl-sub");
   var sports = [];
+  var current = null;
+  var PREFS_KEY = "pred-ui-v1";   // sort, filter, drawer open; nothing private
+
+  function prefs() { try { return JSON.parse(localStorage.getItem(PREFS_KEY)) || {}; } catch (e) { return {}; } }
+  function savePrefs(p) { try { localStorage.setItem(PREFS_KEY, JSON.stringify(Object.assign(prefs(), p))); } catch (e) {} }
+
+  // The drawer follows the controls panel: shown when the panel has
+  // something, closed by default, and its one line says when the report
+  // last changed.
+  drawer.open = !!prefs().ctlOpen;
+  drawer.addEventListener("toggle", function () { savePrefs({ctlOpen: drawer.open}); });
+  function syncDrawer() {
+    drawer.hidden = ctl.hidden;
+    var r = ctl.querySelector(".ctl-report");
+    var s = sports.filter(function (x) { return x.id === current; })[0];
+    var runs = s && s.status === "active" && s.controls && s.controls.workflows ?
+      s.controls.workflows.map(function (w) { return w.label; }).join(" · ") : "";
+    var text = (r && r.textContent) || runs;
+    if (ctlSub.textContent !== text) ctlSub.textContent = text;
+  }
+  new MutationObserver(syncDrawer).observe(ctl, {attributes: true, attributeFilter: ["hidden"], childList: true, subtree: true, characterData: true});
+
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
 
   function pick(id) {
     var s = sports.filter(function (x) { return x.id === id; })[0] || sports[0];
     if (!s) return;
+    current = s.id;
     Array.prototype.forEach.call(tabs.children, function (a) {
-      a.classList.toggle("on", a.dataset.id === s.id);
+      if (a.dataset.id === s.id) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
     });
-    document.title = s.name + " predictions";
-    notice.textContent = STATUS_TEXT[s.status] ? s.name + STATUS_TEXT[s.status] : "";
+    document.title = (s.short || s.name) + " predictions";
     main.innerHTML = "";
     if (window.PredControls) PredControls.showSport(s);
+    syncDrawer();
 
-    // A sport with a picks file and Polymarket US league gets game cards
-    // (prediction, price, bet estimate and Bet on one card); any other sport
-    // shows its published report.
+    if (s.status !== "active") {
+      if (window.PMUSBet && PMUSBet.renderCards) PMUSBet.renderCards(null, main);
+      showPaused(s);
+      return;
+    }
     var shown = s.id;
     var cards = window.PMUSBet && PMUSBet.renderCards ? PMUSBet.renderCards(s, main) : Promise.resolve(false);
     cards.catch(function () { return false; }).then(function (ok) {
       if (ok || shown !== current) return;
-      showReport(s);
+      main.innerHTML = "";
+      showReport(s, main);
     });
-    current = s.id;
   }
-  var current = null;
 
-  function showReport(s) {
+  function showPaused(s) {
+    var p = el("section", "panel");
+    p.setAttribute("aria-labelledby", "paused-h");
+    p.appendChild(el("span", "pill" + (s.status === "off" ? " off" : ""), s.status === "paused" ? "Paused until next season" : "Turned off"));
+    var h = el("h2", null, (s.short || s.name) + " predictions are " + (s.status === "paused" ? "paused" : "off"));
+    h.id = "paused-h";
+    p.appendChild(h);
+    p.appendChild(el("p", null, s.status === "paused" ?
+      "The " + s.name + " model is resting until its season starts. " + (s.controls_note || "") :
+      "The " + s.name + " model isn't running. Its last published report is kept here."));
+    var b = el("button", "btn", "Show last report");
+    b.type = "button";
+    b.addEventListener("click", function () { b.remove(); showReport(s, main, true); });
+    p.appendChild(b);
+    main.appendChild(p);
+  }
+
+  function showReport(s, host, quietIfMissing) {
     // A sport that has never published has no page yet. (GET, not HEAD:
     // raw.githack.com does not answer HEAD requests.)
+    var box = el("div", "report");
+    box.setAttribute("aria-busy", "true");
+    host.appendChild(box);
     fetch(s.page, {cache: "no-store"}).then(function (r) {
       if (!r.ok) throw new Error(r.status);
       var f = document.createElement("iframe");
-      f.title = s.name + " predictions";
+      f.title = s.name + " report";
       // No scripts inside the reports. They are built from outside data
       // (team names from ESPN and others) and share this page's origin, so a
-      // script slipped into one could otherwise reach the GitHub token the
-      // controls may keep. allow-same-origin only lets this page hide the
-      // report's own sport switcher; without allow-scripts nothing in the
-      // report runs. (The old MLB server buttons in mlb.html go inert, which
-      // is right while MLB is paused.)
+      // script slipped into one could otherwise reach the keys this page may
+      // keep. allow-same-origin only lets this page hide the report's own
+      // sport switcher and size the frame; without allow-scripts nothing in
+      // the report runs. (The old MLB server buttons in mlb.html go inert.)
       f.setAttribute("sandbox", "allow-same-origin allow-popups allow-popups-to-escape-sandbox");
       f.src = s.page;
       f.addEventListener("load", function () {
-        // Each report carries its own sport switcher, and the MLB report its
-        // old VM server buttons; the tabs and the controls panel replace them.
+        box.removeAttribute("aria-busy");
         try {
-          f.contentDocument.querySelectorAll(".sportnav, .control-panel").forEach(function (n) {
-            n.style.display = "none";
-          });
-        } catch (e) { /* a page from another origin keeps its switcher */ }
+          var d = f.contentDocument;
+          d.querySelectorAll(".sportnav, .control-panel").forEach(function (n) { n.style.display = "none"; });
+          // Grow the frame to the report so the page scrolls once, not twice.
+          var fit = function () { f.style.height = Math.max(420, d.documentElement.scrollHeight) + "px"; };
+          fit();
+          setTimeout(fit, 400);
+          setTimeout(fit, 1500);
+        } catch (e) { /* a page from another origin keeps its switcher and scroll */ }
       });
-      main.appendChild(f);
+      box.appendChild(f);
     }).catch(function () {
-      var d = document.createElement("div");
-      d.className = "empty";
-      d.textContent = "No " + s.name + " predictions have been published yet.";
-      main.appendChild(d);
+      box.remove();
+      if (quietIfMissing) { host.appendChild(el("p", "gc-empty", "No " + s.name + " report has been published yet.")); return; }
+      var d = el("section", "panel");
+      d.appendChild(el("h2", null, "No " + s.name + " predictions yet"));
+      d.appendChild(el("p", null, "They appear here after the model's next run."));
+      host.appendChild(d);
     });
   }
 
   function build(list, cfg) {
     sports = list;
-    if (window.PredControls) PredControls.init(document.getElementById("ctl"));
+    if (window.PredControls) PredControls.init(ctl);
     // Polymarket US prices and Bet buttons (bet/bet.js). Betting stays off
     // until sports.json says "live_betting": true.
     if (window.PMUSBet && PMUSBet.init) PMUSBet.init(cfg || {}, document.getElementById("pm"));
     tabs.innerHTML = "";
     list.forEach(function (s) {
-      var a = document.createElement("a");
+      var a = el("a");
       a.href = "#" + s.id;
       a.dataset.id = s.id;
-      if (s.status !== "active") a.classList.add("dim");
-      var dot = document.createElement("span");
-      dot.className = "dot " + s.status;
+      var dot = el("span", "dot " + s.status);
+      dot.setAttribute("aria-hidden", "true");
       a.appendChild(dot);
       a.appendChild(document.createTextNode(s.short || s.name));
-      a.title = s.name + (s.status === "active" ? "" : " (" + s.status + ")");
+      if (s.status !== "active") a.appendChild(el("span", "sr-only", s.status === "paused" ? " (paused)" : " (off)"));
+      a.title = s.name + (s.status === "active" ? "" : s.status === "paused" ? " (paused)" : " (off)");
       tabs.appendChild(a);
     });
     pick(location.hash.slice(1));
   }
 
-  window.addEventListener("hashchange", function () { pick(location.hash.slice(1)); });
+  window.addEventListener("hashchange", function () { pick(location.hash.slice(1)); window.scrollTo(0, 0); });
 
   fetch("sports.json", {cache: "no-store"})
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
