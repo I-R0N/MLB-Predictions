@@ -1,7 +1,11 @@
 {
-  "_comment": "Tabs on index.html, in this order. status: active, paused (until next season) or off. page: the report published beside index.html. controls: the GitHub workflows the page's buttons start for that sport (controls/controls.js); a sport that isn't active shows no buttons.",
+  "_comment": "Tabs on index.html, in this order. status: active, paused (until next season) or off. page: the report published beside index.html. controls: the GitHub workflows the page's buttons start for that sport (controls/controls.js); a sport that isn't active shows no buttons. polymarket_league: the Polymarket US league whose prices show beside that sport's picks (picks/<id>.json, bet/bet.js).",
+  "_betting": "live_betting true shows working Bet buttons: each bet takes two taps on the device and a Polymarket US API key typed in there. bet_amount_usd is the amount the bet sheet starts with; bet_amount_options are the quick picks beside it, and the sheet also takes a custom amount.",
+  "live_betting": false,
+  "bet_amount_usd": 2,
+  "bet_amount_options": [4, 8],
   "sports": [
-    {"id": "cbb", "name": "College basketball", "short": "CBB", "page": "cbb.html", "status": "active",
+    {"id": "cbb", "name": "College basketball", "short": "CBB", "page": "cbb.html", "status": "active", "polymarket_league": "cbb",
      "controls": {
        "repo": "I-R0N/cbb_predictor",
        "workflows": [
@@ -11,11 +15,11 @@
           "about": "Refits the model on every season (about 20 to 40 minutes). Runs weekly on its own.",
           "confirm": "Retrain the CBB model now? It takes about 20 to 40 minutes, and a prediction started meanwhile waits for it."}
        ],
-       "later": ["Polymarket US prices and Bet buttons (built, switched off)", "CBB agent team on or off (in testing)"]
+       "later": ["Polymarket US Bet buttons (built, switched off)", "CBB agent team on or off (in testing)"]
      }},
-    {"id": "mlb", "name": "MLB", "short": "MLB", "page": "mlb.html", "status": "paused",
+    {"id": "mlb", "name": "MLB", "short": "MLB", "page": "mlb.html", "status": "paused", "polymarket_league": "mlb",
      "controls_note": "Its controls move here before the 2027 season."},
-    {"id": "nba", "name": "NBA", "short": "NBA", "page": "nba.html", "status": "off"},
-    {"id": "nfl", "name": "NFL", "short": "NFL", "page": "nfl.html", "status": "off"}
+    {"id": "nba", "name": "NBA", "short": "NBA", "page": "nba.html", "status": "off", "polymarket_league": "nba"},
+    {"id": "nfl", "name": "NFL", "short": "NFL", "page": "nfl.html", "status": "off", "polymarket_league": "nfl"}
   ]
 }

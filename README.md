@@ -29,6 +29,33 @@ the page starts runs itself and shows their status. See
 To add a sport, publish its report here as `<id>.html` and add an entry to
 `sports.json`. To pause or turn one off, change its `status` there.
 
+## Polymarket US prices and bets
+
+Each sport's tab shows a Polymarket US panel above its report: every pick
+from `picks/<id>.json` (written by that sport's model run) beside the
+Polymarket US price for the picked team, read from Polymarket US's public
+market data. `polymarket_league` in `sports.json` names the league.
+
+Betting is off until `live_betting` in `sports.json` is `true`. Then each
+pick gets a Bet button, which works only after a Polymarket US API key is
+typed in on that device (Connect API key). A bet takes two taps: Bet shows
+the team, price, contracts and most it can cost; Place bet sends one
+fill-now-or-cancel limit order, after re-reading the price and stopping if
+it moved. Nothing is placed automatically, and orders are never retried.
+
+The bet sheet starts at `bet_amount_usd` ($2) with quick picks from
+`bet_amount_options` ($4, $8) and a Custom amount.
+
+The key never goes in this repo. It stays in the open tab, and signed
+requests go only to `api.polymarket.us`. "Remember on this device" saves it
+in that browser's local storage, but only on the GitHub Pages address
+(`i-r0n.github.io`), so it is typed once per device; Forget key clears it.
+Remembering is refused on raw.githack.com, where every GitHub repo's pages
+share browser storage. Any other page published at `i-r0n.github.io` shares
+that storage too, so publish only your own pages there.
+Revoke a key at polymarket.us/developer if a device is lost. Code:
+`bet/bet.js`; tests: `node --test tests/bet.test.cjs`.
+
 ## Disclaimer
 
 These predictions are for informational and entertainment purposes only. They do not constitute financial or betting advice.
