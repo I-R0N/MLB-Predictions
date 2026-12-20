@@ -395,6 +395,124 @@
     return h + '</div>';
   }
 
+  // ---- Drop-downs under each card: the agent team's view and team stats ----
+  // The picks file carries these when the daily run includes them (see the
+  // "agents" and "stats" keys written by cbb_predictor's make_picks.py). They
+  // don't change while the page is open, so they're drawn once per card.
+
+  var ROLE_NAMES = {efficiency: "Efficiency analyst", form: "Form analyst",
+    situational: "Situational analyst", skeptic: "Risk reviewer"};
+  var ROLE_FOCUS = {efficiency: "Team strength and schedule", form: "Recent form against season level",
+    situational: "Home court, rest and workload", skeptic: "Where the obvious read could be wrong"};
+
+  function roleName(r) { return ROLE_NAMES[r] || String(r || "").replace(/^./, function (c) { return c.toUpperCase(); }); }
+
+  // A home-win probability as the side it favours: {side, team, p}.
+  function lean(g, hp) {
+    if (hp == null || !isFinite(hp)) return null;
+    var side = hp >= 0.5 ? "home" : "away";
+    return {side: side, team: g[side], p: side === "home" ? hp : 1 - hp};
+  }
+
+  function leanText(g, hp) {
+    var l = lean(g, hp);
+    return l ? esc(l.team.abbr || l.team.name) + " " + fmtPct(l.p) : "–";
+  }
+
+  function confText(c) { return c ? esc(c) + " confidence" : ""; }
+
+  function hasAgents(g) { return !!(g && g.agents && g.agents.home_prob != null); }
+
+  function agentsHTML(g) {
+    if (!hasAgents(g)) return "";
+    var a = g.agents;
+    var team = lean(g, a.home_prob);
+    var model = lean(g, a.model_home_prob != null ? a.model_home_prob : g.home && g.home.win_prob);
+    var split = team && model && team.side !== model.side;
+    var relied = a.relied_on || [];
+    var h = '<details class="gc-dd gc-dd-agents"><summary>' +
+      '<span class="gc-dd-title">Agent team</span>' +
+      '<span class="gc-dd-peek">' + (split ? '<span class="gc-split">Disagrees with model</span>' : "") +
+        leanText(g, a.home_prob) + '</span></summary><div class="gc-dd-body">';
+    h += '<div class="gc-verdict"><p class="gc-dd-label">Lead analyst' +
+      (a.confidence ? ' <span class="gc-conf">' + confText(a.confidence) + '</span>' : "") + '</p>' +
+      (a.summary ? '<p class="gc-verdict-text">' + esc(a.summary) + '</p>' : "") + '</div>';
+    var cmp = [["Agents", a.home_prob], ["Model", model ? (model.side === "home" ? model.p : 1 - model.p) : null]];
+    if (a.rating_home_prob != null) cmp.push(["Rating", a.rating_home_prob]);
+    if (a.blend_home_prob != null) cmp.push(["Blend", a.blend_home_prob]);
+    h += '<dl class="gc-cmp">' + cmp.filter(function (c) { return c[1] != null; }).map(function (c) {
+      return '<div><dt>' + c[0] + '</dt><dd>' + leanText(g, c[1]) + '</dd></div>';
+    }).join("") + '</dl>';
+    var notes = [];
+    if (split) notes.push("The agents and the model favour different teams.");
+    if (a.huddled) notes.push("The specialists disagreed at first, so they compared notes before the lead decided.");
+    notes.push(a.applied ? "The win chances on this card blend the model with the agents." :
+      "The win chances on this card are the model's alone; the agents' view is shown here for reference.");
+    h += '<p class="gc-dd-note">' + notes.join(" ") + '</p>';
+    (a.notes || []).forEach(function (n) {
+      var used = relied.indexOf(n.role) >= 0;
+      h += '<details class="gc-dd gc-dd-agent"><summary><span class="gc-dd-title">' + esc(roleName(n.role)) +
+        (used ? ' <span class="gc-tag gc-tag-used">Lead relied on</span>' : "") + '</span>' +
+        '<span class="gc-dd-peek">' + leanText(g, n.home_prob) + (n.confidence ? '<small> ' + esc(n.confidence) + '</small>' : "") +
+        '</span></summary><div class="gc-dd-body">' +
+        (ROLE_FOCUS[n.role] ? '<p class="gc-dd-label">' + ROLE_FOCUS[n.role] + '</p>' : "") +
+        (n.evidence ? '<p>' + esc(n.evidence) + '</p>' : "") +
+        (n.flag ? '<p class="gc-dd-flag"><b>Asked the team to check:</b> ' + esc(n.flag) + '</p>' : "") +
+        (n.reply ? '<p class="gc-dd-flag"><b>After comparing notes:</b> ' + esc(n.reply) + '</p>' : "") +
+        '</div></details>';
+    });
+    return h + '</div></details>';
+  }
+
+  // Label, key, which way is better (1 higher, -1 lower, 0 neither).
+  var STAT_ROWS = [["Record", "record", 0], ["Home", "home_record", 0], ["Road", "road_record", 0],
+    ["Points per game", "ppg", 1], ["Points allowed", "opp_ppg", -1], ["Field goal %", "fg_pct", 1],
+    ["3-point %", "3p_pct", 1], ["Free throw %", "ft_pct", 1], ["Rebounds", "rpg", 1], ["Turnovers", "topg", -1]];
+
+  function statText(k, v) {
+    if (v == null || v === "") return "–";
+    if (typeof v === "string") return esc(v);
+    if (/_pct$/.test(k)) return (v <= 1 ? v * 100 : v).toFixed(1) + "%";
+    return Number(v).toFixed(1);
+  }
+
+  function statsHTML(g) {
+    var A = (g.away && g.away.stats) || {}, H = (g.home && g.home.stats) || {};
+    var rows = STAT_ROWS.filter(function (r) { return A[r[1]] != null || H[r[1]] != null; });
+    if (!rows.length) return "";
+    var h = '<details class="gc-dd gc-dd-stats"><summary><span class="gc-dd-title">Team stats</span>' +
+      '<span class="gc-dd-peek">' + esc(g.away.abbr || "Away") + ' ' + statText("record", A.record) +
+      ' · ' + esc(g.home.abbr || "Home") + ' ' + statText("record", H.record) + '</span></summary>' +
+      '<div class="gc-dd-body"><table class="gc-stats"><caption class="sr-only">Season stats</caption>' +
+      '<thead><tr><th scope="col">' + esc(g.away.abbr || "Away") + '</th><th scope="col"><span class="sr-only">Stat</span></th>' +
+      '<th scope="col">' + esc(g.home.abbr || "Home") + '</th></tr></thead><tbody>';
+    rows.forEach(function (r) {
+      var a = A[r[1]], b = H[r[1]], better = "";
+      if (r[2] && typeof a === "number" && typeof b === "number" && a !== b) better = (a > b) === (r[2] > 0) ? "away" : "home";
+      h += '<tr><td' + (better === "away" ? ' class="gc-better"' : "") + '>' + statText(r[1], a) + '</td>' +
+        '<th scope="row">' + r[0] + '</th>' +
+        '<td' + (better === "home" ? ' class="gc-better"' : "") + '>' + statText(r[1], b) + '</td></tr>';
+    });
+    return h + '</tbody></table><p class="gc-dd-note">Season to date, from ESPN. Highlighted is the better number.</p></div></details>';
+  }
+
+  function moreHTML(g) {
+    var x = agentsHTML(g) + statsHTML(g);
+    return x ? '<div class="gc-more">' + x + '</div>' : "";
+  }
+
+  // Preview only: made-up games with sample agent notes, so the drop-downs
+  // can be seen before the agent team runs daily. Start times are moved to
+  // the coming hours so the games show as upcoming.
+  function sampleGames(picks, now) {
+    return (picks.games || []).map(function (g, i) {
+      var c = JSON.parse(JSON.stringify(g));
+      c.start_time = new Date((now || Date.now()) + (i + 1) * 5400e3).toISOString();
+      c.sample = true;
+      return c;
+    });
+  }
+
   function skeletonHTML(n) {
     var one = '<article class="gc gc-skel" aria-hidden="true"><div class="sk sk-s"></div><div class="sk"></div><div class="sk"></div><div class="sk sk-s"></div><div class="sk sk-b"></div></article>';
     return '<div class="gc-list" aria-busy="true" aria-label="Loading games">' + new Array((n || 4) + 1).join(one) + '</div>';
@@ -443,7 +561,7 @@
   var api = {esc: esc, norm: norm, teamScore: teamScore, matchPick: matchPick, sideQuote: sideQuote,
     sizeBet: sizeBet, estimate: estimate, projScores: projScores, cardHTML: cardHTML, whenET: whenET, hasStarted: hasStarted,
     edgePts: edgePts, sideRow: sideRow, priceRow: priceRow, sideEdge: sideEdge, bestEdge: bestEdge, edgeTone: edgeTone, fmtEdge: fmtEdge, sortItems: sortItems, summaryText: summaryText, staleHours: staleHours,
-    skeletonHTML: skeletonHTML, VALUE_PTS: VALUE_PTS, amountChoices: amountChoices, buildOrder: buildOrder, pkcs8FromSecret: pkcs8FromSecret, b64encode: b64encode,
+    skeletonHTML: skeletonHTML, agentsHTML: agentsHTML, statsHTML: statsHTML, moreHTML: moreHTML, hasAgents: hasAgents, lean: lean, sampleGames: sampleGames, VALUE_PTS: VALUE_PTS, amountChoices: amountChoices, buildOrder: buildOrder, pkcs8FromSecret: pkcs8FromSecret, b64encode: b64encode,
     signingMessage: signingMessage, isSharedHost: function (h) { return SHARED_HOSTS.indexOf(h) >= 0; },
     canRemember: function (h) { return REMEMBER_HOSTS.indexOf(String(h || "").toLowerCase()) >= 0; }};
   root.PMUSBet = api;
@@ -535,11 +653,18 @@
     // Repaint only what changed, so a refresh doesn't move focus or flicker.
     if (view.html[i] === html) return;
     view.html[i] = html;
-    card.innerHTML = html;
+    // The drop-downs live outside the part that repaints, so a price refresh
+    // never closes one that's open.
+    var main = card.querySelector(".gc-main");
+    if (!main) {
+      card.innerHTML = '<div class="gc-main"></div>' + moreHTML(g);
+      main = card.querySelector(".gc-main");
+    }
+    main.innerHTML = html;
     var best = hasStarted(g) ? null : bestEdge(g, r);
     card.classList.toggle("gc-value", !!best && best.pts >= VALUE_PTS);
     card.setAttribute("aria-label", g.away.name + " at " + g.home.name);
-    card.querySelectorAll(".gc-out[data-side]").forEach(function (b) {
+    main.querySelectorAll(".gc-out[data-side]").forEach(function (b) {
       var rs = r && r.sides ? r.sides[b.dataset.side] : null;
       if (rs && !b.disabled) b.addEventListener("click", function () { openConfirm(rs, b); });
     });
@@ -626,8 +751,10 @@
     skel.innerHTML = skeletonHTML(4);
     host.appendChild(skel);
     var picks;
-    try { picks = await getJSON("picks/" + sport.id + ".json"); } catch (e) { skel.remove(); bar.hidden = true; return false; }
+    var sample = sport.id === "cbb" && /(?:^|[?&])sample=agents(?:&|$)/.test(location.search);
+    try { picks = await getJSON(sample ? "picks/sample/cbb-agents.json" : "picks/" + sport.id + ".json"); } catch (e) { skel.remove(); bar.hidden = true; return false; }
     if (token !== seq) { skel.remove(); return true; }   // another sport was opened meanwhile
+    if (sample) picks = {generated_at: new Date().toISOString(), games: sampleGames(picks)};
     var games = (picks.games || []).filter(function (g) {
       return !g.start_time || Date.parse(g.start_time) > Date.now() - 3 * 3600e3;
     }).sort(function (a, b) { return Date.parse(a.start_time || 0) - Date.parse(b.start_time || 0); });
@@ -637,6 +764,12 @@
 
     var p = prefs();
     var wrap = el("div", "gc-wrap");
+    if (sample) {
+      var note = el("p", "gc-stale gc-sample");
+      note.setAttribute("role", "note");
+      note.textContent = "Sample games with made-up teams and agent notes, to show how the drop-downs look. These are not real games.";
+      wrap.appendChild(note);
+    }
     var age = staleHours(picks.generated_at);
     if (age != null && age >= STALE_HOURS) {
       var stale = el("p", "gc-stale");
@@ -668,6 +801,11 @@
     tools.appendChild(summary);
     tools.appendChild(ctrls);
     wrap.appendChild(tools);
+    if (sport.id === "cbb" && !games.some(hasAgents)) {
+      var off = el("p", "gc-dim gc-agents-off");
+      off.textContent = "The agent team's view of each game will show under its card once the agents run with the daily predictions.";
+      wrap.appendChild(off);
+    }
 
     var upList = el("div", "gc-list");
     wrap.appendChild(upList);
