@@ -13,9 +13,11 @@
  * Keys
  *   - The Key ID and Secret are typed in on the device and kept in this
  *     page's memory only. They are never written to this repo, sent anywhere
- *     but api.polymarket.us, or saved unless "Keep on this device" is ticked,
- *     which is refused on shared hosts such as raw.githack.com, where pages
- *     from every other GitHub repo share the same browser storage.
+ *     but api.polymarket.us, or saved unless "Remember on this device" is
+ *     ticked. Remembering works only on the GitHub Pages address
+ *     (REMEMBER_HOSTS), never on shared hosts such as raw.githack.com, where
+ *     pages from every other GitHub repo share the same browser storage.
+ *     A remembered key sits in that browser's local storage until Forget key.
  *   - Orders are signed in the browser with Ed25519 (Web Crypto), as the
  *     Polymarket US authentication docs describe: sign
  *     timestamp + METHOD + path with the secret's 32-byte seed.
@@ -27,6 +29,9 @@
   var API = "https://api.polymarket.us";
   var SHARED_HOSTS = ["raw.githack.com", "rawcdn.githack.com", "raw.githubusercontent.com"];
   var STORE_KEY = "pmus-keys-v1";
+  // Hosts where "Remember on this device" is offered: this site's own GitHub
+  // Pages address. Only pages Ryan publishes there share its storage.
+  var REMEMBER_HOSTS = ["i-r0n.github.io"];
 
   // ── Pure helpers (tested in tests/bet.test.cjs) ─────────────────────────
 
@@ -231,14 +236,16 @@
 
   var api = {esc: esc, norm: norm, teamScore: teamScore, matchPick: matchPick, sideQuote: sideQuote,
     sizeBet: sizeBet, amountChoices: amountChoices, buildOrder: buildOrder, pkcs8FromSecret: pkcs8FromSecret, b64encode: b64encode,
-    signingMessage: signingMessage, isSharedHost: function (h) { return SHARED_HOSTS.indexOf(h) >= 0; }};
+    signingMessage: signingMessage, isSharedHost: function (h) { return SHARED_HOSTS.indexOf(h) >= 0; },
+    canRemember: function (h) { return REMEMBER_HOSTS.indexOf(String(h || "").toLowerCase()) >= 0; }};
   root.PMUSBet = api;
   if (typeof module !== "undefined") module.exports = api;
   if (typeof document === "undefined") return;
 
   // ── Browser part ─────────────────────────────────────────────────────────
 
-  var keys = null;          // {id, secret} in memory only
+  var keys = null;          // {id, secret}, in memory (and local storage if remembered)
+  var remembered = false;   // true when this browser has the key saved
   var cryptoKey = null;
   var config = {};          // from sports.json: live_betting, bet_amount_usd
   var panel, list, status;
@@ -246,7 +253,7 @@
   function loadKeys() {
     try {
       var s = localStorage.getItem(STORE_KEY);
-      if (s && !api.isSharedHost(location.hostname)) keys = JSON.parse(s);
+      if (s && api.canRemember(location.hostname)) { keys = JSON.parse(s); remembered = true; }
       else if (s) localStorage.removeItem(STORE_KEY);
     } catch (e) { /* storage off */ }
   }
@@ -425,22 +432,29 @@
   }
 
   // ── Key entry ───────────────────────────────────────────────────────────
+  function forgetKey() {
+    keys = null; cryptoKey = null; remembered = false;
+    try { localStorage.removeItem(STORE_KEY); } catch (x) {}
+    refreshAll();
+  }
+
   function openKeys() {
-    var shared = api.isSharedHost(location.hostname);
+    var canKeep = api.canRemember(location.hostname);
     sheet.innerHTML =
       '<form method="dialog" class="pm-sheet">' +
       '<h2>Polymarket US API key</h2>' +
       '<p class="pm-dim">Make a key at polymarket.us/developer. It stays on this device and goes only to api.polymarket.us.</p>' +
       '<label>Key ID <input name="id" autocomplete="off" spellcheck="false"></label>' +
       '<label>Secret Key <input name="secret" type="password" autocomplete="off" spellcheck="false"></label>' +
-      '<label class="pm-check"><input name="keep" type="checkbox"' + (shared ? " disabled" : "") + '> Keep on this device</label>' +
-      (shared ? '<p class="pm-dim">Saving is off here: raw.githack.com serves every GitHub repo from one address, so any page on it could read what this page saves. The key lasts until you close this tab.</p>' : "") +
+      '<label class="pm-check"><input name="keep" type="checkbox"' + (canKeep ? " checked" : " disabled") + '> Remember on this device</label>' +
+      (canKeep ? '<p class="pm-dim">Saved in this browser only, until you tap Forget key. Any other page you publish at ' + esc(location.hostname) + ' could read it, so publish only your own pages there.</p>'
+               : '<p class="pm-dim">Remembering works only at ' + esc(REMEMBER_HOSTS[0]) + '. Here the key lasts until you close this tab.</p>') +
       '<div class="pm-actions"><button value="cancel">Cancel</button> <button value="ok" class="pm-go">Use key</button>' +
       (keys ? ' <button value="forget">Forget key</button>' : "") + '</div><p class="pm-result" role="status"></p></form>';
     var form = sheet.querySelector("form");
     form.addEventListener("submit", async function (e) {
       var v = e.submitter && e.submitter.value;
-      if (v === "forget") { keys = null; cryptoKey = null; try { localStorage.removeItem(STORE_KEY); } catch (x) {} refreshAll(); return; }
+      if (v === "forget") { forgetKey(); return; }
       if (v !== "ok") return;
       e.preventDefault();
       var out = form.querySelector(".pm-result");
@@ -451,7 +465,8 @@
       try {
         var r = await authed("GET", "/v1/orders/open");
         if (!r.ok) throw new Error("Polymarket US answered " + r.status);
-        if (form.keep.checked && !shared) localStorage.setItem(STORE_KEY, JSON.stringify(keys));
+        if (form.keep.checked && canKeep) { localStorage.setItem(STORE_KEY, JSON.stringify(keys)); remembered = true; }
+        else { try { localStorage.removeItem(STORE_KEY); } catch (x) {} remembered = false; }
         sheet.close(); refreshAll();
       } catch (x) {
         keys = null; cryptoKey = null;
@@ -477,7 +492,9 @@
 
   var current = null;
   function refreshAll() {
-    document.getElementById("pm-connect").textContent = keys ? "API key connected" : "Connect API key";
+    document.getElementById("pm-connect").textContent = keys ? (remembered ? "API key remembered" : "API key connected") : "Connect API key";
+    // Forget key shows whenever a key is held, even with betting off.
+    document.getElementById("pm-forget").hidden = !keys;
     show(current);
   }
 
@@ -486,13 +503,14 @@
     panel = panelEl;
     panel.innerHTML =
       '<details open><summary>Polymarket US <span class="pm-dim">· prices for these picks</span></summary>' +
-      '<div class="pm-bar"><span class="pm-status"></span> <button id="pm-connect" type="button"></button> <button id="pm-reload" type="button">Refresh prices</button></div>' +
+      '<div class="pm-bar"><span class="pm-status"></span> <button id="pm-connect" type="button"></button> <button id="pm-forget" type="button" hidden>Forget key</button> <button id="pm-reload" type="button">Refresh prices</button></div>' +
       '<ul class="pm-list"></ul></details><dialog class="pm-dialog"></dialog>';
     list = panel.querySelector(".pm-list");
     status = panel.querySelector(".pm-status");
     sheet = panel.querySelector("dialog");
     loadKeys();
     document.getElementById("pm-connect").addEventListener("click", openKeys);
+    document.getElementById("pm-forget").addEventListener("click", forgetKey);
     document.getElementById("pm-reload").addEventListener("click", function () { show(current); });
     if (!config.live_betting) document.getElementById("pm-connect").hidden = true;
     refreshAll();

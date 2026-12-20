@@ -46,9 +46,13 @@ it moved. Nothing is placed automatically, and orders are never retried.
 The bet sheet starts at `bet_amount_usd` ($2) with quick picks from
 `bet_amount_options` ($4, $8) and a Custom amount.
 
-The key never goes in this repo. It stays in the open tab, signed requests
-go only to `api.polymarket.us`, and "Keep on this device" is refused on
-raw.githack.com, where every GitHub repo's pages share browser storage.
+The key never goes in this repo. It stays in the open tab, and signed
+requests go only to `api.polymarket.us`. "Remember on this device" saves it
+in that browser's local storage, but only on the GitHub Pages address
+(`i-r0n.github.io`), so it is typed once per device; Forget key clears it.
+Remembering is refused on raw.githack.com, where every GitHub repo's pages
+share browser storage. Any other page published at `i-r0n.github.io` shares
+that storage too, so publish only your own pages there.
 Revoke a key at polymarket.us/developer if a device is lost. Code:
 `bet/bet.js`; tests: `node --test tests/bet.test.cjs`.
 

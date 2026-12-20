@@ -96,3 +96,12 @@ test("bet amounts: $2 default with $4, $8 quick picks", () => {
   assert.deepStrictEqual(B.amountChoices({bet_amount_usd: 4, bet_amount_options: [4, 8]}), [4, 8]);
   assert.deepStrictEqual(B.amountChoices({bet_amount_usd: 0, bet_amount_options: ["x", 10]}), [2, 10]);
 });
+
+test("remember on this device: only on the GitHub Pages address", () => {
+  assert.equal(B.canRemember("i-r0n.github.io"), true);
+  assert.equal(B.canRemember("I-R0N.github.io"), true);
+  assert.equal(B.canRemember("raw.githack.com"), false);
+  assert.equal(B.canRemember("someone-else.github.io"), false);
+  assert.equal(B.canRemember("i-r0n.github.io.evil.example"), false);
+  assert.equal(B.canRemember(""), false);
+});
