@@ -67,8 +67,10 @@ Revoke a key at polymarket.us/developer if a device is lost. Code:
 `index.html` is built for phones first and grows to two and three columns on
 wider screens. Styles live in `assets/app.css` (dark by default, light when the
 device is light; text colors meet WCAG AA). Game cards show times in Eastern
-time, a model-vs-market bar, the edge (model chance minus price, in points),
-what the default bet pays, and the Bet button. Games that have started move
+time and, like Polymarket's own game cards, one outcome button per team:
+its price, what the default bet pays, and the model's chance and edge (model
+chance minus price, in points) for that team. Either team can be bet; the
+model's pick is outlined and a side with an edge of 5 points or more is green. Games that have started move
 to a collapsed "In progress" section, where the edge is hidden because the
 price is live. Sort by time or best edge and the "Value only" filter (edge of
 5 points or more) are remembered on the device. Model controls sit in a

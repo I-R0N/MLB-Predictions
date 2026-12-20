@@ -121,29 +121,45 @@ test("projected score from spread and total", () => {
 const G = {id: "1", start_time: "2030-01-01T01:00Z", neutral_site: true, pick: "home", pick_prob: 0.66, spread: 5.8, total: 147.2,
   home: {name: "Creighton Bluejays", abbr: "CREI", win_prob: 0.66}, away: {name: "Villanova Wildcats", abbr: "VILL", win_prob: 0.34}};
 
-test("card shows prediction, price, $2 estimate and a disabled Bet while betting is off", () => {
-  const r = {m: {market: {minimumTradeQty: 0.01}}, q: {cost: 0.58, tradable: true}};
-  const h = B.cardHTML({g: G, r, amount: 2, liveBetting: false, hasKey: false, now: Date.parse("2029-12-31T00:00Z")});
+// Both sides of one market: CREI is the long side (ask 0.58), VILL the short side (bid 0.56 -> costs 0.44).
+const crei = {id: 10, name: 'Creighton', alias: 'Bluejays'}, vill = {id: 11, name: 'Villanova', alias: 'Wildcats'};
+const M = market('aec-cbb-vill-crei', crei, vill, 0.56, 0.58);
+const both = () => B.priceRow(G, {market: M, home: crei, away: vill});
+
+test("card shows both teams' prices, what $2 pays on each, and disabled Bets while betting is off", () => {
+  const h = B.cardHTML({g: G, r: both(), amount: 2, liveBetting: false, hasKey: false, now: Date.parse("2029-12-31T00:00Z")});
   assert.match(h, /Villanova Wildcats/);
   assert.match(h, /66%/);
-  assert.match(h, /<span>Market<\/span><b>58¢/);
-  assert.match(h, /class="gc-edge gc-edge-pos"[^>]*>\+8<small> edge/);
-  assert.match(h, /<span>\$2 pays<\/span><b>\$3\.00<\/b><em class="gc-t-pos">\+\$1\.26/);
-  assert.match(h, /3 contracts of Creighton Bluejays for \$1\.74 at 58¢, before fees\. Pays nothing if Villanova Wildcats wins/);
-  assert.match(h, /<button type="button" class="gc-bet" disabled>Bet \$2 on CREI <span class="gc-why">· Betting is off/);
+  assert.match(h, /data-side="away" disabled[^>]*><span class="gc-out-top"><span class="gc-out-team">VILL<\/span><span class="gc-out-price">44¢/);
+  assert.match(h, /data-side="home" disabled[^>]*><span class="gc-out-top"><span class="gc-out-team">CREI<\/span><span class="gc-out-price">58¢/);
+  assert.match(h, /\$2 pays <b>\$4\.00<\/b>[^]*\$2 pays <b>\$3\.00<\/b>/);   // VILL 4 x 44c, then CREI 3 x 58c
+  assert.match(h, /Model 34% · <b class="gc-t-neg">−10<\/b>/);
+  assert.match(h, /Model 66% · <b class="gc-t-pos">\+8<\/b>/);
+  assert.match(h, /gc-out-home gc-out-pick gc-out-value/);
+  assert.match(h, /class="gc-edge gc-edge-pos"[^>]*>\+8<small> CREI/);
+  assert.match(h, /<b>Betting is off\.<\/b>/);
   assert.match(h, /Neutral/);
 });
 
-test("card with betting on and a key has a live Bet button", () => {
-  const r = {m: {market: {minimumTradeQty: 0.01}}, q: {cost: 0.58, tradable: true}};
-  const h = B.cardHTML({g: G, r, amount: 2, liveBetting: true, hasKey: true, now: 0});
-  assert.match(h, /<button type="button" class="gc-bet">Bet \$2 on CREI<\/button>/);
+test("card with betting on and a key has a live Bet button on each side", () => {
+  const h = B.cardHTML({g: G, r: both(), amount: 2, liveBetting: true, hasKey: true, now: 0});
+  assert.doesNotMatch(h, /gc-out[^"]*" data-side="(home|away)" disabled/);
+  assert.equal((h.match(/class="gc-out gc-out-/g) || []).length, 2);
+});
+
+test("each side buys its own contract: long side at the ask, short side at 1 - bid", () => {
+  const r = both();
+  assert.deepEqual([r.sides.home.q.intent, r.sides.home.q.cost], ['ORDER_INTENT_BUY_LONG', 0.58]);
+  assert.deepEqual([r.sides.away.q.intent, r.sides.away.q.cost, r.sides.away.q.longPrice], ['ORDER_INTENT_BUY_SHORT', 0.44, 0.56]);
+  assert.equal(r, r.sides.home);   // the row itself is the model's pick
+  const o = B.buildOrder(M, r.sides.away.q, 4);
+  assert.deepEqual([o.intent, o.price.value, o.quantity], ['ORDER_INTENT_BUY_SHORT', '0.56', 4]);
 });
 
 test("card without a market says so and has no Bet button", () => {
   const h = B.cardHTML({g: G, r: null, amount: 2, liveBetting: true, hasKey: true, now: 0});
   assert.match(h, /No Polymarket US market for this game/);
-  assert.doesNotMatch(h, /gc-bet/);
+  assert.doesNotMatch(h, /gc-out/);
 });
 
 test("card escapes team names", () => {

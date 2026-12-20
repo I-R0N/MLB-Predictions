@@ -57,40 +57,55 @@ test('stale picks age in hours', () => {
   assert.equal(B.staleHours(null, NOW), null);
 });
 
-test('card: edge chip, model and market figures, payout and track', () => {
-  const h = B.cardHTML({g: G('2026-12-20T17:00Z'), r: R(0.40), amount: 2, liveBetting: false, hasKey: false, now: NOW});
+const teamH = {id: 1, name: 'Colgate', alias: 'Raiders'}, teamA = {id: 2, name: 'Siena', alias: 'Saints'};
+const mkt = (bid, ask) => ({slug: 's', minimumTradeQty: 1, bestBidQuote: bid == null ? undefined : {value: String(bid)}, bestAskQuote: ask == null ? undefined : {value: String(ask)},
+  marketSides: [{long: true, teamId: 1, team: teamH, tradable: true}, {long: false, teamId: 2, team: teamA, tradable: true}]});
+const row = (g, bid, ask) => B.priceRow(g, {market: mkt(bid, ask), home: teamH, away: teamA});
+
+test('either side: edge per team and the best one wins the header chip', () => {
+  const g = G('2026-12-20T17:00Z');                // model: COLG 69%, SIE 31%
+  const r = row(g, 0.60, 0.62);                    // COLG costs 62c, SIE costs 40c
+  assert.equal(B.sideEdge(r.sides.home), 7);
+  assert.equal(B.sideEdge(r.sides.away), -9);
+  assert.deepEqual(B.bestEdge(g, r), {side: 'home', pts: 7});
+  const dog = row(g, 0.80, 0.82);                  // COLG 82c, SIE 20c: the underdog has the edge
+  assert.deepEqual(B.bestEdge(g, dog), {side: 'away', pts: 11});
+  const h = B.cardHTML({g, r: dog, amount: 2, liveBetting: false, hasKey: false, now: NOW});
+  assert.match(h, /class="gc-edge gc-edge-pos"[^>]*>\+11<small> SIE/);
+  assert.match(h, /gc-out-away gc-out-value/);
+  assert.match(h, /aria-label="Bet \$2 on Siena Saints at 20 cents, pays \$10\.00\. Model 31%, edge \+11 points\. Not available now"/);
   assert.match(h, /Tomorrow · 12:00 PM ET/);
-  assert.match(h, /class="gc-edge gc-edge-pos"[^>]*>\+29<small> edge/);
-  assert.match(h, /<span>Model<\/span><b>69%/);
-  assert.match(h, /<span>Market<\/span><b>40¢/);
-  assert.match(h, /<span>\$2 pays<\/span><b>\$5\.00<\/b><em class="gc-t-pos">\+\$3\.00/);
-  assert.match(h, /aria-label="Colgate Raiders: model 69%, market 40 cents, edge \+29 points"/);
-  assert.match(h, /class="gc-tick" style="left:40%"/);
-  assert.match(h, /gc-picked[^]*Colgate Raiders <span class="gc-tag">Pick/);
   assert.match(h, /COLG −5\.6/);
   assert.match(h, /Proj SIE 71–76 COLG/);
   assert.match(h, /O\/U 146\.7/);
+  assert.match(h, /gc-picked[^]*Colgate Raiders <span class="gc-tag">Pick/);
 });
 
-test('card for a started game: Live, no edge, a note about live prices, Bet kept', () => {
-  const h = B.cardHTML({g: G('2026-12-20T01:00Z'), r: R(0.99), amount: 2, liveBetting: false, hasKey: false, now: NOW});
+test('summary names the team with the best edge, underdog included', () => {
+  const g = G('x');
+  assert.equal(B.summaryText([{g, edge: 11, side: 'away', started: false}]), '1 upcoming game · 1 priced · 1 value pick (best Siena Saints +11)');
+});
+
+test('card for a started game: Live, no edges, a note about live prices', () => {
+  const h = B.cardHTML({g: G('2026-12-20T01:00Z'), r: row(G('2026-12-20T01:00Z'), 0.98, 0.99), amount: 2, liveBetting: false, hasKey: false, now: NOW});
   assert.match(h, /<span class="gc-live">Live<\/span>/);
-  assert.doesNotMatch(h, /gc-edge /);
-  assert.match(h, /Live in-game price/);
-  assert.match(h, /class="gc-bet"/);
+  assert.doesNotMatch(h, /gc-edge |gc-t-(pos|neg|flat)/);
+  assert.match(h, /Live in-game prices/);
+  assert.match(h, /gc-out-home/);
 });
 
 test('card while loading and with no market', () => {
-  assert.match(B.cardHTML({g: G('2026-12-20T17:00Z'), r: null, amount: 2, now: NOW, loading: true}), /Loading Polymarket US price/);
+  assert.match(B.cardHTML({g: G('2026-12-20T17:00Z'), r: null, amount: 2, now: NOW, loading: true}), /Loading Polymarket US prices/);
   const h = B.cardHTML({g: G('2026-12-20T17:00Z'), r: null, amount: 2, now: NOW});
   assert.match(h, /No Polymarket US market/);
-  assert.doesNotMatch(h, /gc-bet|gc-edge /);
+  assert.doesNotMatch(h, /gc-out|gc-edge /);
 });
 
-test('card with no seller says so', () => {
-  const h = B.cardHTML({g: G('2026-12-20T17:00Z'), r: R(null), amount: 2, now: NOW});
-  assert.match(h, /No one is selling Colgate Raiders right now/);
-  assert.match(h, /aria-label="Colgate Raiders: model 69%, no market price"/);
+test('a side with no seller says so', () => {
+  const g = G('2026-12-20T17:00Z');
+  const h = B.cardHTML({g, r: row(g, 0.60, null), amount: 2, now: NOW});
+  assert.match(h, /gc-out-team">COLG<\/span><span class="gc-out-price">–<\/span><\/span><span class="gc-out-pay">No sellers/);
+  assert.match(h, /gc-out-team">SIE<\/span><span class="gc-out-price">40¢/);
 });
 
 test('skeleton has the asked number of placeholder cards and hides from screen readers', () => {
