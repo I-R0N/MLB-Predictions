@@ -31,10 +31,16 @@ To add a sport, publish its report here as `<id>.html` and add an entry to
 
 ## Polymarket US prices and bets
 
-Each sport's tab shows a Polymarket US panel above its report: every pick
-from `picks/<id>.json` (written by that sport's model run) beside the
-Polymarket US price for the picked team, read from Polymarket US's public
-market data. `polymarket_league` in `sports.json` names the league.
+For a sport with a picks file (`picks/<id>.json`, written by that sport's
+model run) and a `polymarket_league` in `sports.json`, the page shows one
+card per game instead of the report frame: the model's win probabilities,
+spread, projected score and total, the Polymarket US price for the picked
+team, the edge, what the default bet (`bet_amount_usd`) would cost and pay
+at that price (before fees), and the Bet button. Prices come from
+Polymarket US's public market data and refresh every 30 seconds while the
+page is open. The full report stays one tap away at the bottom. The layout
+is built for phones first: one column, the whole page scrolls, large tap
+targets; two columns on wider screens.
 
 Betting is off until `live_betting` in `sports.json` is `true`. Then each
 pick gets a Bet button, which works only after a Polymarket US API key is

@@ -194,6 +194,72 @@
     return {quantity: qty, maxCost: round(qty * cost, 2), payout: qty};
   }
 
+  // What the default bet would cost and win at this price (whole contracts,
+  // before any Polymarket US fees).
+  function estimate(amountUsd, cost, market) {
+    var s = sizeBet(amountUsd, cost, market);
+    if (!s) return null;
+    return {amount: amountUsd, quantity: s.quantity, cost: s.maxCost, payout: s.payout, profit: round(s.payout - s.maxCost, 2)};
+  }
+
+  // Projected score from the model's spread (home margin) and total.
+  function projScores(g) {
+    if (g.spread == null || g.total == null) return null;
+    return {home: Math.round((g.total + g.spread) / 2), away: Math.round((g.total - g.spread) / 2)};
+  }
+
+  function fmtMoney(x) { return "$" + Number(x).toFixed(2); }
+  function fmtAmt(v) { return "$" + (v % 1 ? Number(v).toFixed(2) : v); }
+  function fmtCents(x) { return x == null ? "–" : Math.round(x * 100) + "¢"; }
+  function fmtPct(x) { return x == null ? "–" : Math.round(x * 100) + "%"; }
+
+  // One game card: the model's prediction, the Polymarket US price for the
+  // picked side, the default bet's estimate and the Bet button, together.
+  // v: {g, r (match or null), amount, liveBetting, hasKey, now, loading}
+  function cardHTML(v) {
+    var g = v.g, r = v.r, pickT = g[g.pick], other = g[g.pick === "home" ? "away" : "home"];
+    var start = g.start_time ? Date.parse(g.start_time) : NaN;
+    var live = isFinite(start) && start <= (v.now || Date.now());
+    var when = isFinite(start) ? new Date(start).toLocaleString([], {weekday: "short", hour: "numeric", minute: "2-digit"}) : "";
+    var ps = projScores(g);
+    var hp = Math.round((g.home.win_prob || 0) * 100), ap = Math.round((g.away.win_prob || 0) * 100);
+    var fav = g.spread == null ? "" : (g.spread >= 0 ? g.home : g.away);
+    var h =
+      '<div class="gc-top"><span class="gc-when">' + (live ? '<span class="gc-live">Started</span> ' : "") + esc(when) + '</span>' +
+      (g.neutral_site ? '<span class="gc-badge">Neutral</span>' : "") + '</div>' +
+      '<div class="gc-teams">' +
+        '<div class="gc-team' + (g.pick === "away" ? " gc-picked" : "") + '"><span class="gc-name">' + esc(g.away.name) + '</span><span class="gc-prob">' + ap + '%</span></div>' +
+        '<div class="gc-bar" aria-hidden="true"><span style="width:' + ap + '%"></span></div>' +
+        '<div class="gc-team' + (g.pick === "home" ? " gc-picked" : "") + '"><span class="gc-name"><span class="gc-at">@</span> ' + esc(g.home.name) + '</span><span class="gc-prob">' + hp + '%</span></div>' +
+      '</div>' +
+      '<div class="gc-stats">' +
+        (fav ? '<div><span>Spread</span><b>' + esc(fav.abbr || fav.name) + ' −' + Math.abs(g.spread).toFixed(1) + '</b></div>' : "") +
+        (ps ? '<div><span>Proj. score</span><b>' + esc(g.away.abbr || "Away") + ' ' + ps.away + ' – ' + ps.home + ' ' + esc(g.home.abbr || "Home") + '</b></div>' : "") +
+        (g.total != null ? '<div><span>Total</span><b>' + Number(g.total).toFixed(1) + '</b></div>' : "") +
+      '</div>' +
+      '<div class="gc-pm">';
+    if (v.loading) return h + '<p class="gc-dim">Loading Polymarket US price…</p></div>';
+    if (!r) return h + '<p class="gc-dim">No Polymarket US market for this game.</p></div>';
+    var q = r.q, cost = q && q.cost, edge = cost == null ? null : g.pick_prob - cost;
+    var est = cost == null ? null : estimate(v.amount, cost, r.m.market);
+    h += '<div class="gc-pmrow"><span>Pick <b>' + esc(pickT.name) + '</b></span>' +
+      '<span>Model <b>' + fmtPct(g.pick_prob) + '</b></span>' +
+      '<span>Price <b>' + fmtCents(cost) + '</b></span>' +
+      (edge == null ? "" : '<span>Edge <b class="' + (edge > 0 ? "gc-pos" : "gc-neg") + '">' + (edge > 0 ? "+" : edge < 0 ? "−" : "") + Math.abs(Math.round(edge * 100)) + ' pts</b></span>') +
+      '</div>';
+    if (!est) {
+      h += '<p class="gc-dim">' + (cost == null ? "No one is selling " + esc(pickT.name) + " right now." : "The " + fmtAmt(v.amount) + " bet doesn't buy a whole contract at this price.") + '</p>';
+    } else {
+      h += '<p class="gc-est">' + fmtAmt(v.amount) + ' bet: ' + est.quantity + ' contracts for ' + fmtMoney(est.cost) +
+        ', pays <b>' + fmtMoney(est.payout) + '</b> if ' + esc(pickT.name) + ' wins (<span class="gc-pos">+' + fmtMoney(est.profit) + '</span>). ' +
+        'Pays nothing if ' + esc(other.name) + ' wins.</p>';
+    }
+    var can = v.liveBetting && v.hasKey && est && q.tradable;
+    var why = !v.liveBetting ? "Betting is off" : !v.hasKey ? "Connect your API key to bet" : !q.tradable ? "Not open for trading" : !est ? "" : "";
+    h += '<button type="button" class="gc-bet"' + (can ? "" : " disabled") + '>Bet ' + fmtAmt(v.amount) + (why ? ' <span class="gc-why">· ' + esc(why) + '</span>' : "") + '</button>';
+    return h + '</div>';
+  }
+
   function buildOrder(market, quote, quantity) {
     return {
       marketSlug: market.slug,
@@ -235,7 +301,7 @@
   function signingMessage(ts, method, path) { return String(ts) + method.toUpperCase() + path; }
 
   var api = {esc: esc, norm: norm, teamScore: teamScore, matchPick: matchPick, sideQuote: sideQuote,
-    sizeBet: sizeBet, amountChoices: amountChoices, buildOrder: buildOrder, pkcs8FromSecret: pkcs8FromSecret, b64encode: b64encode,
+    sizeBet: sizeBet, estimate: estimate, projScores: projScores, cardHTML: cardHTML, amountChoices: amountChoices, buildOrder: buildOrder, pkcs8FromSecret: pkcs8FromSecret, b64encode: b64encode,
     signingMessage: signingMessage, isSharedHost: function (h) { return SHARED_HOSTS.indexOf(h) >= 0; },
     canRemember: function (h) { return REMEMBER_HOSTS.indexOf(String(h || "").toLowerCase()) >= 0; }};
   root.PMUSBet = api;
@@ -248,7 +314,7 @@
   var remembered = false;   // true when this browser has the key saved
   var cryptoKey = null;
   var config = {};          // from sports.json: live_betting, bet_amount_usd
-  var panel, list, status;
+  var panel, status;
 
   function loadKeys() {
     try {
@@ -298,60 +364,91 @@
 
   function setStatus(t) { status.textContent = t || ""; }
 
-  async function show(sport) {
-    panel.hidden = !sport || !sport.polymarket_league;
-    list.innerHTML = "";
-    if (panel.hidden) return;
-    setStatus("Loading " + sport.short + " picks and Polymarket US prices…");
-    var picks, events;
-    try {
-      picks = await getJSON("picks/" + sport.id + ".json");
-    } catch (e) {
-      setStatus("No " + sport.name + " picks file yet. It appears after the next model run.");
-      return;
-    }
-    try {
-      events = await leagueEvents(sport.polymarket_league);
-    } catch (e) {
-      setStatus("Couldn't load Polymarket US prices (" + e.message + ").");
-      return;
-    }
-    var games = (picks.games || []).filter(function (g) { return !g.start_time || Date.parse(g.start_time) > Date.now() - 3 * 3600e3; });
-    var rows = games.map(function (g) {
-      var m = matchPick(g, events);
-      var team = g[g.pick];
-      var r = {g: g, m: m, team: team, q: null};
-      if (m) r.q = sideQuote(m.market, (g.pick === "home" ? m.home : m.away).id);
-      return r;
-    });
-    var matched = rows.filter(function (r) { return r.m; }).length;
-    setStatus(matched + " of " + games.length + " picks have a Polymarket US market. Prices as of " +
-      new Date().toLocaleTimeString([], {hour: "numeric", minute: "2-digit"}) + "." +
-      (config.live_betting ? (keys ? "" : " Connect your API key to bet.") : " Betting is off."));
-    rows.forEach(function (r) { list.appendChild(rowEl(r, sport)); });
+  // ── Game cards ──────────────────────────────────────────────────────────
+  // index.html hands over the page area; for a sport with a picks file the
+  // cards replace that sport's report frame. Prices refresh every 30 s while
+  // the page is open and visible.
+  var REFRESH_MS = 30000;
+  var view = null;   // {sport, el, games, rows, timer}
+
+  function defaultAmount() { return amountChoices(config)[0]; }
+
+  function paint(i) {
+    var g = view.games[i], r = view.rows[i];
+    var card = view.cards[i];
+    card.innerHTML = cardHTML({g: g, r: r, amount: defaultAmount(), liveBetting: !!config.live_betting,
+      hasKey: !!keys, now: Date.now(), loading: view.loading});
+    var b = card.querySelector(".gc-bet");
+    if (b && !b.disabled) b.addEventListener("click", function () { openConfirm(r, b); });
   }
 
-  function rowEl(r, sport) {
-    var g = r.g;
-    var li = document.createElement("li");
-    var edge = r.q && r.q.cost != null ? g.pick_prob - r.q.cost : null;
-    var when = g.start_time ? new Date(g.start_time).toLocaleString([], {weekday: "short", hour: "numeric", minute: "2-digit"}) : "";
-    li.innerHTML =
-      '<div class="pm-game"><span class="pm-when">' + esc(when) + '</span> ' +
-      esc(g.away.name) + ' <span class="pm-at">@</span> ' + esc(g.home.name) + '</div>' +
-      '<div class="pm-pick">Pick: <strong>' + esc(r.team.name) + '</strong> · model ' + pct(g.pick_prob) +
-      (r.m ? ' · price ' + cents(r.q && r.q.cost) + (edge == null ? "" : ' · <span class="' + (edge > 0 ? "pm-pos" : "pm-neg") + '">edge ' + (edge > 0 ? "+" : "") + Math.round(edge * 100) + ' pts</span>') : ' · <span class="pm-dim">no Polymarket US market found</span>') +
-      '</div>';
-    if (r.m && r.q && r.q.cost != null && r.q.tradable) {
-      var b = document.createElement("button");
-      b.className = "pm-bet";
-      b.textContent = "Bet";
-      b.disabled = !config.live_betting || !keys;
-      b.title = !config.live_betting ? "Betting is off in sports.json" : (!keys ? "Connect your Polymarket US API key first" : "");
-      b.addEventListener("click", function () { openConfirm(r, b); });
-      li.appendChild(b);
+  async function loadPrices() {
+    if (!view) return;
+    var v = view, events;
+    try {
+      events = await leagueEvents(v.sport.polymarket_league);
+    } catch (e) {
+      if (v !== view) return;
+      v.loading = false;
+      setStatus("Couldn't load Polymarket US prices (" + e.message + "). Predictions are below.");
+      v.games.forEach(function (_, i) { paint(i); });
+      return;
     }
-    return li;
+    if (v !== view) return;
+    v.loading = false;
+    v.rows = v.games.map(function (g) {
+      var m = matchPick(g, events);
+      if (!m) return null;
+      return {g: g, m: m, team: g[g.pick], q: sideQuote(m.market, (g.pick === "home" ? m.home : m.away).id)};
+    });
+    v.games.forEach(function (_, i) { paint(i); });
+    var matched = v.rows.filter(Boolean).length;
+    setStatus("Polymarket US prices for " + matched + " of " + v.games.length + " games, as of " +
+      new Date().toLocaleTimeString([], {hour: "numeric", minute: "2-digit", second: "2-digit"}) +
+      ". Winnings shown before fees. " +
+      (config.live_betting ? (keys ? "Each bet takes two taps." : "Connect your API key to bet.") : "Betting is off."));
+  }
+
+  // Returns true when cards were drawn; false means "show the report instead".
+  var seq = 0;
+  async function renderCards(sport, el) {
+    stopCards();
+    var token = ++seq;
+    if (!sport || !sport.polymarket_league) { bar.hidden = true; return false; }
+    var picks;
+    try { picks = await getJSON("picks/" + sport.id + ".json"); } catch (e) { bar.hidden = true; return false; }
+    if (token !== seq) return true;   // another sport was opened meanwhile
+    var games = (picks.games || []).filter(function (g) {
+      return !g.start_time || Date.parse(g.start_time) > Date.now() - 3 * 3600e3;
+    }).sort(function (a, b) { return Date.parse(a.start_time || 0) - Date.parse(b.start_time || 0); });
+    if (!games.length) { bar.hidden = true; return false; }
+    bar.hidden = false;
+    var list = document.createElement("div");
+    list.className = "gc-list";
+    el.appendChild(list);
+    view = {sport: sport, el: el, games: games, rows: games.map(function () { return null; }), cards: [], loading: true};
+    games.forEach(function (g, i) {
+      var c = document.createElement("article");
+      c.className = "gc";
+      list.appendChild(c);
+      view.cards.push(c);
+      paint(i);
+    });
+    var gen = picks.generated_at ? new Date(picks.generated_at) : null;
+    var foot = document.createElement("p");
+    foot.className = "gc-foot";
+    foot.innerHTML = (gen ? "Model picks from " + esc(gen.toLocaleString([], {weekday: "short", hour: "numeric", minute: "2-digit"})) + ". " : "") +
+      '<a href="' + esc(sport.page) + '" target="_blank" rel="noopener">Full ' + esc(sport.short || sport.name) + ' report</a>';
+    el.appendChild(foot);
+    setStatus("Loading Polymarket US prices…");
+    loadPrices();
+    view.timer = setInterval(function () { if (!document.hidden && !(sheet && sheet.open)) loadPrices(); }, REFRESH_MS);
+    return true;
+  }
+
+  function stopCards() {
+    if (view && view.timer) clearInterval(view.timer);
+    view = null;
   }
 
   // ── Confirm sheet: the only place an order is sent ──────────────────────
@@ -490,33 +587,33 @@
     out.textContent = "Connection check: " + res.join("; ") + ".";
   }
 
-  var current = null;
+  var bar;
   function refreshAll() {
     document.getElementById("pm-connect").textContent = keys ? (remembered ? "API key remembered" : "API key connected") : "Connect API key";
     // Forget key shows whenever a key is held, even with betting off.
     document.getElementById("pm-forget").hidden = !keys;
-    show(current);
+    if (view) view.games.forEach(function (_, i) { paint(i); });
   }
 
-  root.PMUSBet.init = function (cfg, panelEl) {
+  root.PMUSBet.init = function (cfg, barEl) {
     config = cfg || {};
-    panel = panelEl;
-    panel.innerHTML =
-      '<details open><summary>Polymarket US <span class="pm-dim">· prices for these picks</span></summary>' +
-      '<div class="pm-bar"><span class="pm-status"></span> <button id="pm-connect" type="button"></button> <button id="pm-forget" type="button" hidden>Forget key</button> <button id="pm-reload" type="button">Refresh prices</button></div>' +
-      '<ul class="pm-list"></ul></details><dialog class="pm-dialog"></dialog>';
-    list = panel.querySelector(".pm-list");
-    status = panel.querySelector(".pm-status");
-    sheet = panel.querySelector("dialog");
+    bar = panel = barEl;
+    bar.innerHTML =
+      '<span class="pm-status" role="status"></span>' +
+      '<span class="pm-btns"><button id="pm-reload" type="button">Refresh</button> <button id="pm-connect" type="button"></button> <button id="pm-forget" type="button" hidden>Forget key</button></span>' +
+      '<dialog class="pm-dialog"></dialog>';
+    status = bar.querySelector(".pm-status");
+    sheet = bar.querySelector("dialog");
     loadKeys();
     document.getElementById("pm-connect").addEventListener("click", openKeys);
     document.getElementById("pm-forget").addEventListener("click", forgetKey);
-    document.getElementById("pm-reload").addEventListener("click", function () { show(current); });
+    document.getElementById("pm-reload").addEventListener("click", function () { setStatus("Refreshing prices…"); loadPrices(); });
     if (!config.live_betting) document.getElementById("pm-connect").hidden = true;
     refreshAll();
     // index.html?pmprobe=1 checks, with no key, whether this browser may call
     // the order API from this page (a cross-origin check). Sends no order.
     if (/[?&]pmprobe=1/.test(location.search)) probe();
   };
-  root.PMUSBet.showSport = function (sport) { current = sport; show(sport); };
+  root.PMUSBet.renderCards = renderCards;
+  root.PMUSBet.stop = stopCards;
 })(typeof window === "undefined" ? globalThis : window);

@@ -105,3 +105,49 @@ test("remember on this device: only on the GitHub Pages address", () => {
   assert.equal(B.canRemember("i-r0n.github.io.evil.example"), false);
   assert.equal(B.canRemember(""), false);
 });
+
+test("game card estimate: $2 at 58c buys 3 contracts, pays $3, profit $1.26", () => {
+  const e = B.estimate(2, 0.58, {minimumTradeQty: 0.01});
+  assert.deepStrictEqual(e, {amount: 2, quantity: 3, cost: 1.74, payout: 3, profit: 1.26});
+  assert.equal(B.estimate(2, null, {}), null);
+});
+
+test("projected score from spread and total", () => {
+  assert.deepStrictEqual(B.projScores({spread: 5.8, total: 147.2}), {home: 77, away: 71});
+  assert.deepStrictEqual(B.projScores({spread: -3.7, total: 142.6}), {home: 69, away: 73});
+  assert.equal(B.projScores({spread: null, total: 140}), null);
+});
+
+const G = {id: "1", start_time: "2030-01-01T01:00Z", neutral_site: true, pick: "home", pick_prob: 0.66, spread: 5.8, total: 147.2,
+  home: {name: "Creighton Bluejays", abbr: "CREI", win_prob: 0.66}, away: {name: "Villanova Wildcats", abbr: "VILL", win_prob: 0.34}};
+
+test("card shows prediction, price, $2 estimate and a disabled Bet while betting is off", () => {
+  const r = {m: {market: {minimumTradeQty: 0.01}}, q: {cost: 0.58, tradable: true}};
+  const h = B.cardHTML({g: G, r, amount: 2, liveBetting: false, hasKey: false, now: Date.parse("2029-12-31T00:00Z")});
+  assert.match(h, /Villanova Wildcats/);
+  assert.match(h, /66%/);
+  assert.match(h, /Price <b>58¢/);
+  assert.match(h, /Edge <b class="gc-pos">\+8 pts/);
+  assert.match(h, /\$2 bet: 3 contracts for \$1\.74, pays <b>\$3\.00<\/b> if Creighton Bluejays wins/);
+  assert.match(h, /\+\$1\.26/);
+  assert.match(h, /<button type="button" class="gc-bet" disabled>Bet \$2 <span class="gc-why">· Betting is off/);
+  assert.match(h, /Neutral/);
+});
+
+test("card with betting on and a key has a live Bet button", () => {
+  const r = {m: {market: {minimumTradeQty: 0.01}}, q: {cost: 0.58, tradable: true}};
+  const h = B.cardHTML({g: G, r, amount: 2, liveBetting: true, hasKey: true, now: 0});
+  assert.match(h, /<button type="button" class="gc-bet">Bet \$2<\/button>/);
+});
+
+test("card without a market says so and has no Bet button", () => {
+  const h = B.cardHTML({g: G, r: null, amount: 2, liveBetting: true, hasKey: true, now: 0});
+  assert.match(h, /No Polymarket US market for this game/);
+  assert.doesNotMatch(h, /gc-bet/);
+});
+
+test("card escapes team names", () => {
+  const g = Object.assign({}, G, {away: {name: "<img src=x>", abbr: "X", win_prob: 0.3}});
+  const h = B.cardHTML({g, r: null, amount: 2, now: 0});
+  assert.doesNotMatch(h, /<img/);
+});
