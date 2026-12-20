@@ -515,7 +515,7 @@
     var on = sortItems(all.filter(function (x) { return x.started; }), "time");
     var shown = 0;
     up.forEach(function (x) {
-      var hide = v.valueOnly && !(x.edge != null && x.edge >= VALUE_PTS);
+      var hide = v.valueOnly && !v.loading && !(x.edge != null && x.edge >= VALUE_PTS);
       v.cards[x.i].hidden = hide;
       if (!hide) shown++;
       v.upList.appendChild(v.cards[x.i]);

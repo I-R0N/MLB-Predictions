@@ -122,7 +122,7 @@ input, select { font-size: 16px !important; } /* no zoom-in on iPhone */
 
 #ctl { padding: 0 14px 14px; font-size: 14px; border-top: 1px solid var(--line); }
 .ctl-head { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: baseline; color: var(--text-3); font-size: 13px; padding-top: 12px; }
-.ctl-report { color: var(--text-2); }
+.ctl-report { display: none; } /* shown in the drawer's summary line */
 .ctl-mode { margin-left: auto; }
 .ctl-head a, .ctl-info a, .ctl-sheet a { color: var(--accent); }
 .ctl-rows { display: grid; gap: 10px; margin-top: 12px; }
@@ -249,7 +249,8 @@ input, select { font-size: 16px !important; } /* no zoom-in on iPhone */
 .gc-tag { font-size: 10px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); vertical-align: 2px; margin-left: 4px; }
 .gc-meta { margin: -2px 0 0; color: var(--text-3); font-size: 13px; font-variant-numeric: tabular-nums; }
 
-.gc-pm { display: flex; flex-direction: column; gap: 10px; padding-top: 12px; border-top: 1px solid var(--line); margin-top: auto; }
+.gc-pm { display: flex; flex-direction: column; gap: 10px; padding-top: 12px; border-top: 1px solid var(--line); flex: 1; }
+.gc-pm .gc-bet { margin-top: auto; }
 .gc-figs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .gc-figs div { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
 .gc-figs div:nth-child(2) { align-items: center; }
