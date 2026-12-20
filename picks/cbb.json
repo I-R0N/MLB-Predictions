@@ -1,274 +1,8 @@
 {
  "schema": "picks.v1",
  "sport": "cbb",
- "generated_at": "2026-12-20T02:43:21.141489+00:00",
+ "generated_at": "2026-12-20T19:26:04.518347+00:00",
  "games": [
-  {
-   "id": "401920572",
-   "start_time": "2026-12-20T01:00Z",
-   "neutral_site": false,
-   "home": {
-    "name": "Creighton Bluejays",
-    "abbr": "CREI",
-    "win_prob": 0.663
-   },
-   "away": {
-    "name": "Villanova Wildcats",
-    "abbr": "VILL",
-    "win_prob": 0.337
-   },
-   "pick": "home",
-   "pick_prob": 0.663,
-   "spread": 5.8,
-   "total": 147.2
-  },
-  {
-   "id": "401917945",
-   "start_time": "2026-12-20T01:00Z",
-   "neutral_site": false,
-   "home": {
-    "name": "Oral Roberts Golden Eagles",
-    "abbr": "ORU",
-    "win_prob": 0.579
-   },
-   "away": {
-    "name": "Central Arkansas Bears",
-    "abbr": "CARK",
-    "win_prob": 0.421
-   },
-   "pick": "home",
-   "pick_prob": 0.579,
-   "spread": 2.5,
-   "total": 143.6
-  },
-  {
-   "id": "401917580",
-   "start_time": "2026-12-20T01:00Z",
-   "neutral_site": false,
-   "home": {
-    "name": "Portland Pilots",
-    "abbr": "PORT",
-    "win_prob": 0.492
-   },
-   "away": {
-    "name": "Wyoming Cowboys",
-    "abbr": "WYO",
-    "win_prob": 0.508
-   },
-   "pick": "away",
-   "pick_prob": 0.508,
-   "spread": 0.6,
-   "total": 153.5
-  },
-  {
-   "id": "401920466",
-   "start_time": "2026-12-20T01:30Z",
-   "neutral_site": false,
-   "home": {
-    "name": "St. John's Red Storm",
-    "abbr": "SJU",
-    "win_prob": 0.773
-   },
-   "away": {
-    "name": "DePaul Blue Demons",
-    "abbr": "DEP",
-    "win_prob": 0.227
-   },
-   "pick": "home",
-   "pick_prob": 0.773,
-   "spread": 9.9,
-   "total": 148.9
-  },
-  {
-   "id": "401925870",
-   "start_time": "2026-12-20T02:00Z",
-   "neutral_site": true,
-   "home": {
-    "name": "Tulsa Golden Hurricane",
-    "abbr": "TLSA",
-    "win_prob": 0.362
-   },
-   "away": {
-    "name": "Utah State Aggies",
-    "abbr": "USU",
-    "win_prob": 0.638
-   },
-   "pick": "away",
-   "pick_prob": 0.638,
-   "spread": -2.3,
-   "total": 150.1
-  },
-  {
-   "id": "401918081",
-   "start_time": "2026-12-20T02:00Z",
-   "neutral_site": true,
-   "home": {
-    "name": "Cincinnati Bearcats",
-    "abbr": "CIN",
-    "win_prob": 0.696
-   },
-   "away": {
-    "name": "Clemson Tigers",
-    "abbr": "CLEM",
-    "win_prob": 0.304
-   },
-   "pick": "home",
-   "pick_prob": 0.696,
-   "spread": 8.3,
-   "total": 143.3
-  },
-  {
-   "id": "401917581",
-   "start_time": "2026-12-20T02:00Z",
-   "neutral_site": false,
-   "home": {
-    "name": "Loyola Marymount Lions",
-    "abbr": "LMU",
-    "win_prob": 0.417
-   },
-   "away": {
-    "name": "Cal State Bakersfield Roadrunners",
-    "abbr": "CSUB",
-    "win_prob": 0.583
-   },
-   "pick": "away",
-   "pick_prob": 0.583,
-   "spread": -0.6,
-   "total": 150.9
-  },
-  {
-   "id": "401921677",
-   "start_time": "2026-12-20T03:00Z",
-   "neutral_site": true,
-   "home": {
-    "name": "San Diego State Aztecs",
-    "abbr": "SDSU",
-    "win_prob": 0.73
-   },
-   "away": {
-    "name": "BYU Cougars",
-    "abbr": "BYU",
-    "win_prob": 0.27
-   },
-   "pick": "home",
-   "pick_prob": 0.73,
-   "spread": 7.3,
-   "total": 148.2
-  },
-  {
-   "id": "401920302",
-   "start_time": "2026-12-20T03:00Z",
-   "neutral_site": false,
-   "home": {
-    "name": "Cal State Northridge Matadors",
-    "abbr": "CSUN",
-    "win_prob": 0.999
-   },
-   "away": {
-    "name": "La Sierra Golden Eagles",
-    "abbr": "LSIU",
-    "win_prob": 0.001
-   },
-   "pick": "home",
-   "pick_prob": 0.999,
-   "spread": 37.7,
-   "total": 162.2
-  },
-  {
-   "id": "401909756",
-   "start_time": "2026-12-20T03:00Z",
-   "neutral_site": false,
-   "home": {
-    "name": "Washington Huskies",
-    "abbr": "WASH",
-    "win_prob": 0.589
-   },
-   "away": {
-    "name": "Baylor Bears",
-    "abbr": "BAY",
-    "win_prob": 0.411
-   },
-   "pick": "home",
-   "pick_prob": 0.589,
-   "spread": 3.6,
-   "total": 145.1
-  },
-  {
-   "id": "401920928",
-   "start_time": "2026-12-20T17:00Z",
-   "neutral_site": false,
-   "home": {
-    "name": "Mount St. Mary's Mountaineers",
-    "abbr": "MSM",
-    "win_prob": 1.0
-   },
-   "away": {
-    "name": "Central Penn Knights",
-    "abbr": "CPC",
-    "win_prob": 0.0
-   },
-   "pick": "home",
-   "pick_prob": 1.0,
-   "spread": 44.2,
-   "total": 143.9
-  },
-  {
-   "id": "401920779",
-   "start_time": "2026-12-20T17:00Z",
-   "neutral_site": false,
-   "home": {
-    "name": "Colgate Raiders",
-    "abbr": "COLG",
-    "win_prob": 0.69
-   },
-   "away": {
-    "name": "Siena Saints",
-    "abbr": "SIE",
-    "win_prob": 0.31
-   },
-   "pick": "home",
-   "pick_prob": 0.69,
-   "spread": 5.6,
-   "total": 146.7
-  },
-  {
-   "id": "401912237",
-   "start_time": "2026-12-20T17:00Z",
-   "neutral_site": false,
-   "home": {
-    "name": "Rutgers Scarlet Knights",
-    "abbr": "RUTG",
-    "win_prob": 0.898
-   },
-   "away": {
-    "name": "Army Black Knights",
-    "abbr": "ARMY",
-    "win_prob": 0.102
-   },
-   "pick": "home",
-   "pick_prob": 0.898,
-   "spread": 15.8,
-   "total": 145.5
-  },
-  {
-   "id": "401909560",
-   "start_time": "2026-12-20T17:00Z",
-   "neutral_site": false,
-   "home": {
-    "name": "Boston College Eagles",
-    "abbr": "BC",
-    "win_prob": 0.933
-   },
-   "away": {
-    "name": "New Haven Chargers",
-    "abbr": "NHVN",
-    "win_prob": 0.067
-   },
-   "pick": "home",
-   "pick_prob": 0.933,
-   "spread": 16.9,
-   "total": 139.3
-  },
   {
    "id": "401909703",
    "start_time": "2026-12-20T18:00Z",
@@ -876,6 +610,291 @@
    "pick_prob": 0.54,
    "spread": 2.6,
    "total": 143.4
+  },
+  {
+   "id": "401929008",
+   "start_time": "2026-12-21T03:00Z",
+   "neutral_site": false,
+   "home": {
+    "name": "Hawai'i Rainbow Warriors",
+    "abbr": "HAW",
+    "win_prob": 0.553
+   },
+   "away": {
+    "name": "UC Irvine Anteaters",
+    "abbr": "UCI",
+    "win_prob": 0.447
+   },
+   "pick": "home",
+   "pick_prob": 0.553,
+   "spread": 2.1,
+   "total": 146.1
+  },
+  {
+   "id": "401911060",
+   "start_time": "2026-12-21T16:00Z",
+   "neutral_site": false,
+   "home": {
+    "name": "Massachusetts Minutemen",
+    "abbr": "MASS",
+    "win_prob": 1.0
+   },
+   "away": {
+    "name": "UMass Boston Beacons",
+    "abbr": "MBOS",
+    "win_prob": 0.0
+   },
+   "pick": "home",
+   "pick_prob": 1.0,
+   "spread": 46.2,
+   "total": 152.1
+  },
+  {
+   "id": "401926185",
+   "start_time": "2026-12-21T17:00Z",
+   "neutral_site": false,
+   "home": {
+    "name": "UNC Greensboro Spartans",
+    "abbr": "UNCG",
+    "win_prob": 0.999
+   },
+   "away": {
+    "name": "Carolina University Bruins",
+    "abbr": "CU",
+    "win_prob": 0.001
+   },
+   "pick": "home",
+   "pick_prob": 0.999,
+   "spread": 39.7,
+   "total": 147.3
+  },
+  {
+   "id": "401925715",
+   "start_time": "2026-12-21T17:00Z",
+   "neutral_site": false,
+   "home": {
+    "name": "Winthrop Eagles",
+    "abbr": "WIN",
+    "win_prob": 0.998
+   },
+   "away": {
+    "name": "Toccoa Falls Eagles",
+    "abbr": "TOCC",
+    "win_prob": 0.002
+   },
+   "pick": "home",
+   "pick_prob": 0.998,
+   "spread": 36.9,
+   "total": 157.9
+  },
+  {
+   "id": "401924996",
+   "start_time": "2026-12-21T17:00Z",
+   "neutral_site": false,
+   "home": {
+    "name": "Incarnate Word Cardinals",
+    "abbr": "UIW",
+    "win_prob": 0.374
+   },
+   "away": {
+    "name": "LSU New Orleans Privateers",
+    "abbr": "NOLA",
+    "win_prob": 0.626
+   },
+   "pick": "away",
+   "pick_prob": 0.626,
+   "spread": -3.9,
+   "total": 146.8
+  },
+  {
+   "id": "401921726",
+   "start_time": "2026-12-21T18:00Z",
+   "neutral_site": false,
+   "home": {
+    "name": "Miami Hurricanes",
+    "abbr": "MIA",
+    "win_prob": 0.884
+   },
+   "away": {
+    "name": "South Carolina Upstate Spartans",
+    "abbr": "UPST",
+    "win_prob": 0.116
+   },
+   "pick": "home",
+   "pick_prob": 0.884,
+   "spread": 18.3,
+   "total": 148.4
+  },
+  {
+   "id": "401929439",
+   "start_time": "2026-12-21T18:00Z",
+   "neutral_site": false,
+   "home": {
+    "name": "Troy Trojans",
+    "abbr": "TROY",
+    "win_prob": 0.996
+   },
+   "away": {
+    "name": "William Carey Crusaders",
+    "abbr": "WILC",
+    "win_prob": 0.004
+   },
+   "pick": "home",
+   "pick_prob": 0.996,
+   "spread": 31.3,
+   "total": 147.6
+  },
+  {
+   "id": "401929363",
+   "start_time": "2026-12-21T18:00Z",
+   "neutral_site": false,
+   "home": {
+    "name": "UT Arlington Mavericks",
+    "abbr": "UTA",
+    "win_prob": 0.994
+   },
+   "away": {
+    "name": "Arlington Baptist Patriots",
+    "abbr": "ABU",
+    "win_prob": 0.006
+   },
+   "pick": "home",
+   "pick_prob": 0.994,
+   "spread": 28.9,
+   "total": 150.5
+  },
+  {
+   "id": "401920970",
+   "start_time": "2026-12-21T18:00Z",
+   "neutral_site": false,
+   "home": {
+    "name": "Morehead State Eagles",
+    "abbr": "MORE",
+    "win_prob": 0.999
+   },
+   "away": {
+    "name": "Kentucky Christian Knights",
+    "abbr": "KCU",
+    "win_prob": 0.001
+   },
+   "pick": "home",
+   "pick_prob": 0.999,
+   "spread": 40.5,
+   "total": 162.4
+  },
+  {
+   "id": "401920814",
+   "start_time": "2026-12-21T19:00Z",
+   "neutral_site": false,
+   "home": {
+    "name": "Texas A&M Aggies",
+    "abbr": "TA&M",
+    "win_prob": 0.684
+   },
+   "away": {
+    "name": "North Florida Ospreys",
+    "abbr": "UNF",
+    "win_prob": 0.316
+   },
+   "pick": "home",
+   "pick_prob": 0.684,
+   "spread": 12.2,
+   "total": 157.9
+  },
+  {
+   "id": "401932195",
+   "start_time": "2026-12-21T19:00Z",
+   "neutral_site": false,
+   "home": {
+    "name": "Florida International Panthers",
+    "abbr": "FIU",
+    "win_prob": 1.0
+   },
+   "away": {
+    "name": "Trinity College of Jacksonville Eagles",
+    "abbr": "TCJ",
+    "win_prob": 0.0
+   },
+   "pick": "home",
+   "pick_prob": 1.0,
+   "spread": 48.3,
+   "total": 165.5
+  },
+  {
+   "id": "401928392",
+   "start_time": "2026-12-21T19:00Z",
+   "neutral_site": false,
+   "home": {
+    "name": "Grambling Tigers",
+    "abbr": "GRAM",
+    "win_prob": 0.463
+   },
+   "away": {
+    "name": "App State Mountaineers",
+    "abbr": "APP",
+    "win_prob": 0.537
+   },
+   "pick": "away",
+   "pick_prob": 0.537,
+   "spread": -0.9,
+   "total": 144.5
+  },
+  {
+   "id": "401923310",
+   "start_time": "2026-12-21T19:00Z",
+   "neutral_site": false,
+   "home": {
+    "name": "Maine Black Bears",
+    "abbr": "ME",
+    "win_prob": 0.282
+   },
+   "away": {
+    "name": "Merrimack Warriors",
+    "abbr": "MRMK",
+    "win_prob": 0.718
+   },
+   "pick": "away",
+   "pick_prob": 0.718,
+   "spread": -5.6,
+   "total": 137.7
+  },
+  {
+   "id": "401921112",
+   "start_time": "2026-12-21T19:00Z",
+   "neutral_site": false,
+   "home": {
+    "name": "Bellarmine Knights",
+    "abbr": "BELL",
+    "win_prob": 0.995
+   },
+   "away": {
+    "name": "IU Columbus Crimson Pride",
+    "abbr": "IUC",
+    "win_prob": 0.005
+   },
+   "pick": "home",
+   "pick_prob": 0.995,
+   "spread": 33.7,
+   "total": 145.1
+  },
+  {
+   "id": "401919791",
+   "start_time": "2026-12-21T19:00Z",
+   "neutral_site": false,
+   "home": {
+    "name": "Notre Dame Fighting Irish",
+    "abbr": "ND",
+    "win_prob": 0.866
+   },
+   "away": {
+    "name": "Le Moyne Dolphins",
+    "abbr": "LEM",
+    "win_prob": 0.134
+   },
+   "pick": "home",
+   "pick_prob": 0.866,
+   "spread": 14.7,
+   "total": 146.0
   }
  ]
 }
