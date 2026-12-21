@@ -77,6 +77,17 @@ price is live. Sort by time or best edge and the "Value only" filter (edge of
 drawer at the top. Paused and off sports show a short panel; their last report
 opens on tap.
 
+Under each CBB card are drop-downs, like the MLB page's: **Agent team** (the
+lead analyst's verdict, agents vs model vs rating, and one drop-down per
+specialist with their evidence and anything they asked the team to check) and
+**Team stats** (season numbers side by side, the better one highlighted). They
+read the optional `agents` and `stats` keys that cbb_predictor's
+`deploy/make_picks.py` writes into `picks/cbb.json`; a game without them shows
+no drop-down. The drop-downs are drawn once and sit outside the part of the
+card that refreshes with prices, so an open one stays open. To see them with
+made-up games, open the page with `?sample=agents`
+(`picks/sample/cbb-agents.json`).
+
 When you change a css or js file, bump the `?v=` value on every asset in
 `index.html` (one shared value; `tests/page.test.cjs` checks). GitHub Pages
 lets browsers keep files for 10 minutes, and without the bump a phone can load
