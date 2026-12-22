@@ -1,1587 +1,8 @@
 {
  "schema": "picks.v1",
  "sport": "cbb",
- "generated_at": "2026-12-21T22:41:52.789129+00:00",
+ "generated_at": "2026-12-22T03:19:46.275773+00:00",
  "games": [
-  {
-   "id": "401925735",
-   "start_time": "2026-12-21T21:00Z",
-   "neutral_site": false,
-   "home": {
-    "name": "Michigan Wolverines",
-    "abbr": "MICH",
-    "win_prob": 0.861,
-    "stats": {
-     "record": "7-5",
-     "home_record": "5-0",
-     "road_record": "0-2",
-     "ppg": 85.5,
-     "opp_ppg": 78.7,
-     "fg_pct": 45.776,
-     "3p_pct": 30.933,
-     "ft_pct": 72.157,
-     "rpg": 41.8,
-     "topg": 13.8
-    }
-   },
-   "away": {
-    "name": "Detroit Mercy Titans",
-    "abbr": "DETM",
-    "win_prob": 0.139,
-    "stats": {
-     "record": "2-8",
-     "home_record": "1-2",
-     "road_record": "1-4",
-     "ppg": 65.9,
-     "opp_ppg": 83.1,
-     "fg_pct": 38.049,
-     "3p_pct": 25.0,
-     "ft_pct": 68.75,
-     "rpg": 37.8,
-     "topg": 14.2
-    }
-   },
-   "pick": "home",
-   "pick_prob": 0.861,
-   "spread": 16.9,
-   "total": 153.5,
-   "score": {
-    "home": 85.2,
-    "away": 68.3
-   }
-  },
-  {
-   "id": "401917677",
-   "start_time": "2026-12-21T21:00Z",
-   "neutral_site": true,
-   "home": {
-    "name": "Tulsa Golden Hurricane",
-    "abbr": "TLSA",
-    "win_prob": 0.455,
-    "stats": {
-     "record": "9-4",
-     "home_record": "8-0",
-     "road_record": "1-0",
-     "ppg": 82.7,
-     "opp_ppg": 64.8,
-     "fg_pct": 46.174,
-     "3p_pct": 35.809,
-     "ft_pct": 72.622,
-     "rpg": 40.2,
-     "topg": 12.2
-    }
-   },
-   "away": {
-    "name": "San Francisco Dons",
-    "abbr": "SF",
-    "win_prob": 0.545,
-    "stats": {
-     "record": "9-5",
-     "home_record": "7-2",
-     "road_record": "2-0",
-     "ppg": 73.1,
-     "opp_ppg": 66.3,
-     "fg_pct": 43.291,
-     "3p_pct": 31.915,
-     "ft_pct": 67.143,
-     "rpg": 37.7,
-     "topg": 12.6
-    }
-   },
-   "pick": "away",
-   "pick_prob": 0.545,
-   "spread": -1.0,
-   "total": 146.3,
-   "score": {
-    "home": 72.6,
-    "away": 73.6
-   }
-  },
-  {
-   "id": "401921829",
-   "start_time": "2026-12-21T22:00Z",
-   "neutral_site": false,
-   "home": {
-    "name": "Vanderbilt Commodores",
-    "abbr": "VAN",
-    "win_prob": 0.932,
-    "stats": {
-     "record": "12-0",
-     "home_record": "9-0",
-     "road_record": "3-0",
-     "ppg": 91.1,
-     "opp_ppg": 62.4,
-     "fg_pct": 53.846,
-     "3p_pct": 38.255,
-     "ft_pct": 67.037,
-     "rpg": 41.3,
-     "topg": 10.4
-    }
-   },
-   "away": {
-    "name": "Milwaukee Panthers",
-    "abbr": "MILW",
-    "win_prob": 0.068,
-    "stats": {
-     "record": "2-11",
-     "home_record": "1-3",
-     "road_record": "1-8",
-     "ppg": 72.2,
-     "opp_ppg": 81.4,
-     "fg_pct": 44.302,
-     "3p_pct": 35.401,
-     "ft_pct": 71.77,
-     "rpg": 33.5,
-     "topg": 11.5
-    }
-   },
-   "pick": "home",
-   "pick_prob": 0.932,
-   "spread": 19.6,
-   "total": 147.3,
-   "score": {
-    "home": 83.5,
-    "away": 63.9
-   }
-  },
-  {
-   "id": "401929051",
-   "start_time": "2026-12-21T22:00Z",
-   "neutral_site": false,
-   "home": {
-    "name": "Western Illinois Leathernecks",
-    "abbr": "WIU",
-    "win_prob": 0.998,
-    "stats": {
-     "record": "3-11",
-     "home_record": "2-2",
-     "road_record": "1-6",
-     "ppg": 66.6,
-     "opp_ppg": 71.9,
-     "fg_pct": 40.938,
-     "3p_pct": 28.352,
-     "ft_pct": 67.089,
-     "rpg": 33.7,
-     "topg": 12.9
-    }
-   },
-   "away": {
-    "name": "East West Phantoms",
-    "abbr": "EAWE",
-    "win_prob": 0.002,
-    "stats": {
-     "ppg": 52.5,
-     "fg_pct": 30.769,
-     "3p_pct": 33.333,
-     "ft_pct": 44.444,
-     "rpg": 29.5,
-     "topg": 21.0
-    }
-   },
-   "pick": "home",
-   "pick_prob": 0.998,
-   "spread": 40.9,
-   "total": 154.7,
-   "score": {
-    "home": 97.8,
-    "away": 56.9
-   }
-  },
-  {
-   "id": "401917583",
-   "start_time": "2026-12-21T22:30Z",
-   "neutral_site": true,
-   "home": {
-    "name": "Santa Clara Broncos",
-    "abbr": "SCU",
-    "win_prob": 0.35,
-    "stats": {
-     "record": "8-5",
-     "home_record": "6-1",
-     "road_record": "1-1",
-     "ppg": 83.5,
-     "opp_ppg": 78.6,
-     "fg_pct": 44.97,
-     "3p_pct": 36.198,
-     "ft_pct": 78.462,
-     "rpg": 39.5,
-     "topg": 14.8
-    }
-   },
-   "away": {
-    "name": "Boise State Broncos",
-    "abbr": "BOIS",
-    "win_prob": 0.65,
-    "stats": {
-     "record": "9-3",
-     "home_record": "6-1",
-     "road_record": "0-1",
-     "ppg": 91.7,
-     "opp_ppg": 74.3,
-     "fg_pct": 47.174,
-     "3p_pct": 35.31,
-     "ft_pct": 72.563,
-     "rpg": 37.3,
-     "topg": 10.2
-    }
-   },
-   "pick": "away",
-   "pick_prob": 0.65,
-   "spread": -4.2,
-   "total": 150.0,
-   "score": {
-    "home": 72.9,
-    "away": 77.1
-   }
-  },
-  {
-   "id": "401920408",
-   "start_time": "2026-12-21T23:00Z",
-   "neutral_site": false,
-   "home": {
-    "name": "Virginia Tech Hokies",
-    "abbr": "VT",
-    "win_prob": 0.809,
-    "stats": {
-     "record": "10-3",
-     "home_record": "7-1",
-     "road_record": "0-1",
-     "ppg": 80.3,
-     "opp_ppg": 67.6,
-     "fg_pct": 46.271,
-     "3p_pct": 38.226,
-     "ft_pct": 73.047,
-     "rpg": 34.8,
-     "topg": 11.2
-    }
-   },
-   "away": {
-    "name": "VMI Keydets",
-    "abbr": "VMI",
-    "win_prob": 0.191,
-    "stats": {
-     "record": "8-5",
-     "home_record": "8-1",
-     "road_record": "0-4",
-     "ppg": 80.0,
-     "opp_ppg": 70.1,
-     "fg_pct": 42.312,
-     "3p_pct": 33.247,
-     "ft_pct": 72.727,
-     "rpg": 40.5,
-     "topg": 12.0
-    }
-   },
-   "pick": "home",
-   "pick_prob": 0.809,
-   "spread": 11.5,
-   "total": 145.6,
-   "score": {
-    "home": 78.5,
-    "away": 67.0
-   }
-  },
-  {
-   "id": "401920347",
-   "start_time": "2026-12-21T23:00Z",
-   "neutral_site": false,
-   "home": {
-    "name": "Purdue Boilermakers",
-    "abbr": "PUR",
-    "win_prob": 0.53,
-    "stats": {
-     "record": "7-6",
-     "home_record": "5-2",
-     "road_record": "1-1",
-     "ppg": 73.7,
-     "opp_ppg": 67.3,
-     "fg_pct": 46.676,
-     "3p_pct": 35.754,
-     "ft_pct": 76.098,
-     "rpg": 34.5,
-     "topg": 11.2
-    }
-   },
-   "away": {
-    "name": "California Baptist Lancers",
-    "abbr": "CBU",
-    "win_prob": 0.47,
-    "stats": {
-     "record": "5-6",
-     "home_record": "1-3",
-     "road_record": "3-2",
-     "ppg": 69.3,
-     "opp_ppg": 75.4,
-     "fg_pct": 40.58,
-     "3p_pct": 30.337,
-     "ft_pct": 73.75,
-     "rpg": 33.4,
-     "topg": 11.4
-    }
-   },
-   "pick": "home",
-   "pick_prob": 0.53,
-   "spread": 3.8,
-   "total": 141.9,
-   "score": {
-    "home": 72.8,
-    "away": 69.0
-   }
-  },
-  {
-   "id": "401909781",
-   "start_time": "2026-12-21T23:00Z",
-   "neutral_site": false,
-   "home": {
-    "name": "Iowa State Cyclones",
-    "abbr": "ISU",
-    "win_prob": 0.93,
-    "stats": {
-     "record": "9-3",
-     "home_record": "6-0",
-     "road_record": "1-0",
-     "ppg": 77.4,
-     "opp_ppg": 58.6,
-     "fg_pct": 45.479,
-     "3p_pct": 31.008,
-     "ft_pct": 69.288,
-     "rpg": 37.8,
-     "topg": 12.5
-    }
-   },
-   "away": {
-    "name": "Northern Arizona Lumberjacks",
-    "abbr": "NAU",
-    "win_prob": 0.07,
-    "stats": {
-     "record": "5-7",
-     "home_record": "4-1",
-     "road_record": "1-6",
-     "ppg": 73.9,
-     "opp_ppg": 76.3,
-     "fg_pct": 47.385,
-     "3p_pct": 36.806,
-     "ft_pct": 73.494,
-     "rpg": 33.4,
-     "topg": 13.5
-    }
-   },
-   "pick": "home",
-   "pick_prob": 0.93,
-   "spread": 18.3,
-   "total": 142.8,
-   "score": {
-    "home": 80.5,
-    "away": 62.3
-   }
-  },
-  {
-   "id": "401911216",
-   "start_time": "2026-12-21T23:30Z",
-   "neutral_site": true,
-   "home": {
-    "name": "George Washington Revolutionaries",
-    "abbr": "GW",
-    "win_prob": 0.373,
-    "stats": {
-     "record": "11-2",
-     "home_record": "9-0",
-     "road_record": "1-0",
-     "ppg": 82.2,
-     "opp_ppg": 62.8,
-     "fg_pct": 47.0,
-     "3p_pct": 35.215,
-     "ft_pct": 72.374,
-     "rpg": 42.0,
-     "topg": 12.5
-    }
-   },
-   "away": {
-    "name": "Utah State Aggies",
-    "abbr": "USU",
-    "win_prob": 0.627,
-    "stats": {
-     "record": "11-1",
-     "home_record": "7-0",
-     "road_record": "1-1",
-     "ppg": 97.0,
-     "opp_ppg": 69.4,
-     "fg_pct": 55.473,
-     "3p_pct": 40.741,
-     "ft_pct": 68.95,
-     "rpg": 40.9,
-     "topg": 9.7
-    }
-   },
-   "pick": "away",
-   "pick_prob": 0.627,
-   "spread": -2.4,
-   "total": 148.9,
-   "score": {
-    "home": 73.3,
-    "away": 75.7
-   }
-  },
-  {
-   "id": "401920950",
-   "start_time": "2026-12-21T23:30Z",
-   "neutral_site": false,
-   "home": {
-    "name": "Eastern Michigan Eagles",
-    "abbr": "EMU",
-    "win_prob": 0.999,
-    "stats": {
-     "record": "7-5",
-     "home_record": "5-0",
-     "road_record": "1-4",
-     "ppg": 71.2,
-     "opp_ppg": 65.3,
-     "fg_pct": 45.191,
-     "3p_pct": 33.628,
-     "ft_pct": 70.301,
-     "rpg": 34.8,
-     "topg": 13.9
-    }
-   },
-   "away": {
-    "name": "Grace Christian Tigers",
-    "abbr": "GCRU",
-    "win_prob": 0.001,
-    "stats": {
-     "ppg": 52.0,
-     "fg_pct": 31.667,
-     "3p_pct": 26.471,
-     "ft_pct": 71.429,
-     "rpg": 26.0,
-     "topg": 16.0
-    }
-   },
-   "pick": "home",
-   "pick_prob": 0.999,
-   "spread": 36.7,
-   "total": 147.1,
-   "score": {
-    "home": 91.9,
-    "away": 55.2
-   }
-  },
-  {
-   "id": "401909692",
-   "start_time": "2026-12-22T00:00Z",
-   "neutral_site": true,
-   "home": {
-    "name": "Duke Blue Devils",
-    "abbr": "DUKE",
-    "win_prob": 0.573,
-    "stats": {
-     "record": "10-2",
-     "home_record": "6-1",
-     "road_record": "1-0",
-     "ppg": 83.2,
-     "opp_ppg": 64.1,
-     "fg_pct": 45.892,
-     "3p_pct": 31.366,
-     "ft_pct": 72.807,
-     "rpg": 42.8,
-     "topg": 12.9
-    }
-   },
-   "away": {
-    "name": "Texas Tech Red Raiders",
-    "abbr": "TTU",
-    "win_prob": 0.427,
-    "stats": {
-     "record": "9-2",
-     "home_record": "7-0",
-     "ppg": 75.9,
-     "opp_ppg": 54.9,
-     "fg_pct": 44.462,
-     "3p_pct": 30.333,
-     "ft_pct": 72.174,
-     "rpg": 37.8,
-     "topg": 11.4
-    }
-   },
-   "pick": "home",
-   "pick_prob": 0.573,
-   "spread": 3.9,
-   "total": 144.6,
-   "score": {
-    "home": 74.2,
-    "away": 70.3
-   }
-  },
-  {
-   "id": "401906777",
-   "start_time": "2026-12-22T00:00Z",
-   "neutral_site": false,
-   "home": {
-    "name": "Florida Gators",
-    "abbr": "FLA",
-    "win_prob": 0.993,
-    "stats": {
-     "record": "10-2",
-     "home_record": "4-1",
-     "road_record": "1-0",
-     "ppg": 82.2,
-     "opp_ppg": 69.9,
-     "fg_pct": 50.075,
-     "3p_pct": 40.433,
-     "ft_pct": 68.896,
-     "rpg": 39.7,
-     "topg": 12.6
-    }
-   },
-   "away": {
-    "name": "Florida A&M Rattlers",
-    "abbr": "FAMU",
-    "win_prob": 0.007,
-    "stats": {
-     "record": "0-12",
-     "home_record": "0-1",
-     "road_record": "0-7",
-     "ppg": 60.4,
-     "opp_ppg": 85.8,
-     "fg_pct": 37.391,
-     "3p_pct": 31.136,
-     "ft_pct": 54.148,
-     "rpg": 32.1,
-     "topg": 15.8
-    }
-   },
-   "pick": "home",
-   "pick_prob": 0.993,
-   "spread": 31.1,
-   "total": 151.5,
-   "score": {
-    "home": 91.3,
-    "away": 60.2
-   }
-  },
-  {
-   "id": "401921771",
-   "start_time": "2026-12-22T00:00Z",
-   "neutral_site": false,
-   "home": {
-    "name": "West Virginia Mountaineers",
-    "abbr": "WVU",
-    "win_prob": 0.91,
-    "stats": {
-     "record": "11-2",
-     "home_record": "7-0",
-     "ppg": 81.3,
-     "opp_ppg": 61.9,
-     "fg_pct": 47.82,
-     "3p_pct": 35.78,
-     "ft_pct": 76.325,
-     "rpg": 35.5,
-     "topg": 9.7
-    }
-   },
-   "away": {
-    "name": "South Carolina State Bulldogs",
-    "abbr": "SCST",
-    "win_prob": 0.09,
-    "stats": {
-     "record": "4-9",
-     "home_record": "2-2",
-     "road_record": "2-7",
-     "ppg": 69.1,
-     "opp_ppg": 75.6,
-     "fg_pct": 39.625,
-     "3p_pct": 27.407,
-     "ft_pct": 66.968,
-     "rpg": 34.8,
-     "topg": 12.9
-    }
-   },
-   "pick": "home",
-   "pick_prob": 0.91,
-   "spread": 19.7,
-   "total": 142.1,
-   "score": {
-    "home": 80.9,
-    "away": 61.2
-   }
-  },
-  {
-   "id": "401932058",
-   "start_time": "2026-12-22T00:00Z",
-   "neutral_site": true,
-   "home": {
-    "name": "Howard Bison",
-    "abbr": "HOW",
-    "win_prob": 0.591,
-    "stats": {
-     "record": "7-7",
-     "home_record": "4-2",
-     "road_record": "2-4",
-     "ppg": 72.2,
-     "opp_ppg": 71.6,
-     "fg_pct": 43.462,
-     "3p_pct": 32.258,
-     "ft_pct": 63.636,
-     "rpg": 36.8,
-     "topg": 13.6
-    }
-   },
-   "away": {
-    "name": "Omaha Mavericks",
-    "abbr": "OMA",
-    "win_prob": 0.409,
-    "stats": {
-     "record": "6-8",
-     "home_record": "4-2",
-     "road_record": "1-3",
-     "ppg": 68.9,
-     "opp_ppg": 74.5,
-     "fg_pct": 40.177,
-     "3p_pct": 30.398,
-     "ft_pct": 70.0,
-     "rpg": 39.4,
-     "topg": 15.2
-    }
-   },
-   "pick": "home",
-   "pick_prob": 0.591,
-   "spread": 2.5,
-   "total": 143.2,
-   "score": {
-    "home": 72.8,
-    "away": 70.3
-   }
-  },
-  {
-   "id": "401926791",
-   "start_time": "2026-12-22T00:00Z",
-   "neutral_site": false,
-   "home": {
-    "name": "Kennesaw State Owls",
-    "abbr": "KENN",
-    "win_prob": 0.998,
-    "stats": {
-     "record": "9-3",
-     "home_record": "6-0",
-     "road_record": "3-1",
-     "ppg": 85.1,
-     "opp_ppg": 71.1,
-     "fg_pct": 45.817,
-     "3p_pct": 31.18,
-     "ft_pct": 68.323,
-     "rpg": 45.8,
-     "topg": 15.6
-    }
-   },
-   "away": {
-    "name": "Reinhardt Eagles",
-    "abbr": "RHDT",
-    "win_prob": 0.002,
-    "stats": {
-     "ppg": 51.5,
-     "fg_pct": 33.333,
-     "3p_pct": 27.027,
-     "ft_pct": 75.0,
-     "rpg": 26.5,
-     "topg": 13.5
-    }
-   },
-   "pick": "home",
-   "pick_prob": 0.998,
-   "spread": 32.0,
-   "total": 147.8,
-   "score": {
-    "home": 89.9,
-    "away": 57.9
-   }
-  },
-  {
-   "id": "401924943",
-   "start_time": "2026-12-22T00:00Z",
-   "neutral_site": false,
-   "home": {
-    "name": "Hofstra Pride",
-    "abbr": "HOF",
-    "win_prob": 0.656,
-    "stats": {
-     "record": "4-8",
-     "home_record": "3-2",
-     "road_record": "1-5",
-     "ppg": 66.4,
-     "opp_ppg": 69.4,
-     "fg_pct": 44.904,
-     "3p_pct": 37.19,
-     "ft_pct": 67.347,
-     "rpg": 35.0,
-     "topg": 13.3
-    }
-   },
-   "away": {
-    "name": "Bucknell Bison",
-    "abbr": "BUCK",
-    "win_prob": 0.344,
-    "stats": {
-     "record": "4-9",
-     "home_record": "3-3",
-     "road_record": "1-5",
-     "ppg": 69.2,
-     "opp_ppg": 76.8,
-     "fg_pct": 42.914,
-     "3p_pct": 31.62,
-     "ft_pct": 67.368,
-     "rpg": 29.6,
-     "topg": 13.7
-    }
-   },
-   "pick": "home",
-   "pick_prob": 0.656,
-   "spread": 5.1,
-   "total": 138.4,
-   "score": {
-    "home": 71.8,
-    "away": 66.6
-   }
-  },
-  {
-   "id": "401924863",
-   "start_time": "2026-12-22T00:00Z",
-   "neutral_site": false,
-   "home": {
-    "name": "Pepperdine Waves",
-    "abbr": "PEPP",
-    "win_prob": 0.674,
-    "stats": {
-     "record": "10-4",
-     "home_record": "7-1",
-     "road_record": "2-3",
-     "ppg": 86.4,
-     "opp_ppg": 69.1,
-     "fg_pct": 50.891,
-     "3p_pct": 36.22,
-     "ft_pct": 70.284,
-     "rpg": 39.1,
-     "topg": 11.6
-    }
-   },
-   "away": {
-    "name": "Quinnipiac Bobcats",
-    "abbr": "QUIN",
-    "win_prob": 0.326,
-    "stats": {
-     "record": "4-8",
-     "home_record": "3-3",
-     "road_record": "1-5",
-     "ppg": 68.4,
-     "opp_ppg": 77.1,
-     "fg_pct": 39.011,
-     "3p_pct": 33.333,
-     "ft_pct": 67.241,
-     "rpg": 34.5,
-     "topg": 11.3
-    }
-   },
-   "pick": "home",
-   "pick_prob": 0.674,
-   "spread": 6.6,
-   "total": 144.5,
-   "score": {
-    "home": 75.5,
-    "away": 68.9
-   }
-  },
-  {
-   "id": "401924725",
-   "start_time": "2026-12-22T00:00Z",
-   "neutral_site": false,
-   "home": {
-    "name": "Monmouth Hawks",
-    "abbr": "MONM",
-    "win_prob": 0.518,
-    "stats": {
-     "record": "1-12",
-     "home_record": "0-3",
-     "road_record": "1-8",
-     "ppg": 64.7,
-     "opp_ppg": 77.0,
-     "fg_pct": 38.015,
-     "3p_pct": 23.333,
-     "ft_pct": 74.603,
-     "rpg": 35.2,
-     "topg": 12.8
-    }
-   },
-   "away": {
-    "name": "Cornell Big Red",
-    "abbr": "COR",
-    "win_prob": 0.482,
-    "stats": {
-     "record": "8-4",
-     "home_record": "6-0",
-     "road_record": "2-4",
-     "ppg": 83.9,
-     "opp_ppg": 74.3,
-     "fg_pct": 47.594,
-     "3p_pct": 37.656,
-     "ft_pct": 69.565,
-     "rpg": 39.5,
-     "topg": 13.7
-    }
-   },
-   "pick": "home",
-   "pick_prob": 0.518,
-   "spread": -0.9,
-   "total": 148.9,
-   "score": {
-    "home": 74.0,
-    "away": 74.9
-   }
-  },
-  {
-   "id": "401922518",
-   "start_time": "2026-12-22T00:00Z",
-   "neutral_site": false,
-   "home": {
-    "name": "Northern Iowa Panthers",
-    "abbr": "UNI",
-    "win_prob": 0.681,
-    "stats": {
-     "record": "5-8",
-     "home_record": "5-0",
-     "road_record": "0-6",
-     "ppg": 75.3,
-     "opp_ppg": 78.8,
-     "fg_pct": 43.176,
-     "3p_pct": 31.65,
-     "ft_pct": 70.497,
-     "rpg": 33.0,
-     "topg": 12.2
-    }
-   },
-   "away": {
-    "name": "Bradley Braves",
-    "abbr": "BRAD",
-    "win_prob": 0.319,
-    "stats": {
-     "record": "4-8",
-     "home_record": "2-5",
-     "road_record": "0-3",
-     "ppg": 62.6,
-     "opp_ppg": 61.7,
-     "fg_pct": 39.542,
-     "3p_pct": 30.723,
-     "ft_pct": 70.053,
-     "rpg": 34.9,
-     "topg": 13.2
-    }
-   },
-   "pick": "home",
-   "pick_prob": 0.681,
-   "spread": 3.7,
-   "total": 141.5,
-   "score": {
-    "home": 72.6,
-    "away": 68.9
-   }
-  },
-  {
-   "id": "401922257",
-   "start_time": "2026-12-22T00:00Z",
-   "neutral_site": false,
-   "home": {
-    "name": "North Alabama Lions",
-    "abbr": "UNA",
-    "win_prob": 0.715,
-    "stats": {
-     "record": "6-7",
-     "home_record": "5-2",
-     "road_record": "1-5",
-     "ppg": 76.3,
-     "opp_ppg": 78.1,
-     "fg_pct": 43.734,
-     "3p_pct": 32.544,
-     "ft_pct": 73.103,
-     "rpg": 33.7,
-     "topg": 12.2
-    }
-   },
-   "away": {
-    "name": "West Florida Argonauts",
-    "abbr": "UWF",
-    "win_prob": 0.285,
-    "stats": {
-     "record": "4-10",
-     "home_record": "4-2",
-     "road_record": "0-6",
-     "ppg": 79.2,
-     "opp_ppg": 70.5,
-     "fg_pct": 43.079,
-     "3p_pct": 37.047,
-     "ft_pct": 74.618,
-     "rpg": 33.2,
-     "topg": 11.9
-    }
-   },
-   "pick": "home",
-   "pick_prob": 0.715,
-   "spread": 6.2,
-   "total": 148.7,
-   "score": {
-    "home": 77.4,
-    "away": 71.2
-   }
-  },
-  {
-   "id": "401922244",
-   "start_time": "2026-12-22T00:00Z",
-   "neutral_site": false,
-   "home": {
-    "name": "Stetson Hatters",
-    "abbr": "STET",
-    "win_prob": 0.354,
-    "stats": {
-     "record": "4-9",
-     "home_record": "4-0",
-     "road_record": "0-9",
-     "ppg": 73.8,
-     "opp_ppg": 80.1,
-     "fg_pct": 46.205,
-     "3p_pct": 35.161,
-     "ft_pct": 60.232,
-     "rpg": 33.3,
-     "topg": 12.9
-    }
-   },
-   "away": {
-    "name": "Tarleton State Texans",
-    "abbr": "TAR",
-    "win_prob": 0.646,
-    "stats": {
-     "record": "8-5",
-     "home_record": "6-0",
-     "road_record": "2-5",
-     "ppg": 75.4,
-     "opp_ppg": 72.4,
-     "fg_pct": 48.153,
-     "3p_pct": 32.472,
-     "ft_pct": 61.238,
-     "rpg": 35.2,
-     "topg": 13.6
-    }
-   },
-   "pick": "away",
-   "pick_prob": 0.646,
-   "spread": -3.6,
-   "total": 148.4,
-   "score": {
-    "home": 72.4,
-    "away": 76.0
-   }
-  },
-  {
-   "id": "401920420",
-   "start_time": "2026-12-22T00:00Z",
-   "neutral_site": false,
-   "home": {
-    "name": "High Point Panthers",
-    "abbr": "HPU",
-    "win_prob": 0.94,
-    "stats": {
-     "record": "13-1",
-     "home_record": "9-0",
-     "road_record": "1-1",
-     "ppg": 82.8,
-     "opp_ppg": 65.9,
-     "fg_pct": 48.619,
-     "3p_pct": 30.132,
-     "ft_pct": 75.439,
-     "rpg": 37.4,
-     "topg": 12.8
-    }
-   },
-   "away": {
-    "name": "Loyola Maryland Greyhounds",
-    "abbr": "L-MD",
-    "win_prob": 0.06,
-    "stats": {
-     "record": "4-8",
-     "home_record": "4-1",
-     "road_record": "0-6",
-     "ppg": 64.2,
-     "opp_ppg": 71.5,
-     "fg_pct": 38.692,
-     "3p_pct": 31.373,
-     "ft_pct": 71.094,
-     "rpg": 37.3,
-     "topg": 12.8
-    }
-   },
-   "pick": "home",
-   "pick_prob": 0.94,
-   "spread": 19.4,
-   "total": 143.4,
-   "score": {
-    "home": 81.4,
-    "away": 62.0
-   }
-  },
-  {
-   "id": "401919038",
-   "start_time": "2026-12-22T00:00Z",
-   "neutral_site": false,
-   "home": {
-    "name": "Wichita State Shockers",
-    "abbr": "WICH",
-    "win_prob": 0.72,
-    "stats": {
-     "record": "11-2",
-     "home_record": "9-0",
-     "road_record": "2-0",
-     "ppg": 87.2,
-     "opp_ppg": 69.9,
-     "fg_pct": 48.826,
-     "3p_pct": 41.566,
-     "ft_pct": 71.28,
-     "rpg": 42.5,
-     "topg": 11.1
-    }
-   },
-   "away": {
-    "name": "Jacksonville State Gamecocks",
-    "abbr": "JXST",
-    "win_prob": 0.28,
-    "stats": {
-     "record": "7-6",
-     "home_record": "6-1",
-     "road_record": "0-3",
-     "ppg": 75.1,
-     "opp_ppg": 71.1,
-     "fg_pct": 46.39,
-     "3p_pct": 36.364,
-     "ft_pct": 69.456,
-     "rpg": 35.0,
-     "topg": 12.1
-    }
-   },
-   "pick": "home",
-   "pick_prob": 0.72,
-   "spread": 6.1,
-   "total": 145.9,
-   "score": {
-    "home": 76.0,
-    "away": 69.9
-   }
-  },
-  {
-   "id": "401917974",
-   "start_time": "2026-12-22T00:00Z",
-   "neutral_site": false,
-   "home": {
-    "name": "Florida Gulf Coast Eagles",
-    "abbr": "FGCU",
-    "win_prob": 0.725,
-    "stats": {
-     "record": "6-7",
-     "home_record": "4-1",
-     "road_record": "1-5",
-     "ppg": 81.8,
-     "opp_ppg": 74.6,
-     "fg_pct": 47.229,
-     "3p_pct": 35.825,
-     "ft_pct": 79.817,
-     "rpg": 35.9,
-     "topg": 10.8
-    }
-   },
-   "away": {
-    "name": "Abilene Christian Wildcats",
-    "abbr": "ACU",
-    "win_prob": 0.275,
-    "stats": {
-     "record": "7-6",
-     "home_record": "6-2",
-     "road_record": "1-4",
-     "ppg": 82.2,
-     "opp_ppg": 75.0,
-     "fg_pct": 46.843,
-     "3p_pct": 36.119,
-     "ft_pct": 72.438,
-     "rpg": 34.8,
-     "topg": 11.2
-    }
-   },
-   "pick": "home",
-   "pick_prob": 0.725,
-   "spread": 7.8,
-   "total": 149.5,
-   "score": {
-    "home": 78.6,
-    "away": 70.9
-   }
-  },
-  {
-   "id": "401917910",
-   "start_time": "2026-12-22T00:00Z",
-   "neutral_site": false,
-   "home": {
-    "name": "West Georgia Wolves",
-    "abbr": "WGA",
-    "win_prob": 0.447,
-    "stats": {
-     "record": "5-8",
-     "home_record": "5-1",
-     "road_record": "0-7",
-     "ppg": 75.1,
-     "opp_ppg": 78.2,
-     "fg_pct": 40.77,
-     "3p_pct": 30.375,
-     "ft_pct": 63.258,
-     "rpg": 44.7,
-     "topg": 15.5
-    }
-   },
-   "away": {
-    "name": "Queens University Royals",
-    "abbr": "QUC",
-    "win_prob": 0.553,
-    "stats": {
-     "record": "8-7",
-     "home_record": "3-0",
-     "road_record": "4-7",
-     "ppg": 81.6,
-     "opp_ppg": 87.3,
-     "fg_pct": 47.528,
-     "3p_pct": 33.428,
-     "ft_pct": 74.713,
-     "rpg": 32.0,
-     "topg": 13.3
-    }
-   },
-   "pick": "away",
-   "pick_prob": 0.553,
-   "spread": -2.8,
-   "total": 153.3,
-   "score": {
-    "home": 75.2,
-    "away": 78.1
-   }
-  },
-  {
-   "id": "401911247",
-   "start_time": "2026-12-22T00:00Z",
-   "neutral_site": false,
-   "home": {
-    "name": "Richmond Spiders",
-    "abbr": "RICH",
-    "win_prob": 0.797,
-    "stats": {
-     "record": "8-5",
-     "home_record": "5-1",
-     "road_record": "1-3",
-     "ppg": 83.0,
-     "opp_ppg": 75.8,
-     "fg_pct": 49.751,
-     "3p_pct": 37.906,
-     "ft_pct": 75.652,
-     "rpg": 32.9,
-     "topg": 11.0
-    }
-   },
-   "away": {
-    "name": "Lafayette Leopards",
-    "abbr": "LAF",
-    "win_prob": 0.203,
-    "stats": {
-     "record": "5-8",
-     "home_record": "5-2",
-     "road_record": "0-6",
-     "ppg": 73.3,
-     "opp_ppg": 71.8,
-     "fg_pct": 43.12,
-     "3p_pct": 32.723,
-     "ft_pct": 64.615,
-     "rpg": 37.3,
-     "topg": 12.7
-    }
-   },
-   "pick": "home",
-   "pick_prob": 0.797,
-   "spread": 10.8,
-   "total": 148.1,
-   "score": {
-    "home": 79.5,
-    "away": 68.6
-   }
-  },
-  {
-   "id": "401909715",
-   "start_time": "2026-12-22T00:00Z",
-   "neutral_site": false,
-   "home": {
-    "name": "Pittsburgh Panthers",
-    "abbr": "PITT",
-    "win_prob": 0.807,
-    "stats": {
-     "record": "12-1",
-     "home_record": "7-0",
-     "road_record": "2-0",
-     "ppg": 80.1,
-     "opp_ppg": 67.2,
-     "fg_pct": 48.221,
-     "3p_pct": 37.374,
-     "ft_pct": 72.0,
-     "rpg": 35.3,
-     "topg": 11.1
-    }
-   },
-   "away": {
-    "name": "Cleveland State Vikings",
-    "abbr": "CLE",
-    "win_prob": 0.193,
-    "stats": {
-     "record": "6-6",
-     "home_record": "3-2",
-     "road_record": "2-4",
-     "ppg": 74.2,
-     "opp_ppg": 77.7,
-     "fg_pct": 47.042,
-     "3p_pct": 30.126,
-     "ft_pct": 71.245,
-     "rpg": 35.1,
-     "topg": 13.2
-    }
-   },
-   "pick": "home",
-   "pick_prob": 0.807,
-   "spread": 9.8,
-   "total": 147.5,
-   "score": {
-    "home": 78.7,
-    "away": 68.9
-   }
-  },
-  {
-   "id": "401906767",
-   "start_time": "2026-12-22T00:00Z",
-   "neutral_site": true,
-   "home": {
-    "name": "Iowa Hawkeyes",
-    "abbr": "IOWA",
-    "win_prob": 0.548,
-    "stats": {
-     "record": "8-4",
-     "home_record": "6-2",
-     "road_record": "2-0",
-     "ppg": 76.9,
-     "opp_ppg": 63.4,
-     "fg_pct": 51.111,
-     "3p_pct": 38.908,
-     "ft_pct": 69.62,
-     "rpg": 34.7,
-     "topg": 11.0
-    }
-   },
-   "away": {
-    "name": "Alabama Crimson Tide",
-    "abbr": "ALA",
-    "win_prob": 0.452,
-    "stats": {
-     "record": "8-4",
-     "home_record": "5-0",
-     "road_record": "1-1",
-     "ppg": 90.2,
-     "opp_ppg": 83.3,
-     "fg_pct": 44.737,
-     "3p_pct": 35.036,
-     "ft_pct": 77.545,
-     "rpg": 40.5,
-     "topg": 13.0
-    }
-   },
-   "pick": "home",
-   "pick_prob": 0.548,
-   "spread": 1.6,
-   "total": 150.8,
-   "score": {
-    "home": 76.2,
-    "away": 74.6
-   }
-  },
-  {
-   "id": "401925018",
-   "start_time": "2026-12-22T00:30Z",
-   "neutral_site": false,
-   "home": {
-    "name": "UT Rio Grande Valley Vaqueros",
-    "abbr": "RGV",
-    "win_prob": 0.677,
-    "stats": {
-     "record": "7-5",
-     "home_record": "4-1",
-     "road_record": "3-4",
-     "ppg": 73.2,
-     "opp_ppg": 68.5,
-     "fg_pct": 43.042,
-     "3p_pct": 31.148,
-     "ft_pct": 65.064,
-     "rpg": 37.8,
-     "topg": 12.2
-    }
-   },
-   "away": {
-    "name": "Lamar Cardinals",
-    "abbr": "LAM",
-    "win_prob": 0.323,
-    "stats": {
-     "record": "6-6",
-     "home_record": "4-1",
-     "road_record": "1-4",
-     "ppg": 91.3,
-     "opp_ppg": 77.7,
-     "fg_pct": 46.826,
-     "3p_pct": 33.819,
-     "ft_pct": 69.718,
-     "rpg": 37.5,
-     "topg": 11.9
-    }
-   },
-   "pick": "home",
-   "pick_prob": 0.677,
-   "spread": 6.2,
-   "total": 146.9,
-   "score": {
-    "home": 76.5,
-    "away": 70.3
-   }
-  },
-  {
-   "id": "401920987",
-   "start_time": "2026-12-22T00:30Z",
-   "neutral_site": false,
-   "home": {
-    "name": "East Texas A&M Lions",
-    "abbr": "ETAM",
-    "win_prob": 0.241,
-    "stats": {
-     "record": "4-8",
-     "home_record": "1-2",
-     "road_record": "3-6",
-     "ppg": 73.2,
-     "opp_ppg": 82.4,
-     "fg_pct": 41.813,
-     "3p_pct": 32.857,
-     "ft_pct": 67.281,
-     "rpg": 37.4,
-     "topg": 16.8
-    }
-   },
-   "away": {
-    "name": "McNeese Cowboys",
-    "abbr": "MCN",
-    "win_prob": 0.759,
-    "stats": {
-     "record": "10-2",
-     "home_record": "5-0",
-     "road_record": "2-2",
-     "ppg": 82.4,
-     "opp_ppg": 72.0,
-     "fg_pct": 48.011,
-     "3p_pct": 39.414,
-     "ft_pct": 66.667,
-     "rpg": 35.3,
-     "topg": 10.4
-    }
-   },
-   "pick": "away",
-   "pick_prob": 0.759,
-   "spread": -6.1,
-   "total": 145.0,
-   "score": {
-    "home": 69.5,
-    "away": 75.5
-   }
-  },
-  {
-   "id": "401920823",
-   "start_time": "2026-12-22T00:30Z",
-   "neutral_site": false,
-   "home": {
-    "name": "Northwestern State Demons",
-    "abbr": "NWST",
-    "win_prob": 0.617,
-    "stats": {
-     "record": "5-7",
-     "home_record": "3-2",
-     "road_record": "2-5",
-     "ppg": 72.1,
-     "opp_ppg": 64.0,
-     "fg_pct": 44.97,
-     "3p_pct": 33.178,
-     "ft_pct": 69.153,
-     "rpg": 35.8,
-     "topg": 11.8
-    }
-   },
-   "away": {
-    "name": "SE Louisiana Lions",
-    "abbr": "SELA",
-    "win_prob": 0.383,
-    "stats": {
-     "record": "6-7",
-     "home_record": "2-0",
-     "road_record": "2-7",
-     "ppg": 68.5,
-     "opp_ppg": 80.5,
-     "fg_pct": 41.029,
-     "3p_pct": 33.993,
-     "ft_pct": 64.961,
-     "rpg": 32.7,
-     "topg": 13.6
-    }
-   },
-   "pick": "home",
-   "pick_prob": 0.617,
-   "spread": 4.9,
-   "total": 141.3,
-   "score": {
-    "home": 73.1,
-    "away": 68.2
-   }
-  },
-  {
-   "id": "401906874",
-   "start_time": "2026-12-22T01:00Z",
-   "neutral_site": false,
-   "home": {
-    "name": "Texas Longhorns",
-    "abbr": "TEX",
-    "win_prob": 0.956,
-    "stats": {
-     "record": "12-0",
-     "home_record": "7-0",
-     "road_record": "1-0",
-     "ppg": 88.8,
-     "opp_ppg": 65.8,
-     "fg_pct": 51.59,
-     "3p_pct": 35.545,
-     "ft_pct": 69.0,
-     "rpg": 43.6,
-     "topg": 12.4
-    }
-   },
-   "away": {
-    "name": "Prairie View A&M Panthers",
-    "abbr": "PV",
-    "win_prob": 0.044,
-    "stats": {
-     "record": "4-8",
-     "home_record": "4-0",
-     "road_record": "0-8",
-     "ppg": 72.1,
-     "opp_ppg": 74.9,
-     "fg_pct": 46.143,
-     "3p_pct": 32.787,
-     "ft_pct": 68.372,
-     "rpg": 30.0,
-     "topg": 13.1
-    }
-   },
-   "pick": "home",
-   "pick_prob": 0.956,
-   "spread": 23.4,
-   "total": 150.6,
-   "score": {
-    "home": 87.0,
-    "away": 63.6
-   }
-  },
-  {
-   "id": "401929291",
-   "start_time": "2026-12-22T01:00Z",
-   "neutral_site": false,
-   "home": {
-    "name": "Southern Indiana Screaming Eagles",
-    "abbr": "USI",
-    "win_prob": 1.0,
-    "stats": {
-     "record": "4-9",
-     "home_record": "3-2",
-     "road_record": "1-7",
-     "ppg": 71.9,
-     "opp_ppg": 75.5,
-     "fg_pct": 41.582,
-     "3p_pct": 31.879,
-     "ft_pct": 63.946,
-     "rpg": 37.9,
-     "topg": 12.2
-    }
-   },
-   "away": {
-    "name": "Wright State-Lake Lakers",
-    "abbr": "WSUL",
-    "win_prob": 0.0,
-    "stats": {
-     "ppg": 34.0,
-     "fg_pct": 27.66,
-     "3p_pct": 20.833,
-     "ft_pct": 50.0,
-     "rpg": 20.0,
-     "topg": 25.0
-    }
-   },
-   "pick": "home",
-   "pick_prob": 1.0,
-   "spread": 48.6,
-   "total": 147.7,
-   "score": {
-    "home": 98.1,
-    "away": 49.5
-   }
-  },
-  {
-   "id": "401929194",
-   "start_time": "2026-12-22T01:00Z",
-   "neutral_site": true,
-   "home": {
-    "name": "Oregon State Beavers",
-    "abbr": "ORST",
-    "win_prob": 0.622,
-    "stats": {
-     "record": "13-0",
-     "home_record": "10-0",
-     "ppg": 93.2,
-     "opp_ppg": 74.4,
-     "fg_pct": 50.129,
-     "3p_pct": 41.457,
-     "ft_pct": 82.0,
-     "rpg": 37.7,
-     "topg": 11.5
-    }
-   },
-   "away": {
-    "name": "New Mexico Lobos",
-    "abbr": "UNM",
-    "win_prob": 0.378,
-    "stats": {
-     "record": "8-3",
-     "home_record": "8-0",
-     "road_record": "0-3",
-     "ppg": 85.9,
-     "opp_ppg": 76.1,
-     "fg_pct": 47.598,
-     "3p_pct": 34.448,
-     "ft_pct": 72.222,
-     "rpg": 36.4,
-     "topg": 10.7
-    }
-   },
-   "pick": "home",
-   "pick_prob": 0.622,
-   "spread": 4.4,
-   "total": 148.4,
-   "score": {
-    "home": 76.4,
-    "away": 72.0
-   }
-  },
   {
    "id": "401928810",
    "start_time": "2026-12-22T01:00Z",
@@ -1677,190 +98,6 @@
    }
   },
   {
-   "id": "401920438",
-   "start_time": "2026-12-22T01:00Z",
-   "neutral_site": false,
-   "home": {
-    "name": "Utah Valley Wolverines",
-    "abbr": "UVU",
-    "win_prob": 0.995,
-    "stats": {
-     "record": "6-5",
-     "home_record": "2-1",
-     "road_record": "2-3",
-     "ppg": 75.3,
-     "opp_ppg": 76.6,
-     "fg_pct": 44.089,
-     "3p_pct": 35.648,
-     "ft_pct": 70.567,
-     "rpg": 34.3,
-     "topg": 16.0
-    }
-   },
-   "away": {
-    "name": "Justice Lions",
-    "abbr": "JUS",
-    "win_prob": 0.005,
-    "stats": {
-     "ppg": 72.8,
-     "fg_pct": 40.316,
-     "3p_pct": 30.0,
-     "ft_pct": 69.767,
-     "rpg": 30.5,
-     "topg": 14.2
-    }
-   },
-   "pick": "home",
-   "pick_prob": 0.995,
-   "spread": 35.1,
-   "total": 162.1,
-   "score": {
-    "home": 98.6,
-    "away": 63.5
-   }
-  },
-  {
-   "id": "401917958",
-   "start_time": "2026-12-22T01:00Z",
-   "neutral_site": false,
-   "home": {
-    "name": "Austin Peay Governors",
-    "abbr": "APSU",
-    "win_prob": 0.504,
-    "stats": {
-     "record": "4-8",
-     "home_record": "4-3",
-     "road_record": "0-5",
-     "ppg": 73.7,
-     "opp_ppg": 74.8,
-     "fg_pct": 41.398,
-     "3p_pct": 25.103,
-     "ft_pct": 71.134,
-     "rpg": 37.8,
-     "topg": 13.5
-    }
-   },
-   "away": {
-    "name": "Lipscomb Bisons",
-    "abbr": "LIP",
-    "win_prob": 0.496,
-    "stats": {
-     "record": "5-10",
-     "home_record": "4-2",
-     "road_record": "1-8",
-     "ppg": 77.3,
-     "opp_ppg": 83.1,
-     "fg_pct": 43.531,
-     "3p_pct": 33.117,
-     "ft_pct": 75.265,
-     "rpg": 33.9,
-     "topg": 12.7
-    }
-   },
-   "pick": "home",
-   "pick_prob": 0.504,
-   "spread": -0.8,
-   "total": 150.0,
-   "score": {
-    "home": 74.6,
-    "away": 75.4
-   }
-  },
-  {
-   "id": "401913103",
-   "start_time": "2026-12-22T01:00Z",
-   "neutral_site": false,
-   "home": {
-    "name": "North Carolina Tar Heels",
-    "abbr": "UNC",
-    "win_prob": 0.827,
-    "stats": {
-     "record": "8-4",
-     "home_record": "6-2",
-     "road_record": "1-0",
-     "ppg": 81.0,
-     "opp_ppg": 74.6,
-     "fg_pct": 45.335,
-     "3p_pct": 34.868,
-     "ft_pct": 69.841,
-     "rpg": 38.1,
-     "topg": 11.0
-    }
-   },
-   "away": {
-    "name": "The Citadel Bulldogs",
-    "abbr": "CIT",
-    "win_prob": 0.173,
-    "stats": {
-     "record": "6-7",
-     "home_record": "5-1",
-     "road_record": "1-6",
-     "ppg": 76.1,
-     "opp_ppg": 72.8,
-     "fg_pct": 48.276,
-     "3p_pct": 36.688,
-     "ft_pct": 67.954,
-     "rpg": 37.5,
-     "topg": 15.8
-    }
-   },
-   "pick": "home",
-   "pick_prob": 0.827,
-   "spread": 9.6,
-   "total": 150.5,
-   "score": {
-    "home": 80.0,
-    "away": 70.4
-   }
-  },
-  {
-   "id": "401909805",
-   "start_time": "2026-12-22T01:00Z",
-   "neutral_site": false,
-   "home": {
-    "name": "Kansas State Wildcats",
-    "abbr": "KSU",
-    "win_prob": 0.813,
-    "stats": {
-     "record": "6-6",
-     "home_record": "5-2",
-     "road_record": "0-1",
-     "ppg": 77.3,
-     "opp_ppg": 78.2,
-     "fg_pct": 43.048,
-     "3p_pct": 32.061,
-     "ft_pct": 75.962,
-     "rpg": 36.3,
-     "topg": 13.4
-    }
-   },
-   "away": {
-    "name": "Lindenwood Lions",
-    "abbr": "LIN",
-    "win_prob": 0.187,
-    "stats": {
-     "record": "6-8",
-     "home_record": "5-1",
-     "road_record": "1-6",
-     "ppg": 79.5,
-     "opp_ppg": 68.3,
-     "fg_pct": 47.858,
-     "3p_pct": 33.922,
-     "ft_pct": 61.508,
-     "rpg": 43.8,
-     "topg": 14.1
-    }
-   },
-   "pick": "home",
-   "pick_prob": 0.813,
-   "spread": 13.5,
-   "total": 150.6,
-   "score": {
-    "home": 82.0,
-    "away": 68.5
-   }
-  },
-  {
    "id": "401942284",
    "start_time": "2026-12-22T01:30Z",
    "neutral_site": false,
@@ -1951,53 +188,6 @@
    }
   },
   {
-   "id": "401932059",
-   "start_time": "2026-12-22T02:00Z",
-   "neutral_site": false,
-   "home": {
-    "name": "UTEP Miners",
-    "abbr": "UTEP",
-    "win_prob": 0.423,
-    "stats": {
-     "record": "8-3",
-     "home_record": "5-1",
-     "road_record": "1-1",
-     "ppg": 75.3,
-     "opp_ppg": 67.0,
-     "fg_pct": 48.667,
-     "3p_pct": 37.546,
-     "ft_pct": 67.773,
-     "rpg": 34.6,
-     "topg": 15.0
-    }
-   },
-   "away": {
-    "name": "Kent State Golden Flashes",
-    "abbr": "KENT",
-    "win_prob": 0.577,
-    "stats": {
-     "record": "9-3",
-     "home_record": "4-1",
-     "road_record": "3-2",
-     "ppg": 76.4,
-     "opp_ppg": 67.2,
-     "fg_pct": 44.904,
-     "3p_pct": 29.699,
-     "ft_pct": 70.992,
-     "rpg": 39.6,
-     "topg": 11.8
-    }
-   },
-   "pick": "away",
-   "pick_prob": 0.577,
-   "spread": -0.9,
-   "total": 145.2,
-   "score": {
-    "home": 72.1,
-    "away": 73.1
-   }
-  },
-  {
    "id": "401922517",
    "start_time": "2026-12-22T02:00Z",
    "neutral_site": false,
@@ -2042,6 +232,53 @@
    "score": {
     "home": 78.3,
     "away": 68.9
+   }
+  },
+  {
+   "id": "401932059",
+   "start_time": "2026-12-22T02:30Z",
+   "neutral_site": false,
+   "home": {
+    "name": "UTEP Miners",
+    "abbr": "UTEP",
+    "win_prob": 0.423,
+    "stats": {
+     "record": "8-3",
+     "home_record": "5-1",
+     "road_record": "1-1",
+     "ppg": 75.3,
+     "opp_ppg": 67.0,
+     "fg_pct": 48.667,
+     "3p_pct": 37.546,
+     "ft_pct": 67.773,
+     "rpg": 34.6,
+     "topg": 15.0
+    }
+   },
+   "away": {
+    "name": "Kent State Golden Flashes",
+    "abbr": "KENT",
+    "win_prob": 0.577,
+    "stats": {
+     "record": "9-3",
+     "home_record": "4-1",
+     "road_record": "3-2",
+     "ppg": 76.4,
+     "opp_ppg": 67.2,
+     "fg_pct": 44.904,
+     "3p_pct": 29.699,
+     "ft_pct": 70.992,
+     "rpg": 39.6,
+     "topg": 11.8
+    }
+   },
+   "pick": "away",
+   "pick_prob": 0.577,
+   "spread": -0.9,
+   "total": 145.2,
+   "score": {
+    "home": 72.1,
+    "away": 73.1
    }
   },
   {
@@ -3550,6 +1787,2485 @@
    "score": {
     "home": 74.5,
     "away": 75.5
+   }
+  },
+  {
+   "id": "401921813",
+   "start_time": "2026-12-22T23:00Z",
+   "neutral_site": false,
+   "home": {
+    "name": "LSU Tigers",
+    "abbr": "LSU",
+    "win_prob": 0.91,
+    "stats": {
+     "record": "11-0",
+     "home_record": "7-0",
+     "road_record": "1-0",
+     "ppg": 91.3,
+     "opp_ppg": 69.8,
+     "fg_pct": 52.801,
+     "3p_pct": 37.849,
+     "ft_pct": 74.921,
+     "rpg": 36.7,
+     "topg": 11.9
+    }
+   },
+   "away": {
+    "name": "Louisiana Ragin' Cajuns",
+    "abbr": "UL",
+    "win_prob": 0.09,
+    "stats": {
+     "record": "4-8",
+     "home_record": "3-5",
+     "road_record": "1-3",
+     "ppg": 64.0,
+     "opp_ppg": 62.8,
+     "fg_pct": 39.45,
+     "3p_pct": 32.353,
+     "ft_pct": 66.397,
+     "rpg": 33.4,
+     "topg": 15.0
+    }
+   },
+   "pick": "home",
+   "pick_prob": 0.91,
+   "spread": 21.9,
+   "total": 142.6,
+   "score": {
+    "home": 82.2,
+    "away": 60.3
+   }
+  },
+  {
+   "id": "401925759",
+   "start_time": "2026-12-22T23:00Z",
+   "neutral_site": false,
+   "home": {
+    "name": "Michigan State Spartans",
+    "abbr": "MSU",
+    "win_prob": 0.961,
+    "stats": {
+     "record": "11-1",
+     "home_record": "7-0",
+     "road_record": "1-1",
+     "ppg": 81.0,
+     "opp_ppg": 66.0,
+     "fg_pct": 48.624,
+     "3p_pct": 38.247,
+     "ft_pct": 72.072,
+     "rpg": 38.7,
+     "topg": 12.4
+    }
+   },
+   "away": {
+    "name": "Oakland Golden Grizzlies",
+    "abbr": "OAK",
+    "win_prob": 0.039,
+    "stats": {
+     "record": "1-12",
+     "home_record": "1-1",
+     "road_record": "0-11",
+     "ppg": 69.8,
+     "opp_ppg": 88.8,
+     "fg_pct": 41.352,
+     "3p_pct": 30.693,
+     "ft_pct": 68.061,
+     "rpg": 34.0,
+     "topg": 13.0
+    }
+   },
+   "pick": "home",
+   "pick_prob": 0.961,
+   "spread": 23.2,
+   "total": 145.5,
+   "score": {
+    "home": 84.3,
+    "away": 61.1
+   }
+  },
+  {
+   "id": "401909794",
+   "start_time": "2026-12-22T23:00Z",
+   "neutral_site": false,
+   "home": {
+    "name": "Kansas Jayhawks",
+    "abbr": "KU",
+    "win_prob": 0.959,
+    "stats": {
+     "record": "10-2",
+     "home_record": "5-0",
+     "road_record": "0-1",
+     "ppg": 86.4,
+     "opp_ppg": 69.5,
+     "fg_pct": 50.138,
+     "3p_pct": 35.968,
+     "ft_pct": 68.966,
+     "rpg": 42.0,
+     "topg": 12.6
+    }
+   },
+   "away": {
+    "name": "Indiana State Sycamores",
+    "abbr": "INST",
+    "win_prob": 0.041,
+    "stats": {
+     "record": "5-8",
+     "home_record": "3-4",
+     "road_record": "1-2",
+     "ppg": 73.7,
+     "opp_ppg": 70.2,
+     "fg_pct": 45.072,
+     "3p_pct": 33.019,
+     "ft_pct": 66.008,
+     "rpg": 32.7,
+     "topg": 11.7
+    }
+   },
+   "pick": "home",
+   "pick_prob": 0.959,
+   "spread": 21.2,
+   "total": 149.2,
+   "score": {
+    "home": 85.2,
+    "away": 64.0
+   }
+  },
+  {
+   "id": "401925903",
+   "start_time": "2026-12-22T23:00Z",
+   "neutral_site": false,
+   "home": {
+    "name": "Drexel Dragons",
+    "abbr": "DREX",
+    "win_prob": 0.823,
+    "stats": {
+     "record": "6-6",
+     "home_record": "3-2",
+     "road_record": "3-4",
+     "ppg": 67.3,
+     "opp_ppg": 71.4,
+     "fg_pct": 42.489,
+     "3p_pct": 32.5,
+     "ft_pct": 71.642,
+     "rpg": 34.3,
+     "topg": 14.2
+    }
+   },
+   "away": {
+    "name": "Norfolk State Spartans",
+    "abbr": "NORF",
+    "win_prob": 0.177,
+    "stats": {
+     "record": "5-11",
+     "home_record": "4-2",
+     "road_record": "0-9",
+     "ppg": 71.6,
+     "opp_ppg": 76.6,
+     "fg_pct": 41.728,
+     "3p_pct": 28.96,
+     "ft_pct": 69.412,
+     "rpg": 35.6,
+     "topg": 13.0
+    }
+   },
+   "pick": "home",
+   "pick_prob": 0.823,
+   "spread": 10.1,
+   "total": 140.7,
+   "score": {
+    "home": 75.4,
+    "away": 65.3
+   }
+  },
+  {
+   "id": "401921164",
+   "start_time": "2026-12-22T23:00Z",
+   "neutral_site": false,
+   "home": {
+    "name": "Charlotte 49ers",
+    "abbr": "CLT",
+    "win_prob": 0.668,
+    "stats": {
+     "record": "11-2",
+     "home_record": "6-1",
+     "road_record": "3-0",
+     "ppg": 77.5,
+     "opp_ppg": 67.1,
+     "fg_pct": 48.828,
+     "3p_pct": 38.614,
+     "ft_pct": 67.91,
+     "rpg": 37.4,
+     "topg": 12.2
+    }
+   },
+   "away": {
+    "name": "North Carolina A&T Aggies",
+    "abbr": "NCAT",
+    "win_prob": 0.332,
+    "stats": {
+     "record": "7-5",
+     "home_record": "5-1",
+     "road_record": "2-4",
+     "ppg": 75.7,
+     "opp_ppg": 69.2,
+     "fg_pct": 42.798,
+     "3p_pct": 30.526,
+     "ft_pct": 67.235,
+     "rpg": 37.3,
+     "topg": 11.8
+    }
+   },
+   "pick": "home",
+   "pick_prob": 0.668,
+   "spread": 5.6,
+   "total": 147.1,
+   "score": {
+    "home": 76.4,
+    "away": 70.8
+   }
+  },
+  {
+   "id": "401919814",
+   "start_time": "2026-12-22T23:00Z",
+   "neutral_site": false,
+   "home": {
+    "name": "San Diego State Aztecs",
+    "abbr": "SDSU",
+    "win_prob": 0.975,
+    "stats": {
+     "record": "9-2",
+     "home_record": "5-0",
+     "ppg": 81.2,
+     "opp_ppg": 68.4,
+     "fg_pct": 48.644,
+     "3p_pct": 33.778,
+     "ft_pct": 74.729,
+     "rpg": 37.5,
+     "topg": 12.9
+    }
+   },
+   "away": {
+    "name": "Long Island University Sharks",
+    "abbr": "LIU",
+    "win_prob": 0.025,
+    "stats": {
+     "record": "2-11",
+     "home_record": "2-3",
+     "road_record": "0-8",
+     "ppg": 68.1,
+     "opp_ppg": 81.4,
+     "fg_pct": 41.745,
+     "3p_pct": 31.973,
+     "ft_pct": 70.124,
+     "rpg": 31.9,
+     "topg": 15.1
+    }
+   },
+   "pick": "home",
+   "pick_prob": 0.975,
+   "spread": 24.5,
+   "total": 147.4,
+   "score": {
+    "home": 85.9,
+    "away": 61.4
+   }
+  },
+  {
+   "id": "401918063",
+   "start_time": "2026-12-22T23:00Z",
+   "neutral_site": false,
+   "home": {
+    "name": "California Golden Bears",
+    "abbr": "CAL",
+    "win_prob": 0.715,
+    "stats": {
+     "record": "10-3",
+     "home_record": "8-2",
+     "road_record": "1-0",
+     "ppg": 82.7,
+     "opp_ppg": 69.7,
+     "fg_pct": 47.015,
+     "3p_pct": 36.697,
+     "ft_pct": 73.432,
+     "rpg": 36.9,
+     "topg": 10.3
+    }
+   },
+   "away": {
+    "name": "Northeastern Huskies",
+    "abbr": "NE",
+    "win_prob": 0.285,
+    "stats": {
+     "record": "5-8",
+     "home_record": "4-1",
+     "road_record": "1-7",
+     "ppg": 74.2,
+     "opp_ppg": 79.2,
+     "fg_pct": 46.325,
+     "3p_pct": 34.559,
+     "ft_pct": 78.571,
+     "rpg": 31.0,
+     "topg": 11.8
+    }
+   },
+   "pick": "home",
+   "pick_prob": 0.715,
+   "spread": 7.9,
+   "total": 147.7,
+   "score": {
+    "home": 77.8,
+    "away": 69.9
+   }
+  },
+  {
+   "id": "401917588",
+   "start_time": "2026-12-22T23:00Z",
+   "neutral_site": false,
+   "home": {
+    "name": "Loyola Marymount Lions",
+    "abbr": "LMU",
+    "win_prob": 0.451,
+    "stats": {
+     "record": "6-8",
+     "home_record": "4-3",
+     "road_record": "0-3",
+     "ppg": 74.7,
+     "opp_ppg": 71.5,
+     "fg_pct": 43.743,
+     "3p_pct": 33.512,
+     "ft_pct": 72.385,
+     "rpg": 38.1,
+     "topg": 11.4
+    }
+   },
+   "away": {
+    "name": "Wyoming Cowboys",
+    "abbr": "WYO",
+    "win_prob": 0.549,
+    "stats": {
+     "record": "10-3",
+     "home_record": "7-0",
+     "road_record": "2-2",
+     "ppg": 80.2,
+     "opp_ppg": 65.9,
+     "fg_pct": 46.232,
+     "3p_pct": 33.43,
+     "ft_pct": 74.453,
+     "rpg": 39.2,
+     "topg": 11.9
+    }
+   },
+   "pick": "away",
+   "pick_prob": 0.549,
+   "spread": -2.0,
+   "total": 146.0,
+   "score": {
+    "home": 72.0,
+    "away": 74.0
+   }
+  },
+  {
+   "id": "401912219",
+   "start_time": "2026-12-22T23:00Z",
+   "neutral_site": false,
+   "home": {
+    "name": "Pennsylvania Quakers",
+    "abbr": "PENN",
+    "win_prob": 0.656,
+    "stats": {
+     "record": "9-4",
+     "home_record": "6-1",
+     "road_record": "2-3",
+     "ppg": 80.6,
+     "opp_ppg": 74.6,
+     "fg_pct": 45.374,
+     "3p_pct": 39.506,
+     "ft_pct": 67.105,
+     "rpg": 38.0,
+     "topg": 11.2
+    }
+   },
+   "away": {
+    "name": "American University Eagles",
+    "abbr": "AMER",
+    "win_prob": 0.344,
+    "stats": {
+     "record": "7-6",
+     "home_record": "5-1",
+     "road_record": "2-5",
+     "ppg": 70.2,
+     "opp_ppg": 69.7,
+     "fg_pct": 43.822,
+     "3p_pct": 32.615,
+     "ft_pct": 74.621,
+     "rpg": 32.5,
+     "topg": 11.7
+    }
+   },
+   "pick": "home",
+   "pick_prob": 0.656,
+   "spread": 5.4,
+   "total": 146.6,
+   "score": {
+    "home": 76.0,
+    "away": 70.6
+   }
+  },
+  {
+   "id": "401911833",
+   "start_time": "2026-12-22T23:00Z",
+   "neutral_site": false,
+   "home": {
+    "name": "Wofford Terriers",
+    "abbr": "WOF",
+    "win_prob": 0.779,
+    "stats": {
+     "record": "7-7",
+     "home_record": "5-1",
+     "road_record": "2-6",
+     "ppg": 84.6,
+     "opp_ppg": 78.4,
+     "fg_pct": 49.539,
+     "3p_pct": 37.313,
+     "ft_pct": 74.06,
+     "rpg": 38.6,
+     "topg": 12.5
+    }
+   },
+   "away": {
+    "name": "Western Carolina Catamounts",
+    "abbr": "WCU",
+    "win_prob": 0.221,
+    "stats": {
+     "record": "6-7",
+     "home_record": "5-1",
+     "road_record": "1-6",
+     "ppg": 80.8,
+     "opp_ppg": 70.4,
+     "fg_pct": 42.279,
+     "3p_pct": 35.891,
+     "ft_pct": 74.216,
+     "rpg": 39.7,
+     "topg": 9.7
+    }
+   },
+   "pick": "home",
+   "pick_prob": 0.779,
+   "spread": 7.4,
+   "total": 152.1,
+   "score": {
+    "home": 79.7,
+    "away": 72.3
+   }
+  },
+  {
+   "id": "401911062",
+   "start_time": "2026-12-22T23:00Z",
+   "neutral_site": false,
+   "home": {
+    "name": "Rhode Island Rams",
+    "abbr": "URI",
+    "win_prob": 0.714,
+    "stats": {
+     "record": "10-2",
+     "home_record": "7-0",
+     "road_record": "1-1",
+     "ppg": 79.5,
+     "opp_ppg": 68.5,
+     "fg_pct": 45.509,
+     "3p_pct": 36.585,
+     "ft_pct": 75.313,
+     "rpg": 37.3,
+     "topg": 11.0
+    }
+   },
+   "away": {
+    "name": "Buffalo Bulls",
+    "abbr": "BUF",
+    "win_prob": 0.286,
+    "stats": {
+     "record": "5-7",
+     "home_record": "5-1",
+     "road_record": "0-5",
+     "ppg": 75.1,
+     "opp_ppg": 70.5,
+     "fg_pct": 45.39,
+     "3p_pct": 30.769,
+     "ft_pct": 71.239,
+     "rpg": 35.5,
+     "topg": 11.8
+    }
+   },
+   "pick": "home",
+   "pick_prob": 0.714,
+   "spread": 6.4,
+   "total": 146.1,
+   "score": {
+    "home": 76.3,
+    "away": 69.8
+   }
+  },
+  {
+   "id": "401909704",
+   "start_time": "2026-12-22T23:00Z",
+   "neutral_site": false,
+   "home": {
+    "name": "Florida State Seminoles",
+    "abbr": "FSU",
+    "win_prob": 0.943,
+    "stats": {
+     "record": "9-4",
+     "home_record": "7-1",
+     "road_record": "0-1",
+     "ppg": 87.4,
+     "opp_ppg": 73.8,
+     "fg_pct": 47.582,
+     "3p_pct": 32.646,
+     "ft_pct": 78.643,
+     "rpg": 40.5,
+     "topg": 13.3
+    }
+   },
+   "away": {
+    "name": "Bethune-Cookman Wildcats",
+    "abbr": "BCU",
+    "win_prob": 0.057,
+    "stats": {
+     "record": "2-10",
+     "home_record": "1-0",
+     "road_record": "1-9",
+     "ppg": 69.2,
+     "opp_ppg": 78.2,
+     "fg_pct": 43.368,
+     "3p_pct": 33.484,
+     "ft_pct": 76.316,
+     "rpg": 32.8,
+     "topg": 14.4
+    }
+   },
+   "pick": "home",
+   "pick_prob": 0.943,
+   "spread": 22.2,
+   "total": 150.2,
+   "score": {
+    "home": 86.2,
+    "away": 64.0
+   }
+  },
+  {
+   "id": "401920575",
+   "start_time": "2026-12-22T23:30Z",
+   "neutral_site": false,
+   "home": {
+    "name": "Villanova Wildcats",
+    "abbr": "VILL",
+    "win_prob": 0.691,
+    "stats": {
+     "record": "8-4",
+     "home_record": "5-0",
+     "road_record": "1-3",
+     "ppg": 74.9,
+     "opp_ppg": 67.8,
+     "fg_pct": 43.689,
+     "3p_pct": 33.013,
+     "ft_pct": 74.107,
+     "rpg": 41.5,
+     "topg": 12.2
+    }
+   },
+   "away": {
+    "name": "Providence Friars",
+    "abbr": "PROV",
+    "win_prob": 0.309,
+    "stats": {
+     "record": "8-5",
+     "home_record": "7-0",
+     "road_record": "0-1",
+     "ppg": 74.9,
+     "opp_ppg": 66.4,
+     "fg_pct": 43.558,
+     "3p_pct": 30.0,
+     "ft_pct": 69.34,
+     "rpg": 37.8,
+     "topg": 13.8
+    }
+   },
+   "pick": "home",
+   "pick_prob": 0.691,
+   "spread": 6.7,
+   "total": 144.9,
+   "score": {
+    "home": 75.8,
+    "away": 69.1
+   }
+  },
+  {
+   "id": "401916295",
+   "start_time": "2026-12-23T00:00Z",
+   "neutral_site": false,
+   "home": {
+    "name": "Indiana Hoosiers",
+    "abbr": "IU",
+    "win_prob": 0.891,
+    "stats": {
+     "record": "13-0",
+     "home_record": "9-0",
+     "road_record": "1-0",
+     "ppg": 87.1,
+     "opp_ppg": 67.0,
+     "fg_pct": 49.672,
+     "3p_pct": 37.049,
+     "ft_pct": 77.91,
+     "rpg": 38.3,
+     "topg": 10.5
+    }
+   },
+   "away": {
+    "name": "Fairleigh Dickinson Knights",
+    "abbr": "FDU",
+    "win_prob": 0.109,
+    "stats": {
+     "record": "8-5",
+     "home_record": "5-0",
+     "road_record": "3-5",
+     "ppg": 73.7,
+     "opp_ppg": 75.2,
+     "fg_pct": 45.215,
+     "3p_pct": 34.286,
+     "ft_pct": 75.285,
+     "rpg": 33.8,
+     "topg": 12.5
+    }
+   },
+   "pick": "home",
+   "pick_prob": 0.891,
+   "spread": 15.0,
+   "total": 149.0,
+   "score": {
+    "home": 82.0,
+    "away": 67.0
+   }
+  },
+  {
+   "id": "401928355",
+   "start_time": "2026-12-23T00:00Z",
+   "neutral_site": false,
+   "home": {
+    "name": "Fresno State Bulldogs",
+    "abbr": "FRES",
+    "win_prob": 0.431,
+    "stats": {
+     "record": "8-5",
+     "home_record": "6-2",
+     "road_record": "0-3",
+     "ppg": 79.8,
+     "opp_ppg": 79.2,
+     "fg_pct": 46.791,
+     "3p_pct": 38.284,
+     "ft_pct": 70.159,
+     "rpg": 35.7,
+     "topg": 11.5
+    }
+   },
+   "away": {
+    "name": "UC Santa Barbara Gauchos",
+    "abbr": "UCSB",
+    "win_prob": 0.569,
+    "stats": {
+     "record": "10-1",
+     "home_record": "7-0",
+     "road_record": "1-1",
+     "ppg": 81.6,
+     "opp_ppg": 61.6,
+     "fg_pct": 48.333,
+     "3p_pct": 44.487,
+     "ft_pct": 72.826,
+     "rpg": 36.4,
+     "topg": 11.1
+    }
+   },
+   "pick": "away",
+   "pick_prob": 0.569,
+   "spread": -1.8,
+   "total": 147.0,
+   "score": {
+    "home": 72.6,
+    "away": 74.4
+   }
+  },
+  {
+   "id": "401924740",
+   "start_time": "2026-12-23T00:00Z",
+   "neutral_site": false,
+   "home": {
+    "name": "Princeton Tigers",
+    "abbr": "PRIN",
+    "win_prob": 0.555,
+    "stats": {
+     "record": "8-5",
+     "home_record": "5-0",
+     "road_record": "1-5",
+     "ppg": 75.4,
+     "opp_ppg": 69.5,
+     "fg_pct": 44.845,
+     "3p_pct": 32.964,
+     "ft_pct": 70.513,
+     "rpg": 33.9,
+     "topg": 10.4
+    }
+   },
+   "away": {
+    "name": "Temple Owls",
+    "abbr": "TEM",
+    "win_prob": 0.445,
+    "stats": {
+     "record": "7-6",
+     "home_record": "4-2",
+     "road_record": "1-0",
+     "ppg": 82.0,
+     "opp_ppg": 75.2,
+     "fg_pct": 45.916,
+     "3p_pct": 37.356,
+     "ft_pct": 74.615,
+     "rpg": 33.6,
+     "topg": 8.4
+    }
+   },
+   "pick": "home",
+   "pick_prob": 0.555,
+   "spread": 1.7,
+   "total": 145.6,
+   "score": {
+    "home": 73.7,
+    "away": 71.9
+   }
+  },
+  {
+   "id": "401922519",
+   "start_time": "2026-12-23T00:00Z",
+   "neutral_site": false,
+   "home": {
+    "name": "Drake Bulldogs",
+    "abbr": "DRKE",
+    "win_prob": 0.508,
+    "stats": {
+     "record": "7-6",
+     "home_record": "5-1",
+     "road_record": "1-2",
+     "ppg": 74.1,
+     "opp_ppg": 69.4,
+     "fg_pct": 44.122,
+     "3p_pct": 35.275,
+     "ft_pct": 65.957,
+     "rpg": 36.2,
+     "topg": 11.6
+    }
+   },
+   "away": {
+    "name": "Southern Illinois Salukis",
+    "abbr": "SIU",
+    "win_prob": 0.492,
+    "stats": {
+     "record": "7-5",
+     "home_record": "5-1",
+     "road_record": "1-1",
+     "ppg": 81.1,
+     "opp_ppg": 73.7,
+     "fg_pct": 45.505,
+     "3p_pct": 37.217,
+     "ft_pct": 74.074,
+     "rpg": 38.2,
+     "topg": 11.2
+    }
+   },
+   "pick": "home",
+   "pick_prob": 0.508,
+   "spread": 1.6,
+   "total": 144.6,
+   "score": {
+    "home": 73.1,
+    "away": 71.5
+   }
+  },
+  {
+   "id": "401921751",
+   "start_time": "2026-12-23T00:00Z",
+   "neutral_site": false,
+   "home": {
+    "name": "Cincinnati Bearcats",
+    "abbr": "CIN",
+    "win_prob": 0.934,
+    "stats": {
+     "record": "11-1",
+     "home_record": "7-1",
+     "road_record": "1-0",
+     "ppg": 80.0,
+     "opp_ppg": 63.5,
+     "fg_pct": 48.954,
+     "3p_pct": 33.445,
+     "ft_pct": 75.962,
+     "rpg": 35.6,
+     "topg": 11.1
+    }
+   },
+   "away": {
+    "name": "Marist Red Foxes",
+    "abbr": "MRST",
+    "win_prob": 0.066,
+    "stats": {
+     "record": "4-7",
+     "home_record": "3-2",
+     "road_record": "1-5",
+     "ppg": 60.3,
+     "opp_ppg": 64.4,
+     "fg_pct": 39.336,
+     "3p_pct": 28.947,
+     "ft_pct": 70.0,
+     "rpg": 32.6,
+     "topg": 12.8
+    }
+   },
+   "pick": "home",
+   "pick_prob": 0.934,
+   "spread": 22.3,
+   "total": 141.0,
+   "score": {
+    "home": 81.6,
+    "away": 59.3
+   }
+  },
+  {
+   "id": "401921147",
+   "start_time": "2026-12-23T00:00Z",
+   "neutral_site": false,
+   "home": {
+    "name": "Radford Highlanders",
+    "abbr": "RAD",
+    "win_prob": 0.465,
+    "stats": {
+     "record": "6-8",
+     "home_record": "3-1",
+     "road_record": "1-7",
+     "ppg": 76.3,
+     "opp_ppg": 70.6,
+     "fg_pct": 46.723,
+     "3p_pct": 34.943,
+     "ft_pct": 66.288,
+     "rpg": 36.0,
+     "topg": 12.6
+    }
+   },
+   "away": {
+    "name": "Elon Phoenix",
+    "abbr": "ELON",
+    "win_prob": 0.535,
+    "stats": {
+     "record": "7-6",
+     "home_record": "6-1",
+     "road_record": "1-5",
+     "ppg": 76.8,
+     "opp_ppg": 74.4,
+     "fg_pct": 44.661,
+     "3p_pct": 34.877,
+     "ft_pct": 72.894,
+     "rpg": 37.3,
+     "topg": 12.0
+    }
+   },
+   "pick": "away",
+   "pick_prob": 0.535,
+   "spread": -0.4,
+   "total": 142.8,
+   "score": {
+    "home": 71.2,
+    "away": 71.6
+   }
+  },
+  {
+   "id": "401920314",
+   "start_time": "2026-12-23T00:00Z",
+   "neutral_site": false,
+   "home": {
+    "name": "Georgia Tech Yellow Jackets",
+    "abbr": "GT",
+    "win_prob": 0.651,
+    "stats": {
+     "record": "7-6",
+     "home_record": "7-2",
+     "road_record": "0-1",
+     "ppg": 81.2,
+     "opp_ppg": 79.0,
+     "fg_pct": 44.542,
+     "3p_pct": 34.921,
+     "ft_pct": 68.605,
+     "rpg": 38.6,
+     "topg": 13.3
+    }
+   },
+   "away": {
+    "name": "Longwood Lancers",
+    "abbr": "LONG",
+    "win_prob": 0.349,
+    "stats": {
+     "record": "8-6",
+     "home_record": "7-0",
+     "road_record": "1-6",
+     "ppg": 82.9,
+     "opp_ppg": 76.0,
+     "fg_pct": 45.991,
+     "3p_pct": 36.235,
+     "ft_pct": 65.693,
+     "rpg": 39.0,
+     "topg": 12.3
+    }
+   },
+   "pick": "home",
+   "pick_prob": 0.651,
+   "spread": 4.3,
+   "total": 150.2,
+   "score": {
+    "home": 77.3,
+    "away": 72.9
+   }
+  },
+  {
+   "id": "401920208",
+   "start_time": "2026-12-23T00:00Z",
+   "neutral_site": false,
+   "home": {
+    "name": "VCU Rams",
+    "abbr": "VCU",
+    "win_prob": 0.954,
+    "stats": {
+     "record": "9-3",
+     "home_record": "5-0",
+     "road_record": "1-1",
+     "ppg": 82.6,
+     "opp_ppg": 69.6,
+     "fg_pct": 46.906,
+     "3p_pct": 35.593,
+     "ft_pct": 71.125,
+     "rpg": 34.5,
+     "topg": 9.9
+    }
+   },
+   "away": {
+    "name": "Morgan State Bears",
+    "abbr": "MORG",
+    "win_prob": 0.046,
+    "stats": {
+     "record": "4-9",
+     "home_record": "2-4",
+     "road_record": "1-5",
+     "ppg": 71.0,
+     "opp_ppg": 76.8,
+     "fg_pct": 40.255,
+     "3p_pct": 27.2,
+     "ft_pct": 71.935,
+     "rpg": 38.2,
+     "topg": 14.8
+    }
+   },
+   "pick": "home",
+   "pick_prob": 0.954,
+   "spread": 20.7,
+   "total": 147.8,
+   "score": {
+    "home": 84.2,
+    "away": 63.5
+   }
+  },
+  {
+   "id": "401920082",
+   "start_time": "2026-12-23T00:00Z",
+   "neutral_site": false,
+   "home": {
+    "name": "George Mason Patriots",
+    "abbr": "GMU",
+    "win_prob": 0.932,
+    "stats": {
+     "record": "10-2",
+     "home_record": "8-0",
+     "road_record": "0-1",
+     "ppg": 74.8,
+     "opp_ppg": 59.9,
+     "fg_pct": 43.731,
+     "3p_pct": 30.894,
+     "ft_pct": 73.529,
+     "rpg": 37.8,
+     "topg": 11.2
+    }
+   },
+   "away": {
+    "name": "Bryant Bulldogs",
+    "abbr": "BRY",
+    "win_prob": 0.068,
+    "stats": {
+     "record": "6-8",
+     "home_record": "5-2",
+     "road_record": "1-6",
+     "ppg": 68.0,
+     "opp_ppg": 71.2,
+     "fg_pct": 41.227,
+     "3p_pct": 29.68,
+     "ft_pct": 66.964,
+     "rpg": 35.2,
+     "topg": 11.9
+    }
+   },
+   "pick": "home",
+   "pick_prob": 0.932,
+   "spread": 16.5,
+   "total": 139.7,
+   "score": {
+    "home": 78.1,
+    "away": 61.6
+   }
+  },
+  {
+   "id": "401919000",
+   "start_time": "2026-12-23T00:00Z",
+   "neutral_site": false,
+   "home": {
+    "name": "Charleston Cougars",
+    "abbr": "COFC",
+    "win_prob": 0.597,
+    "stats": {
+     "record": "8-5",
+     "home_record": "6-1",
+     "road_record": "1-3",
+     "ppg": 88.5,
+     "opp_ppg": 76.0,
+     "fg_pct": 50.916,
+     "3p_pct": 33.235,
+     "ft_pct": 69.863,
+     "rpg": 37.3,
+     "topg": 12.3
+    }
+   },
+   "away": {
+    "name": "South Florida Bulls",
+    "abbr": "USF",
+    "win_prob": 0.403,
+    "stats": {
+     "record": "8-5",
+     "home_record": "6-2",
+     "road_record": "1-2",
+     "ppg": 85.5,
+     "opp_ppg": 77.3,
+     "fg_pct": 46.305,
+     "3p_pct": 34.891,
+     "ft_pct": 76.947,
+     "rpg": 38.2,
+     "topg": 10.8
+    }
+   },
+   "pick": "home",
+   "pick_prob": 0.597,
+   "spread": 3.5,
+   "total": 156.5,
+   "score": {
+    "home": 80.0,
+    "away": 76.5
+   }
+  },
+  {
+   "id": "401917179",
+   "start_time": "2026-12-23T00:00Z",
+   "neutral_site": true,
+   "home": {
+    "name": "Penn State Nittany Lions",
+    "abbr": "PSU",
+    "win_prob": 0.439,
+    "stats": {
+     "record": "9-4",
+     "home_record": "8-1",
+     "road_record": "0-1",
+     "ppg": 79.2,
+     "opp_ppg": 73.1,
+     "fg_pct": 46.208,
+     "3p_pct": 34.812,
+     "ft_pct": 76.204,
+     "rpg": 38.9,
+     "topg": 12.9
+    }
+   },
+   "away": {
+    "name": "Saint Joseph's Hawks",
+    "abbr": "JOES",
+    "win_prob": 0.561,
+    "stats": {
+     "record": "10-2",
+     "home_record": "8-0",
+     "road_record": "1-1",
+     "ppg": 78.1,
+     "opp_ppg": 64.8,
+     "fg_pct": 44.189,
+     "3p_pct": 31.159,
+     "ft_pct": 63.754,
+     "rpg": 37.3,
+     "topg": 10.3
+    }
+   },
+   "pick": "away",
+   "pick_prob": 0.561,
+   "spread": -1.6,
+   "total": 143.4,
+   "score": {
+    "home": 70.9,
+    "away": 72.5
+   }
+  },
+  {
+   "id": "401911832",
+   "start_time": "2026-12-23T00:00Z",
+   "neutral_site": false,
+   "home": {
+    "name": "Chattanooga Mocs",
+    "abbr": "UTC",
+    "win_prob": 0.563,
+    "stats": {
+     "record": "8-5",
+     "home_record": "6-3",
+     "road_record": "2-2",
+     "ppg": 82.9,
+     "opp_ppg": 70.5,
+     "fg_pct": 47.98,
+     "3p_pct": 36.896,
+     "ft_pct": 63.603,
+     "rpg": 42.5,
+     "topg": 13.4
+    }
+   },
+   "away": {
+    "name": "Samford Bulldogs",
+    "abbr": "SAM",
+    "win_prob": 0.437,
+    "stats": {
+     "record": "7-5",
+     "home_record": "4-2",
+     "road_record": "3-3",
+     "ppg": 82.2,
+     "opp_ppg": 75.8,
+     "fg_pct": 48.951,
+     "3p_pct": 33.437,
+     "ft_pct": 70.472,
+     "rpg": 33.9,
+     "topg": 9.5
+    }
+   },
+   "pick": "home",
+   "pick_prob": 0.563,
+   "spread": 2.3,
+   "total": 149.2,
+   "score": {
+    "home": 75.7,
+    "away": 73.5
+   }
+  },
+  {
+   "id": "401911830",
+   "start_time": "2026-12-23T00:00Z",
+   "neutral_site": false,
+   "home": {
+    "name": "East Tennessee State Buccaneers",
+    "abbr": "ETSU",
+    "win_prob": 0.432,
+    "stats": {
+     "record": "9-5",
+     "home_record": "8-1",
+     "road_record": "1-4",
+     "ppg": 76.9,
+     "opp_ppg": 69.5,
+     "fg_pct": 44.688,
+     "3p_pct": 32.97,
+     "ft_pct": 71.26,
+     "rpg": 36.6,
+     "topg": 9.7
+    }
+   },
+   "away": {
+    "name": "Furman Paladins",
+    "abbr": "FUR",
+    "win_prob": 0.568,
+    "stats": {
+     "record": "12-2",
+     "home_record": "8-0",
+     "road_record": "3-2",
+     "ppg": 87.2,
+     "opp_ppg": 70.1,
+     "fg_pct": 47.831,
+     "3p_pct": 38.149,
+     "ft_pct": 72.676,
+     "rpg": 41.1,
+     "topg": 10.9
+    }
+   },
+   "pick": "away",
+   "pick_prob": 0.568,
+   "spread": 0.1,
+   "total": 148.9,
+   "score": {
+    "home": 74.5,
+    "away": 74.4
+   }
+  },
+  {
+   "id": "401911064",
+   "start_time": "2026-12-23T00:00Z",
+   "neutral_site": false,
+   "home": {
+    "name": "Miami (OH) RedHawks",
+    "abbr": "M-OH",
+    "win_prob": 0.722,
+    "stats": {
+     "record": "9-2",
+     "home_record": "5-0",
+     "road_record": "3-1",
+     "ppg": 82.2,
+     "opp_ppg": 74.2,
+     "fg_pct": 47.278,
+     "3p_pct": 35.39,
+     "ft_pct": 79.915,
+     "rpg": 36.7,
+     "topg": 11.8
+    }
+   },
+   "away": {
+    "name": "Wright State Raiders",
+    "abbr": "WRST",
+    "win_prob": 0.278,
+    "stats": {
+     "record": "9-4",
+     "home_record": "5-0",
+     "road_record": "3-2",
+     "ppg": 84.8,
+     "opp_ppg": 70.1,
+     "fg_pct": 51.746,
+     "3p_pct": 38.583,
+     "ft_pct": 75.277,
+     "rpg": 37.9,
+     "topg": 12.0
+    }
+   },
+   "pick": "home",
+   "pick_prob": 0.722,
+   "spread": 8.7,
+   "total": 150.3,
+   "score": {
+    "home": 79.5,
+    "away": 70.8
+   }
+  },
+  {
+   "id": "401911063",
+   "start_time": "2026-12-23T00:00Z",
+   "neutral_site": false,
+   "home": {
+    "name": "Arkansas Razorbacks",
+    "abbr": "ARK",
+    "win_prob": 0.874,
+    "stats": {
+     "record": "8-4",
+     "home_record": "6-0",
+     "road_record": "1-0",
+     "ppg": 82.9,
+     "opp_ppg": 69.8,
+     "fg_pct": 50.752,
+     "3p_pct": 36.508,
+     "ft_pct": 67.932,
+     "rpg": 35.6,
+     "topg": 10.2
+    }
+   },
+   "away": {
+    "name": "Central Michigan Chippewas",
+    "abbr": "CMU",
+    "win_prob": 0.126,
+    "stats": {
+     "record": "4-7",
+     "home_record": "2-2",
+     "road_record": "2-5",
+     "ppg": 75.0,
+     "opp_ppg": 80.0,
+     "fg_pct": 43.676,
+     "3p_pct": 31.765,
+     "ft_pct": 72.464,
+     "rpg": 36.4,
+     "topg": 13.2
+    }
+   },
+   "pick": "home",
+   "pick_prob": 0.874,
+   "spread": 14.0,
+   "total": 150.3,
+   "score": {
+    "home": 82.2,
+    "away": 68.1
+   }
+  },
+  {
+   "id": "401909561",
+   "start_time": "2026-12-23T00:00Z",
+   "neutral_site": false,
+   "home": {
+    "name": "Boston College Eagles",
+    "abbr": "BC",
+    "win_prob": 0.962,
+    "stats": {
+     "record": "10-3",
+     "home_record": "7-1",
+     "road_record": "1-1",
+     "ppg": 73.5,
+     "opp_ppg": 61.0,
+     "fg_pct": 44.567,
+     "3p_pct": 28.349,
+     "ft_pct": 80.0,
+     "rpg": 36.5,
+     "topg": 11.1
+    }
+   },
+   "away": {
+    "name": "Stonehill Skyhawks",
+    "abbr": "STO",
+    "win_prob": 0.038,
+    "stats": {
+     "record": "6-7",
+     "home_record": "5-1",
+     "road_record": "1-6",
+     "ppg": 70.6,
+     "opp_ppg": 70.6,
+     "fg_pct": 40.741,
+     "3p_pct": 32.551,
+     "ft_pct": 65.0,
+     "rpg": 37.8,
+     "topg": 12.6
+    }
+   },
+   "pick": "home",
+   "pick_prob": 0.962,
+   "spread": 22.5,
+   "total": 142.6,
+   "score": {
+    "home": 82.5,
+    "away": 60.0
+   }
+  },
+  {
+   "id": "401911831",
+   "start_time": "2026-12-23T00:30Z",
+   "neutral_site": false,
+   "home": {
+    "name": "Tennessee Tech Golden Eagles",
+    "abbr": "TNTC",
+    "win_prob": 0.417,
+    "stats": {
+     "record": "11-3",
+     "home_record": "7-0",
+     "road_record": "4-3",
+     "ppg": 100.1,
+     "opp_ppg": 80.2,
+     "fg_pct": 47.668,
+     "3p_pct": 36.456,
+     "ft_pct": 69.55,
+     "rpg": 41.6,
+     "topg": 11.5
+    }
+   },
+   "away": {
+    "name": "Mercer Bears",
+    "abbr": "MER",
+    "win_prob": 0.583,
+    "stats": {
+     "record": "7-7",
+     "home_record": "4-0",
+     "road_record": "3-7",
+     "ppg": 78.8,
+     "opp_ppg": 79.6,
+     "fg_pct": 41.042,
+     "3p_pct": 31.135,
+     "ft_pct": 72.013,
+     "rpg": 38.6,
+     "topg": 12.3
+    }
+   },
+   "pick": "away",
+   "pick_prob": 0.583,
+   "spread": -3.2,
+   "total": 146.3,
+   "score": {
+    "home": 71.5,
+    "away": 74.8
+   }
+  },
+  {
+   "id": "401911478",
+   "start_time": "2026-12-23T00:30Z",
+   "neutral_site": false,
+   "home": {
+    "name": "San Jos\u00e9 State Spartans",
+    "abbr": "SJSU",
+    "win_prob": 0.609,
+    "stats": {
+     "record": "7-5",
+     "home_record": "5-2",
+     "road_record": "1-2",
+     "ppg": 77.7,
+     "opp_ppg": 74.3,
+     "fg_pct": 48.086,
+     "3p_pct": 36.078,
+     "ft_pct": 75.714,
+     "rpg": 33.2,
+     "topg": 14.2
+    }
+   },
+   "away": {
+    "name": "UC San Diego Tritons",
+    "abbr": "UCSD",
+    "win_prob": 0.391,
+    "stats": {
+     "record": "5-6",
+     "home_record": "5-1",
+     "road_record": "0-3",
+     "ppg": 79.5,
+     "opp_ppg": 82.3,
+     "fg_pct": 46.176,
+     "3p_pct": 35.135,
+     "ft_pct": 64.414,
+     "rpg": 35.4,
+     "topg": 10.5
+    }
+   },
+   "pick": "home",
+   "pick_prob": 0.609,
+   "spread": 3.3,
+   "total": 147.8,
+   "score": {
+    "home": 75.6,
+    "away": 72.3
+   }
+  },
+  {
+   "id": "401929402",
+   "start_time": "2026-12-23T01:00Z",
+   "neutral_site": false,
+   "home": {
+    "name": "Oral Roberts Golden Eagles",
+    "abbr": "ORU",
+    "win_prob": 1.0,
+    "stats": {
+     "record": "6-6",
+     "home_record": "5-1",
+     "road_record": "1-4",
+     "ppg": 75.2,
+     "opp_ppg": 71.8,
+     "fg_pct": 43.567,
+     "3p_pct": 35.673,
+     "ft_pct": 69.173,
+     "rpg": 34.6,
+     "topg": 12.2
+    }
+   },
+   "away": {
+    "name": "Central Baptist Mustangs",
+    "abbr": "CNTB",
+    "win_prob": 0.0,
+    "stats": {
+     "ppg": 71.0,
+     "fg_pct": 42.424,
+     "3p_pct": 33.333,
+     "ft_pct": 62.5,
+     "rpg": 21.0,
+     "topg": 17.0
+    }
+   },
+   "pick": "home",
+   "pick_prob": 1.0,
+   "spread": 44.8,
+   "total": 166.1,
+   "score": {
+    "home": 105.5,
+    "away": 60.6
+   }
+  },
+  {
+   "id": "401920898",
+   "start_time": "2026-12-23T01:00Z",
+   "neutral_site": false,
+   "home": {
+    "name": "Wisconsin Badgers",
+    "abbr": "WIS",
+    "win_prob": 0.662,
+    "stats": {
+     "record": "7-5",
+     "home_record": "5-1",
+     "road_record": "1-1",
+     "ppg": 71.8,
+     "opp_ppg": 66.3,
+     "fg_pct": 41.86,
+     "3p_pct": 30.33,
+     "ft_pct": 68.837,
+     "rpg": 38.0,
+     "topg": 11.2
+    }
+   },
+   "away": {
+    "name": "Purdue Fort Wayne Mastodons",
+    "abbr": "PFW",
+    "win_prob": 0.338,
+    "stats": {
+     "record": "7-6",
+     "home_record": "4-3",
+     "road_record": "3-3",
+     "ppg": 76.1,
+     "opp_ppg": 71.6,
+     "fg_pct": 48.059,
+     "3p_pct": 37.838,
+     "ft_pct": 70.732,
+     "rpg": 31.5,
+     "topg": 12.2
+    }
+   },
+   "pick": "home",
+   "pick_prob": 0.662,
+   "spread": 5.3,
+   "total": 143.2,
+   "score": {
+    "home": 74.3,
+    "away": 69.0
+   }
+  },
+  {
+   "id": "401920854",
+   "start_time": "2026-12-23T01:00Z",
+   "neutral_site": false,
+   "home": {
+    "name": "Stanford Cardinal",
+    "abbr": "STAN",
+    "win_prob": 0.786,
+    "stats": {
+     "record": "9-4",
+     "home_record": "9-0",
+     "road_record": "0-2",
+     "ppg": 73.4,
+     "opp_ppg": 66.0,
+     "fg_pct": 45.672,
+     "3p_pct": 29.508,
+     "ft_pct": 75.745,
+     "rpg": 34.8,
+     "topg": 11.2
+    }
+   },
+   "away": {
+    "name": "St. Thomas Tommies",
+    "abbr": "STMN",
+    "win_prob": 0.214,
+    "stats": {
+     "record": "9-7",
+     "home_record": "6-1",
+     "road_record": "3-4",
+     "ppg": 83.5,
+     "opp_ppg": 73.5,
+     "fg_pct": 49.345,
+     "3p_pct": 36.752,
+     "ft_pct": 74.286,
+     "rpg": 32.2,
+     "topg": 9.4
+    }
+   },
+   "pick": "home",
+   "pick_prob": 0.786,
+   "spread": 8.8,
+   "total": 143.6,
+   "score": {
+    "home": 76.2,
+    "away": 67.4
+   }
+  },
+  {
+   "id": "401919742",
+   "start_time": "2026-12-23T01:00Z",
+   "neutral_site": false,
+   "home": {
+    "name": "Missouri Tigers",
+    "abbr": "MIZ",
+    "win_prob": 0.932,
+    "stats": {
+     "record": "7-6",
+     "home_record": "6-1",
+     "road_record": "0-1",
+     "ppg": 82.8,
+     "opp_ppg": 72.6,
+     "fg_pct": 49.465,
+     "3p_pct": 33.788,
+     "ft_pct": 72.923,
+     "rpg": 36.1,
+     "topg": 12.2
+    }
+   },
+   "away": {
+    "name": "Chicago State Cougars",
+    "abbr": "CHST",
+    "win_prob": 0.068,
+    "stats": {
+     "record": "4-10",
+     "home_record": "1-1",
+     "road_record": "3-9",
+     "ppg": 61.9,
+     "opp_ppg": 77.2,
+     "fg_pct": 38.792,
+     "3p_pct": 33.209,
+     "ft_pct": 66.89,
+     "rpg": 32.6,
+     "topg": 16.1
+    }
+   },
+   "pick": "home",
+   "pick_prob": 0.932,
+   "spread": 20.8,
+   "total": 142.6,
+   "score": {
+    "home": 81.7,
+    "away": 60.9
+   }
+  },
+  {
+   "id": "401919054",
+   "start_time": "2026-12-23T01:00Z",
+   "neutral_site": false,
+   "home": {
+    "name": "TCU Horned Frogs",
+    "abbr": "TCU",
+    "win_prob": 0.75,
+    "stats": {
+     "record": "10-2",
+     "home_record": "7-1",
+     "road_record": "1-0",
+     "ppg": 87.8,
+     "opp_ppg": 70.4,
+     "fg_pct": 46.512,
+     "3p_pct": 38.929,
+     "ft_pct": 74.648,
+     "rpg": 37.1,
+     "topg": 11.4
+    }
+   },
+   "away": {
+    "name": "Houston Christian Huskies",
+    "abbr": "HCU",
+    "win_prob": 0.25,
+    "stats": {
+     "record": "9-3",
+     "home_record": "5-1",
+     "road_record": "3-2",
+     "ppg": 84.4,
+     "opp_ppg": 69.8,
+     "fg_pct": 51.31,
+     "3p_pct": 38.519,
+     "ft_pct": 72.368,
+     "rpg": 34.2,
+     "topg": 10.8
+    }
+   },
+   "pick": "home",
+   "pick_prob": 0.75,
+   "spread": 8.1,
+   "total": 151.1,
+   "score": {
+    "home": 79.6,
+    "away": 71.5
+   }
+  },
+  {
+   "id": "401918990",
+   "start_time": "2026-12-23T01:00Z",
+   "neutral_site": false,
+   "home": {
+    "name": "Memphis Tigers",
+    "abbr": "MEM",
+    "win_prob": 0.816,
+    "stats": {
+     "record": "7-5",
+     "home_record": "4-1",
+     "road_record": "0-3",
+     "ppg": 82.0,
+     "opp_ppg": 80.1,
+     "fg_pct": 46.492,
+     "3p_pct": 34.848,
+     "ft_pct": 72.241,
+     "rpg": 35.5,
+     "topg": 12.8
+    }
+   },
+   "away": {
+    "name": "Little Rock Trojans",
+    "abbr": "LR",
+    "win_prob": 0.184,
+    "stats": {
+     "record": "5-8",
+     "home_record": "4-2",
+     "road_record": "1-6",
+     "ppg": 79.1,
+     "opp_ppg": 73.2,
+     "fg_pct": 43.23,
+     "3p_pct": 35.192,
+     "ft_pct": 74.038,
+     "rpg": 37.3,
+     "topg": 11.6
+    }
+   },
+   "pick": "home",
+   "pick_prob": 0.816,
+   "spread": 12.3,
+   "total": 151.3,
+   "score": {
+    "home": 81.8,
+    "away": 69.5
+   }
+  },
+  {
+   "id": "401911354",
+   "start_time": "2026-12-23T01:00Z",
+   "neutral_site": false,
+   "home": {
+    "name": "Grand Canyon Lopes",
+    "abbr": "GCU",
+    "win_prob": 0.894,
+    "stats": {
+     "record": "10-2",
+     "home_record": "7-0",
+     "road_record": "1-1",
+     "ppg": 86.1,
+     "opp_ppg": 74.5,
+     "fg_pct": 47.554,
+     "3p_pct": 30.375,
+     "ft_pct": 72.619,
+     "rpg": 37.2,
+     "topg": 11.2
+    }
+   },
+   "away": {
+    "name": "UMBC Retrievers",
+    "abbr": "UMBC",
+    "win_prob": 0.106,
+    "stats": {
+     "record": "6-8",
+     "home_record": "4-1",
+     "road_record": "2-7",
+     "ppg": 65.2,
+     "opp_ppg": 71.5,
+     "fg_pct": 37.89,
+     "3p_pct": 28.469,
+     "ft_pct": 72.321,
+     "rpg": 35.7,
+     "topg": 13.9
+    }
+   },
+   "pick": "home",
+   "pick_prob": 0.894,
+   "spread": 17.8,
+   "total": 149.0,
+   "score": {
+    "home": 83.4,
+    "away": 65.6
+   }
+  },
+  {
+   "id": "401909511",
+   "start_time": "2026-12-23T01:00Z",
+   "neutral_site": false,
+   "home": {
+    "name": "DePaul Blue Demons",
+    "abbr": "DEP",
+    "win_prob": 0.865,
+    "stats": {
+     "record": "8-4",
+     "home_record": "6-1",
+     "road_record": "1-2",
+     "ppg": 74.8,
+     "opp_ppg": 62.0,
+     "fg_pct": 42.42,
+     "3p_pct": 33.333,
+     "ft_pct": 78.862,
+     "rpg": 36.8,
+     "topg": 12.4
+    }
+   },
+   "away": {
+    "name": "Canisius Golden Griffins",
+    "abbr": "CAN",
+    "win_prob": 0.135,
+    "stats": {
+     "record": "4-9",
+     "home_record": "3-4",
+     "road_record": "1-5",
+     "ppg": 66.8,
+     "opp_ppg": 78.3,
+     "fg_pct": 43.201,
+     "3p_pct": 31.757,
+     "ft_pct": 68.05,
+     "rpg": 30.6,
+     "topg": 12.9
+    }
+   },
+   "pick": "home",
+   "pick_prob": 0.865,
+   "spread": 16.1,
+   "total": 143.1,
+   "score": {
+    "home": 79.6,
+    "away": 63.5
+   }
+  },
+  {
+   "id": "401929446",
+   "start_time": "2026-12-23T01:30Z",
+   "neutral_site": false,
+   "home": {
+    "name": "Arkansas State Red Wolves",
+    "abbr": "ARST",
+    "win_prob": 1.0,
+    "stats": {
+     "record": "11-3",
+     "home_record": "8-1",
+     "road_record": "1-2",
+     "ppg": 91.3,
+     "opp_ppg": 81.2,
+     "fg_pct": 46.779,
+     "3p_pct": 32.688,
+     "ft_pct": 61.486,
+     "rpg": 45.2,
+     "topg": 13.4
+    }
+   },
+   "away": {
+    "name": "Crowley's Ridge Pioneers",
+    "abbr": "CRC",
+    "win_prob": 0.0,
+    "stats": {
+     "ppg": 38.0,
+     "fg_pct": 27.119,
+     "3p_pct": 13.043,
+     "ft_pct": 60.0,
+     "rpg": 28.0,
+     "topg": 18.0
+    }
+   },
+   "pick": "home",
+   "pick_prob": 1.0,
+   "spread": 47.5,
+   "total": 155.0,
+   "score": {
+    "home": 101.3,
+    "away": 53.7
+   }
+  },
+  {
+   "id": "401920804",
+   "start_time": "2026-12-23T01:30Z",
+   "neutral_site": false,
+   "home": {
+    "name": "Auburn Tigers",
+    "abbr": "AUB",
+    "win_prob": 0.952,
+    "stats": {
+     "record": "8-4",
+     "home_record": "5-1",
+     "road_record": "1-0",
+     "ppg": 81.0,
+     "opp_ppg": 64.7,
+     "fg_pct": 49.93,
+     "3p_pct": 36.207,
+     "ft_pct": 62.0,
+     "rpg": 39.5,
+     "topg": 11.8
+    }
+   },
+   "away": {
+    "name": "Lehigh Mountain Hawks",
+    "abbr": "LEH",
+    "win_prob": 0.048,
+    "stats": {
+     "record": "6-6",
+     "home_record": "5-2",
+     "road_record": "1-2",
+     "ppg": 76.4,
+     "opp_ppg": 71.0,
+     "fg_pct": 45.881,
+     "3p_pct": 32.443,
+     "ft_pct": 68.382,
+     "rpg": 36.7,
+     "topg": 12.7
+    }
+   },
+   "pick": "home",
+   "pick_prob": 0.952,
+   "spread": 19.6,
+   "total": 153.1,
+   "score": {
+    "home": 86.4,
+    "away": 66.7
+   }
+  },
+  {
+   "id": "401920574",
+   "start_time": "2026-12-23T01:30Z",
+   "neutral_site": false,
+   "home": {
+    "name": "Xavier Musketeers",
+    "abbr": "XAV",
+    "win_prob": 0.408,
+    "stats": {
+     "record": "9-4",
+     "home_record": "7-1",
+     "road_record": "0-2",
+     "ppg": 82.3,
+     "opp_ppg": 69.6,
+     "fg_pct": 45.508,
+     "3p_pct": 32.277,
+     "ft_pct": 64.164,
+     "rpg": 41.0,
+     "topg": 12.5
+    }
+   },
+   "away": {
+    "name": "Creighton Bluejays",
+    "abbr": "CREI",
+    "win_prob": 0.592,
+    "stats": {
+     "record": "10-3",
+     "home_record": "6-1",
+     "road_record": "0-1",
+     "ppg": 82.8,
+     "opp_ppg": 73.9,
+     "fg_pct": 44.844,
+     "3p_pct": 37.24,
+     "ft_pct": 73.123,
+     "rpg": 37.2,
+     "topg": 11.5
+    }
+   },
+   "pick": "away",
+   "pick_prob": 0.592,
+   "spread": -2.1,
+   "total": 148.0,
+   "score": {
+    "home": 72.9,
+    "away": 75.1
+   }
+  },
+  {
+   "id": "401906813",
+   "start_time": "2026-12-23T01:30Z",
+   "neutral_site": false,
+   "home": {
+    "name": "SMU Mustangs",
+    "abbr": "SMU",
+    "win_prob": 0.737,
+    "stats": {
+     "record": "11-2",
+     "home_record": "8-0",
+     "road_record": "1-0",
+     "ppg": 85.4,
+     "opp_ppg": 71.7,
+     "fg_pct": 49.732,
+     "3p_pct": 42.336,
+     "ft_pct": 78.019,
+     "rpg": 36.5,
+     "topg": 13.2
+    }
+   },
+   "away": {
+    "name": "Oklahoma Sooners",
+    "abbr": "OU",
+    "win_prob": 0.263,
+    "stats": {
+     "record": "8-4",
+     "home_record": "6-2",
+     "ppg": 75.8,
+     "opp_ppg": 64.8,
+     "fg_pct": 45.814,
+     "3p_pct": 34.74,
+     "ft_pct": 72.993,
+     "rpg": 33.5,
+     "topg": 10.8
+    }
+   },
+   "pick": "home",
+   "pick_prob": 0.737,
+   "spread": 7.9,
+   "total": 147.3,
+   "score": {
+    "home": 77.6,
+    "away": 69.7
+   }
+  },
+  {
+   "id": "401922520",
+   "start_time": "2026-12-23T02:00Z",
+   "neutral_site": false,
+   "home": {
+    "name": "Valparaiso Beacons",
+    "abbr": "VAL",
+    "win_prob": 0.493,
+    "stats": {
+     "record": "8-4",
+     "home_record": "6-0",
+     "road_record": "1-3",
+     "ppg": 81.8,
+     "opp_ppg": 69.6,
+     "fg_pct": 44.102,
+     "3p_pct": 28.782,
+     "ft_pct": 70.085,
+     "rpg": 40.7,
+     "topg": 10.3
+    }
+   },
+   "away": {
+    "name": "Evansville Purple Aces",
+    "abbr": "EVAN",
+    "win_prob": 0.507,
+    "stats": {
+     "record": "7-5",
+     "home_record": "6-2",
+     "road_record": "1-3",
+     "ppg": 77.6,
+     "opp_ppg": 73.7,
+     "fg_pct": 45.072,
+     "3p_pct": 36.111,
+     "ft_pct": 70.073,
+     "rpg": 36.4,
+     "topg": 12.0
+    }
+   },
+   "pick": "away",
+   "pick_prob": 0.507,
+   "spread": -0.2,
+   "total": 145.6,
+   "score": {
+    "home": 72.7,
+    "away": 72.9
+   }
+  },
+  {
+   "id": "401921762",
+   "start_time": "2026-12-23T02:00Z",
+   "neutral_site": false,
+   "home": {
+    "name": "Utah Utes",
+    "abbr": "UTAH",
+    "win_prob": 0.742,
+    "stats": {
+     "record": "6-6",
+     "home_record": "6-4",
+     "ppg": 71.9,
+     "opp_ppg": 71.9,
+     "fg_pct": 44.593,
+     "3p_pct": 31.046,
+     "ft_pct": 67.48,
+     "rpg": 34.9,
+     "topg": 13.4
+    }
+   },
+   "away": {
+    "name": "Southern Utah Thunderbirds",
+    "abbr": "SUU",
+    "win_prob": 0.258,
+    "stats": {
+     "record": "3-10",
+     "home_record": "3-2",
+     "road_record": "0-6",
+     "ppg": 81.9,
+     "opp_ppg": 78.7,
+     "fg_pct": 47.242,
+     "3p_pct": 34.021,
+     "ft_pct": 67.424,
+     "rpg": 38.7,
+     "topg": 13.9
+    }
+   },
+   "pick": "home",
+   "pick_prob": 0.742,
+   "spread": 7.7,
+   "total": 146.0,
+   "score": {
+    "home": 76.8,
+    "away": 69.2
+   }
+  },
+  {
+   "id": "401921745",
+   "start_time": "2026-12-23T02:00Z",
+   "neutral_site": false,
+   "home": {
+    "name": "BYU Cougars",
+    "abbr": "BYU",
+    "win_prob": 0.767,
+    "stats": {
+     "record": "10-3",
+     "home_record": "6-1",
+     "ppg": 89.3,
+     "opp_ppg": 71.2,
+     "fg_pct": 47.816,
+     "3p_pct": 35.407,
+     "ft_pct": 72.242,
+     "rpg": 40.4,
+     "topg": 11.6
+    }
+   },
+   "away": {
+    "name": "La Salle Explorers",
+    "abbr": "LAS",
+    "win_prob": 0.233,
+    "stats": {
+     "record": "8-5",
+     "home_record": "5-2",
+     "road_record": "2-3",
+     "ppg": 76.4,
+     "opp_ppg": 74.5,
+     "fg_pct": 41.28,
+     "3p_pct": 32.481,
+     "ft_pct": 70.27,
+     "rpg": 38.8,
+     "topg": 12.0
+    }
+   },
+   "pick": "home",
+   "pick_prob": 0.767,
+   "spread": 9.3,
+   "total": 150.4,
+   "score": {
+    "home": 79.8,
+    "away": 70.5
+   }
+  },
+  {
+   "id": "401917585",
+   "start_time": "2026-12-23T02:00Z",
+   "neutral_site": false,
+   "home": {
+    "name": "Saint Mary's Gaels",
+    "abbr": "SMC",
+    "win_prob": 0.873,
+    "stats": {
+     "record": "10-4",
+     "home_record": "9-0",
+     "road_record": "0-2",
+     "ppg": 86.6,
+     "opp_ppg": 77.4,
+     "fg_pct": 49.475,
+     "3p_pct": 39.516,
+     "ft_pct": 78.058,
+     "rpg": 34.6,
+     "topg": 11.6
+    }
+   },
+   "away": {
+    "name": "Harvard Crimson",
+    "abbr": "HARV",
+    "win_prob": 0.127,
+    "stats": {
+     "record": "3-9",
+     "home_record": "1-4",
+     "road_record": "2-5",
+     "ppg": 63.1,
+     "opp_ppg": 66.9,
+     "fg_pct": 42.645,
+     "3p_pct": 31.325,
+     "ft_pct": 69.536,
+     "rpg": 31.5,
+     "topg": 12.2
+    }
+   },
+   "pick": "home",
+   "pick_prob": 0.873,
+   "spread": 12.5,
+   "total": 146.7,
+   "score": {
+    "home": 79.6,
+    "away": 67.1
+   }
+  },
+  {
+   "id": "401926775",
+   "start_time": "2026-12-23T03:00Z",
+   "neutral_site": false,
+   "home": {
+    "name": "USC Trojans",
+    "abbr": "USC",
+    "win_prob": 0.65,
+    "stats": {
+     "record": "12-1",
+     "home_record": "6-0",
+     "road_record": "3-0",
+     "ppg": 84.6,
+     "opp_ppg": 64.2,
+     "fg_pct": 47.152,
+     "3p_pct": 38.71,
+     "ft_pct": 75.881,
+     "rpg": 38.7,
+     "topg": 12.7
+    }
+   },
+   "away": {
+    "name": "Western Michigan Broncos",
+    "abbr": "WMU",
+    "win_prob": 0.35,
+    "stats": {
+     "record": "9-3",
+     "home_record": "6-0",
+     "road_record": "3-3",
+     "ppg": 79.6,
+     "opp_ppg": 63.5,
+     "fg_pct": 46.901,
+     "3p_pct": 37.037,
+     "ft_pct": 69.432,
+     "rpg": 39.8,
+     "topg": 13.0
+    }
+   },
+   "pick": "home",
+   "pick_prob": 0.65,
+   "spread": 6.3,
+   "total": 149.4,
+   "score": {
+    "home": 77.8,
+    "away": 71.6
+   }
+  },
+  {
+   "id": "401920725",
+   "start_time": "2026-12-23T03:00Z",
+   "neutral_site": true,
+   "home": {
+    "name": "Eastern Washington Eagles",
+    "abbr": "EWU",
+    "win_prob": 0.674,
+    "stats": {
+     "record": "5-8",
+     "home_record": "3-0",
+     "road_record": "2-8",
+     "ppg": 77.4,
+     "opp_ppg": 80.3,
+     "fg_pct": 47.104,
+     "3p_pct": 35.743,
+     "ft_pct": 70.881,
+     "rpg": 35.0,
+     "topg": 15.7
+    }
+   },
+   "away": {
+    "name": "Washington State Cougars",
+    "abbr": "WSU",
+    "win_prob": 0.326,
+    "stats": {
+     "record": "5-9",
+     "home_record": "3-2",
+     "road_record": "0-5",
+     "ppg": 75.0,
+     "opp_ppg": 76.3,
+     "fg_pct": 45.299,
+     "3p_pct": 32.121,
+     "ft_pct": 75.655,
+     "rpg": 36.8,
+     "topg": 15.3
+    }
+   },
+   "pick": "home",
+   "pick_prob": 0.674,
+   "spread": 4.3,
+   "total": 145.9,
+   "score": {
+    "home": 75.1,
+    "away": 70.8
+   }
+  },
+  {
+   "id": "401920303",
+   "start_time": "2026-12-23T03:00Z",
+   "neutral_site": false,
+   "home": {
+    "name": "Cal State Northridge Matadors",
+    "abbr": "CSUN",
+    "win_prob": 0.76,
+    "stats": {
+     "record": "6-5",
+     "home_record": "4-1",
+     "road_record": "2-4",
+     "ppg": 88.5,
+     "opp_ppg": 81.2,
+     "fg_pct": 45.679,
+     "3p_pct": 33.04,
+     "ft_pct": 74.204,
+     "rpg": 45.9,
+     "topg": 14.8
+    }
+   },
+   "away": {
+    "name": "North Dakota State Bison",
+    "abbr": "NDSU",
+    "win_prob": 0.24,
+    "stats": {
+     "record": "5-11",
+     "home_record": "4-2",
+     "road_record": "1-6",
+     "ppg": 77.4,
+     "opp_ppg": 81.3,
+     "fg_pct": 44.148,
+     "3p_pct": 34.804,
+     "ft_pct": 69.912,
+     "rpg": 35.2,
+     "topg": 11.6
+    }
+   },
+   "pick": "home",
+   "pick_prob": 0.76,
+   "spread": 11.4,
+   "total": 155.8,
+   "score": {
+    "home": 83.6,
+    "away": 72.2
+   }
+  },
+  {
+   "id": "401920127",
+   "start_time": "2026-12-23T03:00Z",
+   "neutral_site": false,
+   "home": {
+    "name": "UNLV Rebels",
+    "abbr": "UNLV",
+    "win_prob": 0.64,
+    "stats": {
+     "record": "6-6",
+     "home_record": "5-0",
+     "road_record": "1-1",
+     "ppg": 76.9,
+     "opp_ppg": 77.3,
+     "fg_pct": 43.994,
+     "3p_pct": 32.083,
+     "ft_pct": 66.873,
+     "rpg": 36.2,
+     "topg": 12.2
+    }
+   },
+   "away": {
+    "name": "Cal Poly Mustangs",
+    "abbr": "CP",
+    "win_prob": 0.36,
+    "stats": {
+     "record": "3-7",
+     "home_record": "2-1",
+     "road_record": "1-6",
+     "ppg": 74.4,
+     "opp_ppg": 83.2,
+     "fg_pct": 44.822,
+     "3p_pct": 35.0,
+     "ft_pct": 64.13,
+     "rpg": 36.9,
+     "topg": 16.4
+    }
+   },
+   "pick": "home",
+   "pick_prob": 0.64,
+   "spread": 3.5,
+   "total": 149.4,
+   "score": {
+    "home": 76.5,
+    "away": 73.0
+   }
+  },
+  {
+   "id": "401917586",
+   "start_time": "2026-12-23T03:00Z",
+   "neutral_site": false,
+   "home": {
+    "name": "Sacramento State Hornets",
+    "abbr": "SAC",
+    "win_prob": 0.274,
+    "stats": {
+     "record": "3-7",
+     "home_record": "2-2",
+     "road_record": "1-5",
+     "ppg": 77.0,
+     "opp_ppg": 76.3,
+     "fg_pct": 43.415,
+     "3p_pct": 26.222,
+     "ft_pct": 63.669,
+     "rpg": 37.3,
+     "topg": 12.6
+    }
+   },
+   "away": {
+    "name": "Pacific Tigers",
+    "abbr": "PAC",
+    "win_prob": 0.726,
+    "stats": {
+     "record": "9-5",
+     "home_record": "6-0",
+     "road_record": "1-4",
+     "ppg": 73.6,
+     "opp_ppg": 62.5,
+     "fg_pct": 44.881,
+     "3p_pct": 37.015,
+     "ft_pct": 71.163,
+     "rpg": 41.4,
+     "topg": 11.6
+    }
+   },
+   "pick": "away",
+   "pick_prob": 0.726,
+   "spread": -5.8,
+   "total": 143.7,
+   "score": {
+    "home": 69.0,
+    "away": 74.7
+   }
+  },
+  {
+   "id": "401911529",
+   "start_time": "2026-12-23T03:00Z",
+   "neutral_site": false,
+   "home": {
+    "name": "Seattle U Redhawks",
+    "abbr": "SEA",
+    "win_prob": 0.639,
+    "stats": {
+     "record": "10-3",
+     "home_record": "5-2",
+     "road_record": "2-1",
+     "ppg": 78.7,
+     "opp_ppg": 62.4,
+     "fg_pct": 44.444,
+     "3p_pct": 33.445,
+     "ft_pct": 70.997,
+     "rpg": 37.2,
+     "topg": 11.6
+    }
+   },
+   "away": {
+    "name": "UC Davis Aggies",
+    "abbr": "UCD",
+    "win_prob": 0.361,
+    "stats": {
+     "record": "8-4",
+     "home_record": "4-3",
+     "road_record": "2-0",
+     "ppg": 73.8,
+     "opp_ppg": 68.5,
+     "fg_pct": 43.805,
+     "3p_pct": 35.789,
+     "ft_pct": 72.137,
+     "rpg": 38.5,
+     "topg": 13.3
+    }
+   },
+   "pick": "home",
+   "pick_prob": 0.639,
+   "spread": 5.8,
+   "total": 146.9,
+   "score": {
+    "home": 76.3,
+    "away": 70.6
    }
   }
  ]
