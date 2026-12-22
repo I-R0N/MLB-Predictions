@@ -1,0 +1,4328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CBB Predictions — December 22, 2026 at 8:55 PM UTC</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+       background: #0f172a; color: #e2e8f0; min-height: 100vh; }
+
+/* ── Header ── */
+.header { background: linear-gradient(135deg, #1e3a8a, #1e40af);
+          padding: 1.5rem 2rem; border-bottom: 3px solid #3b82f6; }
+.header h1 { font-size: 1.8rem; font-weight: 800; color: #fff; }
+.header h1 span { color: #93c5fd; }
+.header .subtitle { color: #bfdbfe; margin-top: 0.3rem; font-size: 0.85rem; }
+.sportnav { display: flex; gap: 6px; margin-top: 0.7rem; flex-wrap: wrap; }
+.sportnav a { border: 1px solid rgba(191,219,254,0.5); border-radius: 20px;
+  padding: 3px 14px; font-size: 0.75rem; color: #bfdbfe; text-decoration: none; }
+.sportnav a.on { border-color: #fff; color: #fff; background: rgba(255,255,255,0.15); }
+.model-bar { background: #1e293b; border-bottom: 1px solid #334155;
+             padding: 0.5rem 1.5rem; display: flex; gap: 2rem;
+             justify-content: center; flex-wrap: wrap;
+             font-size: 0.78rem; color: #94a3b8; }
+.model-bar strong { color: #60a5fa; }
+
+/* ── Layout ── */
+.container { max-width: 1000px; margin: 1.5rem auto; padding: 0 1rem; }
+.section-title { font-size: 1rem; font-weight: 700; color: #94a3b8;
+                 text-transform: uppercase; letter-spacing: .08em;
+                 margin: 1.5rem 0 0.75rem; border-bottom: 1px solid #334155;
+                 padding-bottom: 0.4rem; }
+.games-count { color: #64748b; font-size: 0.8rem; text-align: right; margin-bottom: 0.75rem; }
+
+/* ── Game cards ── */
+.game-card { background: #1e293b; border: 1px solid #334155; border-radius: 10px;
+             margin-bottom: 1rem; overflow: hidden; transition: border-color .2s; }
+.game-card:hover { border-color: #3b82f6; }
+.game-header { background: #0f172a; padding: 0.7rem 1.2rem;
+               border-bottom: 1px solid #334155;
+               display: flex; justify-content: space-between;
+               align-items: center; flex-wrap: wrap; gap: 0.4rem; }
+.game-time { color: #64748b; font-size: 0.75rem; display: flex; gap: 0.5rem; align-items: center; }
+.matchup { font-weight: 700; font-size: 1rem; color: #f1f5f9; }
+.at { color: #64748b; font-weight: 400; margin: 0 0.25rem; }
+.badge { font-size: 0.6rem; padding: .15rem .45rem; border-radius: 999px;
+         font-weight: 600; letter-spacing: .05em; text-transform: uppercase; }
+.badge.neutral { background: #7c3aed22; color: #a78bfa; border: 1px solid #7c3aed44; }
+.badge.odds { background: #0f766e22; color: #2dd4bf; border: 1px solid #0f766e44; }
+
+.predictions-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 0; }
+@media(max-width:640px){ .predictions-grid { grid-template-columns: 1fr 1fr; } }
+
+.pred-section { padding: 0.8rem 1rem; border-right: 1px solid #334155; }
+.pred-section:last-child { border-right: none; }
+@media(max-width:640px){
+  .pred-section:first-child { grid-column: span 2; }
+}
+.pred-label { font-size: 0.6rem; font-weight: 700; color: #64748b;
+              text-transform: uppercase; letter-spacing: .08em; margin-bottom: 0.5rem; }
+.team-row { display: flex; align-items: center; gap: 0.4rem; margin-bottom: 0.35rem; }
+.team-name { font-size: 0.72rem; font-weight: 600; width: 72px;
+             flex-shrink: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.team-name.home { color: #60a5fa; }
+.team-name.away { color: #f87171; }
+.prob-bar-outer { flex: 1; background: #0f172a; border-radius: 3px; height: 20px; overflow: hidden; }
+.prob-bar-fill { height: 100%; border-radius: 3px; display: flex; align-items: center; min-width: 24px; }
+.prob-label { font-size: 0.68rem; font-weight: 700; color: #fff; padding: 0 5px; white-space: nowrap; }
+.compact { text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.pred-value { font-size: 1.05rem; font-weight: 800; color: #f1f5f9; margin-top: 0.15rem; }
+.pred-sub { font-size: 0.68rem; color: #64748b; margin-top: 0.15rem; }
+.pred-score { display: flex; flex-direction: column; gap: 0.25rem; margin-top: 0.15rem; }
+.team-abbr { font-size: 0.72rem; color: #94a3b8; font-weight: 600; width: 28px; display: inline-block; }
+.score-val { font-size: 1rem; font-weight: 800; color: #f1f5f9; }
+.error-card { opacity: 0.6; }
+.error-msg { padding: 0.7rem 1.2rem; font-size: 0.8rem; color: #f87171; }
+.no-games { text-align: center; padding: 3rem 2rem; color: #64748b; }
+
+/* ── Sportsbook comparison table ── */
+.odds-section { margin-top: 2rem; }
+.odds-table-wrap { overflow-x: auto; }
+table.odds-table { width: 100%; border-collapse: collapse; font-size: 0.82rem;
+                   background: #1e293b; border-radius: 10px; overflow: hidden; }
+table.odds-table th { background: #0f4c75; color: #7dd3fc; padding: 0.6rem 0.8rem;
+                      text-align: left; font-size: 0.68rem; text-transform: uppercase;
+                      letter-spacing: .07em; white-space: nowrap; }
+table.odds-table td { padding: 0.55rem 0.8rem; border-bottom: 1px solid #334155;
+                      vertical-align: middle; white-space: nowrap; }
+table.odds-table tr:last-child td { border-bottom: none; }
+table.odds-table tr:hover td { background: #0f172a33; }
+.moneyline { font-family: monospace; font-size: 0.78rem; color: #e2e8f0; }
+.book-pct  { color: #c084fc; font-weight: 600; }
+.model-pct { color: #60a5fa; font-weight: 600; }
+.edge-pos  { color: #34d399; font-weight: 700; }
+.edge-neg  { color: #f87171; font-weight: 700; }
+.edge-neutral { color: #94a3b8; }
+.sig-edge  { background: #05966910; }
+.bk-label  { font-size: 0.65rem; color: #64748b; }
+.tag-edge { display: inline-block; padding: .1rem .4rem; border-radius: 4px;
+            font-size: 0.65rem; font-weight: 700; letter-spacing: .04em;
+            text-transform: uppercase; }
+.tag-edge.pos { background: #05966930; color: #34d399; }
+.tag-edge.neg { background: #dc262630; color: #f87171; }
+
+/* ── Footer ── */
+.footer { text-align: center; color: #334155; font-size: 0.7rem; padding: 1.5rem; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>🏀 NCAA <span>Basketball Predictions</span></h1>
+  <div class="subtitle">Generated December 22, 2026 at 8:55 PM UTC &nbsp;·&nbsp; Next 24 hours</div>
+  <div class="sportnav"><a href="index.html">All sports</a><a id="nav-mlb" href="mlb.html">MLB</a><a id="nav-nfl" href="nfl.html">NFL</a><a id="nav-nba" href="nba.html">NBA</a><a class="on" href="#">CBB</a></div>
+</div>
+
+<div class="model-bar">
+  <span>Trained: <strong>2026-12-19</strong></span>
+  <span>Seasons: <strong>2023-24, 2024-25, 2025-26, 2026-27</strong></span>
+  <span>Training games: <strong>18,139</strong></span>
+  <span>Val accuracy: <strong>69.0%</strong></span>
+  
+</div>
+
+<div class="container">
+  <div class="games-count">87 of 87 games with model predictions</div>
+  
+        <div class="game-card">
+          <div class="game-header">
+            <div class="game-time">Tue 2:00 PM ET  </div>
+            <div class="matchup">Sacred Heart Pioneers <span class="at">@</span> Kentucky Wildcats</div>
+          </div>
+          <div class="predictions-grid">
+            <div class="pred-section">
+              <div class="pred-label">Win Probability</div>
+              <div class="team-row">
+                <span class="team-name away">Sacred Heart</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:10%; background:#6b7280;">
+        <span class="prob-label">10%</span>
+      </div>
+    </div>
+              </div>
+              <div class="team-row">
+                <span class="team-name home">Kentucky Wil</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:89%; background:#2563eb;">
+        <span class="prob-label">89%</span>
+      </div>
+    </div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Spread</div>
+              <div class="pred-value" style="font-size:.9rem"><strong>Kentucky W</strong> -14.7</div>
+              <div class="pred-sub">by 14.7 pts</div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Proj. Score</div>
+              <div class="pred-score">
+                <div><span class="team-abbr">SHU</span>
+                     <span class="score-val">67</span></div>
+                <div><span class="team-abbr">UK</span>
+                     <span class="score-val">82</span></div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">O/U Total</div>
+              <div class="pred-value">149.4</div>
+              <div class="pred-sub">combined pts</div>
+            </div>
+          </div>
+        </div>
+        <div class="game-card">
+          <div class="game-header">
+            <div class="game-time">Tue 2:00 PM ET  </div>
+            <div class="matchup">Huston Tillotson Rams <span class="at">@</span> UTSA Roadrunners</div>
+          </div>
+          <div class="predictions-grid">
+            <div class="pred-section">
+              <div class="pred-label">Win Probability</div>
+              <div class="team-row">
+                <span class="team-name away">Huston Tillo</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:0%; background:#6b7280;">
+        <span class="prob-label">0%</span>
+      </div>
+    </div>
+              </div>
+              <div class="team-row">
+                <span class="team-name home">UTSA Roadrun</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:100%; background:#2563eb;">
+        <span class="prob-label">100%</span>
+      </div>
+    </div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Spread</div>
+              <div class="pred-value" style="font-size:.9rem"><strong>UTSA Roadr</strong> -38.6</div>
+              <div class="pred-sub">by 38.6 pts</div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Proj. Score</div>
+              <div class="pred-score">
+                <div><span class="team-abbr">HTU</span>
+                     <span class="score-val">54</span></div>
+                <div><span class="team-abbr">UTSA</span>
+                     <span class="score-val">93</span></div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">O/U Total</div>
+              <div class="pred-value">147.5</div>
+              <div class="pred-sub">combined pts</div>
+            </div>
+          </div>
+        </div>
+        <div class="game-card">
+          <div class="game-header">
+            <div class="game-time">Tue 2:00 PM ET  </div>
+            <div class="matchup">Kean Cougars <span class="at">@</span> Saint Peter's Peacocks</div>
+          </div>
+          <div class="predictions-grid">
+            <div class="pred-section">
+              <div class="pred-label">Win Probability</div>
+              <div class="team-row">
+                <span class="team-name away">Kean Cougars</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:9%; background:#6b7280;">
+        <span class="prob-label">9%</span>
+      </div>
+    </div>
+              </div>
+              <div class="team-row">
+                <span class="team-name home">Saint Peter'</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:90%; background:#2563eb;">
+        <span class="prob-label">90%</span>
+      </div>
+    </div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Spread</div>
+              <div class="pred-value" style="font-size:.9rem"><strong>Saint Pete</strong> -18.7</div>
+              <div class="pred-sub">by 18.7 pts</div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Proj. Score</div>
+              <div class="pred-score">
+                <div><span class="team-abbr">KEAN</span>
+                     <span class="score-val">64</span></div>
+                <div><span class="team-abbr">SPU</span>
+                     <span class="score-val">82</span></div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">O/U Total</div>
+              <div class="pred-value">145.6</div>
+              <div class="pred-sub">combined pts</div>
+            </div>
+          </div>
+        </div>
+        <div class="game-card">
+          <div class="game-header">
+            <div class="game-time">Tue 2:00 PM ET  </div>
+            <div class="matchup">Apprentice School Builders <span class="at">@</span> Old Dominion Monarchs</div>
+          </div>
+          <div class="predictions-grid">
+            <div class="pred-section">
+              <div class="pred-label">Win Probability</div>
+              <div class="team-row">
+                <span class="team-name away">Apprentice S</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:0%; background:#6b7280;">
+        <span class="prob-label">0%</span>
+      </div>
+    </div>
+              </div>
+              <div class="team-row">
+                <span class="team-name home">Old Dominion</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:99%; background:#2563eb;">
+        <span class="prob-label">99%</span>
+      </div>
+    </div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Spread</div>
+              <div class="pred-value" style="font-size:.9rem"><strong>Old Domini</strong> -30.4</div>
+              <div class="pred-sub">by 30.4 pts</div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Proj. Score</div>
+              <div class="pred-score">
+                <div><span class="team-abbr">APPR</span>
+                     <span class="score-val">57</span></div>
+                <div><span class="team-abbr">ODU</span>
+                     <span class="score-val">87</span></div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">O/U Total</div>
+              <div class="pred-value">143.7</div>
+              <div class="pred-sub">combined pts</div>
+            </div>
+          </div>
+        </div>
+        <div class="game-card">
+          <div class="game-header">
+            <div class="game-time">Tue 2:00 PM ET  </div>
+            <div class="matchup">Coastal Georgia Mariner <span class="at">@</span> Georgia State Panthers</div>
+          </div>
+          <div class="predictions-grid">
+            <div class="pred-section">
+              <div class="pred-label">Win Probability</div>
+              <div class="team-row">
+                <span class="team-name away">Coastal Geor</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:0%; background:#6b7280;">
+        <span class="prob-label">0%</span>
+      </div>
+    </div>
+              </div>
+              <div class="team-row">
+                <span class="team-name home">Georgia Stat</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:99%; background:#2563eb;">
+        <span class="prob-label">99%</span>
+      </div>
+    </div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Spread</div>
+              <div class="pred-value" style="font-size:.9rem"><strong>Georgia St</strong> -30.3</div>
+              <div class="pred-sub">by 30.3 pts</div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Proj. Score</div>
+              <div class="pred-score">
+                <div><span class="team-abbr">COGA</span>
+                     <span class="score-val">62</span></div>
+                <div><span class="team-abbr">GAST</span>
+                     <span class="score-val">92</span></div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">O/U Total</div>
+              <div class="pred-value">153.8</div>
+              <div class="pred-sub">combined pts</div>
+            </div>
+          </div>
+        </div>
+        <div class="game-card">
+          <div class="game-header">
+            <div class="game-time">Tue 2:00 PM ET  </div>
+            <div class="matchup">Fairfield Stags <span class="at">@</span> New Hampshire Wildcats</div>
+          </div>
+          <div class="predictions-grid">
+            <div class="pred-section">
+              <div class="pred-label">Win Probability</div>
+              <div class="team-row">
+                <span class="team-name away">Fairfield St</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:57%; background:#dc2626;">
+        <span class="prob-label">57%</span>
+      </div>
+    </div>
+              </div>
+              <div class="team-row">
+                <span class="team-name home">New Hampshir</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:42%; background:#6b7280;">
+        <span class="prob-label">42%</span>
+      </div>
+    </div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Spread</div>
+              <div class="pred-value" style="font-size:.9rem"><strong>Fairfield </strong> -1.6</div>
+              <div class="pred-sub">by 1.6 pts</div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Proj. Score</div>
+              <div class="pred-score">
+                <div><span class="team-abbr">FAIR</span>
+                     <span class="score-val">72</span></div>
+                <div><span class="team-abbr">UNH</span>
+                     <span class="score-val">70</span></div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">O/U Total</div>
+              <div class="pred-value">142.0</div>
+              <div class="pred-sub">combined pts</div>
+            </div>
+          </div>
+        </div>
+        <div class="game-card">
+          <div class="game-header">
+            <div class="game-time">Tue 2:00 PM ET  </div>
+            <div class="matchup">Towson Tigers <span class="at">@</span> UCF Knights</div>
+          </div>
+          <div class="predictions-grid">
+            <div class="pred-section">
+              <div class="pred-label">Win Probability</div>
+              <div class="team-row">
+                <span class="team-name away">Towson Tiger</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:32%; background:#6b7280;">
+        <span class="prob-label">32%</span>
+      </div>
+    </div>
+              </div>
+              <div class="team-row">
+                <span class="team-name home">UCF Knights</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:67%; background:#2563eb;">
+        <span class="prob-label">67%</span>
+      </div>
+    </div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Spread</div>
+              <div class="pred-value" style="font-size:.9rem"><strong>UCF Knight</strong> -5.5</div>
+              <div class="pred-sub">by 5.5 pts</div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Proj. Score</div>
+              <div class="pred-score">
+                <div><span class="team-abbr">TOW</span>
+                     <span class="score-val">68</span></div>
+                <div><span class="team-abbr">UCF</span>
+                     <span class="score-val">74</span></div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">O/U Total</div>
+              <div class="pred-value">142.5</div>
+              <div class="pred-sub">combined pts</div>
+            </div>
+          </div>
+        </div>
+        <div class="game-card">
+          <div class="game-header">
+            <div class="game-time">Tue 2:00 PM ET  </div>
+            <div class="matchup">Alabama A&M Bulldogs <span class="at">@</span> NC State Wolfpack</div>
+          </div>
+          <div class="predictions-grid">
+            <div class="pred-section">
+              <div class="pred-label">Win Probability</div>
+              <div class="team-row">
+                <span class="team-name away">Alabama A&M </span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:14%; background:#6b7280;">
+        <span class="prob-label">14%</span>
+      </div>
+    </div>
+              </div>
+              <div class="team-row">
+                <span class="team-name home">NC State Wol</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:85%; background:#2563eb;">
+        <span class="prob-label">85%</span>
+      </div>
+    </div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Spread</div>
+              <div class="pred-value" style="font-size:.9rem"><strong>NC State W</strong> -13.8</div>
+              <div class="pred-sub">by 13.8 pts</div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Proj. Score</div>
+              <div class="pred-score">
+                <div><span class="team-abbr">AAMU</span>
+                     <span class="score-val">68</span></div>
+                <div><span class="team-abbr">NCSU</span>
+                     <span class="score-val">82</span></div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">O/U Total</div>
+              <div class="pred-value">149.3</div>
+              <div class="pred-sub">combined pts</div>
+            </div>
+          </div>
+        </div>
+        <div class="game-card">
+          <div class="game-header">
+            <div class="game-time">Tue 3:00 PM ET  </div>
+            <div class="matchup">Southwest Mustangs <span class="at">@</span> North Texas Mean Green</div>
+          </div>
+          <div class="predictions-grid">
+            <div class="pred-section">
+              <div class="pred-label">Win Probability</div>
+              <div class="team-row">
+                <span class="team-name away">Southwest Mu</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:0%; background:#6b7280;">
+        <span class="prob-label">0%</span>
+      </div>
+    </div>
+              </div>
+              <div class="team-row">
+                <span class="team-name home">North Texas </span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:100%; background:#2563eb;">
+        <span class="prob-label">100%</span>
+      </div>
+    </div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Spread</div>
+              <div class="pred-value" style="font-size:.9rem"><strong>North Texa</strong> -42.7</div>
+              <div class="pred-sub">by 42.7 pts</div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Proj. Score</div>
+              <div class="pred-score">
+                <div><span class="team-abbr">USW</span>
+                     <span class="score-val">57</span></div>
+                <div><span class="team-abbr">UNT</span>
+                     <span class="score-val">100</span></div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">O/U Total</div>
+              <div class="pred-value">157.0</div>
+              <div class="pred-sub">combined pts</div>
+            </div>
+          </div>
+        </div>
+        <div class="game-card">
+          <div class="game-header">
+            <div class="game-time">Tue 3:00 PM ET  </div>
+            <div class="matchup">UT Martin Skyhawks <span class="at">@</span> Davidson Wildcats</div>
+          </div>
+          <div class="predictions-grid">
+            <div class="pred-section">
+              <div class="pred-label">Win Probability</div>
+              <div class="team-row">
+                <span class="team-name away">UT Martin Sk</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:20%; background:#6b7280;">
+        <span class="prob-label">20%</span>
+      </div>
+    </div>
+              </div>
+              <div class="team-row">
+                <span class="team-name home">Davidson Wil</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:79%; background:#2563eb;">
+        <span class="prob-label">79%</span>
+      </div>
+    </div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Spread</div>
+              <div class="pred-value" style="font-size:.9rem"><strong>Davidson W</strong> -9.7</div>
+              <div class="pred-sub">by 9.7 pts</div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Proj. Score</div>
+              <div class="pred-score">
+                <div><span class="team-abbr">UTM</span>
+                     <span class="score-val">69</span></div>
+                <div><span class="team-abbr">DAV</span>
+                     <span class="score-val">79</span></div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">O/U Total</div>
+              <div class="pred-value">148.6</div>
+              <div class="pred-sub">combined pts</div>
+            </div>
+          </div>
+        </div>
+        <div class="game-card">
+          <div class="game-header">
+            <div class="game-time">Tue 3:00 PM ET  </div>
+            <div class="matchup">Texas Southern Tigers <span class="at">@</span> Rice Owls</div>
+          </div>
+          <div class="predictions-grid">
+            <div class="pred-section">
+              <div class="pred-label">Win Probability</div>
+              <div class="team-row">
+                <span class="team-name away">Texas Southe</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:11%; background:#6b7280;">
+        <span class="prob-label">11%</span>
+      </div>
+    </div>
+              </div>
+              <div class="team-row">
+                <span class="team-name home">Rice Owls</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:88%; background:#2563eb;">
+        <span class="prob-label">88%</span>
+      </div>
+    </div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Spread</div>
+              <div class="pred-value" style="font-size:.9rem"><strong>Rice Owls</strong> -15.5</div>
+              <div class="pred-sub">by 15.5 pts</div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Proj. Score</div>
+              <div class="pred-score">
+                <div><span class="team-abbr">TXSO</span>
+                     <span class="score-val">70</span></div>
+                <div><span class="team-abbr">RICE</span>
+                     <span class="score-val">85</span></div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">O/U Total</div>
+              <div class="pred-value">154.4</div>
+              <div class="pred-sub">combined pts</div>
+            </div>
+          </div>
+        </div>
+        <div class="game-card">
+          <div class="game-header">
+            <div class="game-time">Tue 3:00 PM ET  </div>
+            <div class="matchup">Colgate Raiders <span class="at">@</span> Clemson Tigers</div>
+          </div>
+          <div class="predictions-grid">
+            <div class="pred-section">
+              <div class="pred-label">Win Probability</div>
+              <div class="team-row">
+                <span class="team-name away">Colgate Raid</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:45%; background:#6b7280;">
+        <span class="prob-label">45%</span>
+      </div>
+    </div>
+              </div>
+              <div class="team-row">
+                <span class="team-name home">Clemson Tige</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:54%; background:#2563eb;">
+        <span class="prob-label">54%</span>
+      </div>
+    </div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Spread</div>
+              <div class="pred-value" style="font-size:.9rem"><strong>Clemson Ti</strong> -1.9</div>
+              <div class="pred-sub">by 1.9 pts</div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Proj. Score</div>
+              <div class="pred-score">
+                <div><span class="team-abbr">COLG</span>
+                     <span class="score-val">70</span></div>
+                <div><span class="team-abbr">CLEM</span>
+                     <span class="score-val">72</span></div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">O/U Total</div>
+              <div class="pred-value">142.5</div>
+              <div class="pred-sub">combined pts</div>
+            </div>
+          </div>
+        </div>
+        <div class="game-card">
+          <div class="game-header">
+            <div class="game-time">Tue 3:00 PM ET  </div>
+            <div class="matchup">Cornerstone CORNERSTNE <span class="at">@</span> Bowling Green Falcons</div>
+          </div>
+          <div class="predictions-grid">
+            <div class="pred-section">
+              <div class="pred-label">Win Probability</div>
+              <div class="team-row">
+                <span class="team-name away">Cornerstone </span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:0%; background:#6b7280;">
+        <span class="prob-label">0%</span>
+      </div>
+    </div>
+              </div>
+              <div class="team-row">
+                <span class="team-name home">Bowling Gree</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:99%; background:#2563eb;">
+        <span class="prob-label">99%</span>
+      </div>
+    </div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Spread</div>
+              <div class="pred-value" style="font-size:.9rem"><strong>Bowling Gr</strong> -40.1</div>
+              <div class="pred-sub">by 40.1 pts</div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Proj. Score</div>
+              <div class="pred-score">
+                <div><span class="team-abbr">CRST</span>
+                     <span class="score-val">58</span></div>
+                <div><span class="team-abbr">BGSU</span>
+                     <span class="score-val">98</span></div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">O/U Total</div>
+              <div class="pred-value">155.8</div>
+              <div class="pred-sub">combined pts</div>
+            </div>
+          </div>
+        </div>
+        <div class="game-card">
+          <div class="game-header">
+            <div class="game-time">Tue 4:00 PM ET  </div>
+            <div class="matchup">East West Phantoms <span class="at">@</span> Eastern Illinois Panthers</div>
+          </div>
+          <div class="predictions-grid">
+            <div class="pred-section">
+              <div class="pred-label">Win Probability</div>
+              <div class="team-row">
+                <span class="team-name away">East West Ph</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:0%; background:#6b7280;">
+        <span class="prob-label">0%</span>
+      </div>
+    </div>
+              </div>
+              <div class="team-row">
+                <span class="team-name home">Eastern Illi</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:99%; background:#2563eb;">
+        <span class="prob-label">99%</span>
+      </div>
+    </div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Spread</div>
+              <div class="pred-value" style="font-size:.9rem"><strong>Eastern Il</strong> -41.6</div>
+              <div class="pred-sub">by 41.6 pts</div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Proj. Score</div>
+              <div class="pred-score">
+                <div><span class="team-abbr">EAWE</span>
+                     <span class="score-val">59</span></div>
+                <div><span class="team-abbr">EIU</span>
+                     <span class="score-val">100</span></div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">O/U Total</div>
+              <div class="pred-value">158.8</div>
+              <div class="pred-sub">combined pts</div>
+            </div>
+          </div>
+        </div>
+        <div class="game-card">
+          <div class="game-header">
+            <div class="game-time">Tue 4:00 PM ET  </div>
+            <div class="matchup">Northwest University Eagles <span class="at">@</span> Montana State Bobcats</div>
+          </div>
+          <div class="predictions-grid">
+            <div class="pred-section">
+              <div class="pred-label">Win Probability</div>
+              <div class="team-row">
+                <span class="team-name away">Northwest Un</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:0%; background:#6b7280;">
+        <span class="prob-label">0%</span>
+      </div>
+    </div>
+              </div>
+              <div class="team-row">
+                <span class="team-name home">Montana Stat</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:99%; background:#2563eb;">
+        <span class="prob-label">99%</span>
+      </div>
+    </div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Spread</div>
+              <div class="pred-value" style="font-size:.9rem"><strong>Montana St</strong> -35.4</div>
+              <div class="pred-sub">by 35.4 pts</div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Proj. Score</div>
+              <div class="pred-score">
+                <div><span class="team-abbr">NWWA</span>
+                     <span class="score-val">63</span></div>
+                <div><span class="team-abbr">MTST</span>
+                     <span class="score-val">99</span></div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">O/U Total</div>
+              <div class="pred-value">162.2</div>
+              <div class="pred-sub">combined pts</div>
+            </div>
+          </div>
+        </div>
+        <div class="game-card">
+          <div class="game-header">
+            <div class="game-time">Tue 4:00 PM ET  </div>
+            <div class="matchup">Coppin State Eagles <span class="at">@</span> James Madison Dukes</div>
+          </div>
+          <div class="predictions-grid">
+            <div class="pred-section">
+              <div class="pred-label">Win Probability</div>
+              <div class="team-row">
+                <span class="team-name away">Coppin State</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:2%; background:#6b7280;">
+        <span class="prob-label">2%</span>
+      </div>
+    </div>
+              </div>
+              <div class="team-row">
+                <span class="team-name home">James Madiso</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:97%; background:#2563eb;">
+        <span class="prob-label">97%</span>
+      </div>
+    </div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Spread</div>
+              <div class="pred-value" style="font-size:.9rem"><strong>James Madi</strong> -23.4</div>
+              <div class="pred-sub">by 23.4 pts</div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Proj. Score</div>
+              <div class="pred-score">
+                <div><span class="team-abbr">COPP</span>
+                     <span class="score-val">62</span></div>
+                <div><span class="team-abbr">JMU</span>
+                     <span class="score-val">85</span></div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">O/U Total</div>
+              <div class="pred-value">146.3</div>
+              <div class="pred-sub">combined pts</div>
+            </div>
+          </div>
+        </div>
+        <div class="game-card">
+          <div class="game-header">
+            <div class="game-time">Tue 4:00 PM ET  </div>
+            <div class="matchup">Jackson State Tigers <span class="at">@</span> Louisiana Tech Bulldogs</div>
+          </div>
+          <div class="predictions-grid">
+            <div class="pred-section">
+              <div class="pred-label">Win Probability</div>
+              <div class="team-row">
+                <span class="team-name away">Jackson Stat</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:18%; background:#6b7280;">
+        <span class="prob-label">18%</span>
+      </div>
+    </div>
+              </div>
+              <div class="team-row">
+                <span class="team-name home">Louisiana Te</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:81%; background:#2563eb;">
+        <span class="prob-label">81%</span>
+      </div>
+    </div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Spread</div>
+              <div class="pred-value" style="font-size:.9rem"><strong>Louisiana </strong> -10.4</div>
+              <div class="pred-sub">by 10.4 pts</div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Proj. Score</div>
+              <div class="pred-score">
+                <div><span class="team-abbr">JKST</span>
+                     <span class="score-val">66</span></div>
+                <div><span class="team-abbr">LT</span>
+                     <span class="score-val">77</span></div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">O/U Total</div>
+              <div class="pred-value">143.4</div>
+              <div class="pred-sub">combined pts</div>
+            </div>
+          </div>
+        </div>
+        <div class="game-card">
+          <div class="game-header">
+            <div class="game-time">Tue 4:00 PM ET  </div>
+            <div class="matchup">Grace (CA) Talons <span class="at">@</span> Cal State Fullerton Titans</div>
+          </div>
+          <div class="predictions-grid">
+            <div class="pred-section">
+              <div class="pred-label">Win Probability</div>
+              <div class="team-row">
+                <span class="team-name away">Grace (CA) T</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:0%; background:#6b7280;">
+        <span class="prob-label">0%</span>
+      </div>
+    </div>
+              </div>
+              <div class="team-row">
+                <span class="team-name home">Cal State Fu</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:99%; background:#2563eb;">
+        <span class="prob-label">99%</span>
+      </div>
+    </div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Spread</div>
+              <div class="pred-value" style="font-size:.9rem"><strong>Cal State </strong> -37.0</div>
+              <div class="pred-sub">by 37.0 pts</div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Proj. Score</div>
+              <div class="pred-score">
+                <div><span class="team-abbr">GRCU</span>
+                     <span class="score-val">60</span></div>
+                <div><span class="team-abbr">CSUF</span>
+                     <span class="score-val">97</span></div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">O/U Total</div>
+              <div class="pred-value">157.5</div>
+              <div class="pred-sub">combined pts</div>
+            </div>
+          </div>
+        </div>
+        <div class="game-card">
+          <div class="game-header">
+            <div class="game-time">Tue 4:00 PM ET  </div>
+            <div class="matchup">North Dakota Fighting Hawks <span class="at">@</span> Colorado Buffaloes</div>
+          </div>
+          <div class="predictions-grid">
+            <div class="pred-section">
+              <div class="pred-label">Win Probability</div>
+              <div class="team-row">
+                <span class="team-name away">North Dakota</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:13%; background:#6b7280;">
+        <span class="prob-label">13%</span>
+      </div>
+    </div>
+              </div>
+              <div class="team-row">
+                <span class="team-name home">Colorado Buf</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:86%; background:#2563eb;">
+        <span class="prob-label">86%</span>
+      </div>
+    </div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Spread</div>
+              <div class="pred-value" style="font-size:.9rem"><strong>Colorado B</strong> -14.9</div>
+              <div class="pred-sub">by 14.9 pts</div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Proj. Score</div>
+              <div class="pred-score">
+                <div><span class="team-abbr">UND</span>
+                     <span class="score-val">66</span></div>
+                <div><span class="team-abbr">COLO</span>
+                     <span class="score-val">80</span></div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">O/U Total</div>
+              <div class="pred-value">146.2</div>
+              <div class="pred-sub">combined pts</div>
+            </div>
+          </div>
+        </div>
+        <div class="game-card">
+          <div class="game-header">
+            <div class="game-time">Tue 5:00 PM ET  </div>
+            <div class="matchup">UC Riverside Highlanders <span class="at">@</span> UCLA Bruins</div>
+          </div>
+          <div class="predictions-grid">
+            <div class="pred-section">
+              <div class="pred-label">Win Probability</div>
+              <div class="team-row">
+                <span class="team-name away">UC Riverside</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:9%; background:#6b7280;">
+        <span class="prob-label">9%</span>
+      </div>
+    </div>
+              </div>
+              <div class="team-row">
+                <span class="team-name home">UCLA Bruins</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:91%; background:#2563eb;">
+        <span class="prob-label">91%</span>
+      </div>
+    </div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Spread</div>
+              <div class="pred-value" style="font-size:.9rem"><strong>UCLA Bruin</strong> -18.0</div>
+              <div class="pred-sub">by 18.0 pts</div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Proj. Score</div>
+              <div class="pred-score">
+                <div><span class="team-abbr">UCR</span>
+                     <span class="score-val">65</span></div>
+                <div><span class="team-abbr">UCLA</span>
+                     <span class="score-val">83</span></div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">O/U Total</div>
+              <div class="pred-value">148.3</div>
+              <div class="pred-sub">combined pts</div>
+            </div>
+          </div>
+        </div>
+        <div class="game-card">
+          <div class="game-header">
+            <div class="game-time">Tue 5:00 PM ET <span class="badge neutral">Neutral</span> </div>
+            <div class="matchup">Southern Miss Golden Eagles <span class="at">@</span> Ole Miss Rebels</div>
+          </div>
+          <div class="predictions-grid">
+            <div class="pred-section">
+              <div class="pred-label">Win Probability</div>
+              <div class="team-row">
+                <span class="team-name away">Southern Mis</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:8%; background:#6b7280;">
+        <span class="prob-label">8%</span>
+      </div>
+    </div>
+              </div>
+              <div class="team-row">
+                <span class="team-name home">Ole Miss Reb</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:91%; background:#2563eb;">
+        <span class="prob-label">91%</span>
+      </div>
+    </div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Spread</div>
+              <div class="pred-value" style="font-size:.9rem"><strong>Ole Miss R</strong> -20.0</div>
+              <div class="pred-sub">by 20.0 pts</div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Proj. Score</div>
+              <div class="pred-score">
+                <div><span class="team-abbr">USM</span>
+                     <span class="score-val">65</span></div>
+                <div><span class="team-abbr">MISS</span>
+                     <span class="score-val">85</span></div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">O/U Total</div>
+              <div class="pred-value">150.7</div>
+              <div class="pred-sub">combined pts</div>
+            </div>
+          </div>
+        </div>
+        <div class="game-card">
+          <div class="game-header">
+            <div class="game-time">Tue 5:00 PM ET  </div>
+            <div class="matchup">Maryland Eastern Shore Hawks <span class="at">@</span> Liberty Flames</div>
+          </div>
+          <div class="predictions-grid">
+            <div class="pred-section">
+              <div class="pred-label">Win Probability</div>
+              <div class="team-row">
+                <span class="team-name away">Maryland Eas</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:3%; background:#6b7280;">
+        <span class="prob-label">3%</span>
+      </div>
+    </div>
+              </div>
+              <div class="team-row">
+                <span class="team-name home">Liberty Flam</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:96%; background:#2563eb;">
+        <span class="prob-label">96%</span>
+      </div>
+    </div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Spread</div>
+              <div class="pred-value" style="font-size:.9rem"><strong>Liberty Fl</strong> -25.6</div>
+              <div class="pred-sub">by 25.6 pts</div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Proj. Score</div>
+              <div class="pred-score">
+                <div><span class="team-abbr">UMES</span>
+                     <span class="score-val">57</span></div>
+                <div><span class="team-abbr">LIB</span>
+                     <span class="score-val">82</span></div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">O/U Total</div>
+              <div class="pred-value">139.2</div>
+              <div class="pred-sub">combined pts</div>
+            </div>
+          </div>
+        </div>
+        <div class="game-card">
+          <div class="game-header">
+            <div class="game-time">Tue 5:00 PM ET  </div>
+            <div class="matchup">North Carolina Central Eagles <span class="at">@</span> South Carolina Gamecocks</div>
+          </div>
+          <div class="predictions-grid">
+            <div class="pred-section">
+              <div class="pred-label">Win Probability</div>
+              <div class="team-row">
+                <span class="team-name away">North Caroli</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:6%; background:#6b7280;">
+        <span class="prob-label">6%</span>
+      </div>
+    </div>
+              </div>
+              <div class="team-row">
+                <span class="team-name home">South Caroli</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:93%; background:#2563eb;">
+        <span class="prob-label">93%</span>
+      </div>
+    </div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Spread</div>
+              <div class="pred-value" style="font-size:.9rem"><strong>South Caro</strong> -16.9</div>
+              <div class="pred-sub">by 16.9 pts</div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Proj. Score</div>
+              <div class="pred-score">
+                <div><span class="team-abbr">NCCU</span>
+                     <span class="score-val">64</span></div>
+                <div><span class="team-abbr">SC</span>
+                     <span class="score-val">80</span></div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">O/U Total</div>
+              <div class="pred-value">143.8</div>
+              <div class="pred-sub">combined pts</div>
+            </div>
+          </div>
+        </div>
+        <div class="game-card">
+          <div class="game-header">
+            <div class="game-time">Tue 5:00 PM ET  </div>
+            <div class="matchup">Cal State Bakersfield Roadrunners <span class="at">@</span> San Diego Toreros</div>
+          </div>
+          <div class="predictions-grid">
+            <div class="pred-section">
+              <div class="pred-label">Win Probability</div>
+              <div class="team-row">
+                <span class="team-name away">Cal State Ba</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:46%; background:#6b7280;">
+        <span class="prob-label">46%</span>
+      </div>
+    </div>
+              </div>
+              <div class="team-row">
+                <span class="team-name home">San Diego To</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:53%; background:#2563eb;">
+        <span class="prob-label">53%</span>
+      </div>
+    </div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Spread</div>
+              <div class="pred-value" style="font-size:.9rem"><strong>San Diego </strong> -2.3</div>
+              <div class="pred-sub">by 2.3 pts</div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Proj. Score</div>
+              <div class="pred-score">
+                <div><span class="team-abbr">CSUB</span>
+                     <span class="score-val">74</span></div>
+                <div><span class="team-abbr">USD</span>
+                     <span class="score-val">76</span></div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">O/U Total</div>
+              <div class="pred-value">149.3</div>
+              <div class="pred-sub">combined pts</div>
+            </div>
+          </div>
+        </div>
+        <div class="game-card">
+          <div class="game-header">
+            <div class="game-time">Tue 5:00 PM ET  </div>
+            <div class="matchup">Mississippi Valley State Delta Devils <span class="at">@</span> Ohio State Buckeyes</div>
+          </div>
+          <div class="predictions-grid">
+            <div class="pred-section">
+              <div class="pred-label">Win Probability</div>
+              <div class="team-row">
+                <span class="team-name away">Mississippi </span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:5%; background:#6b7280;">
+        <span class="prob-label">5%</span>
+      </div>
+    </div>
+              </div>
+              <div class="team-row">
+                <span class="team-name home">Ohio State B</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:94%; background:#2563eb;">
+        <span class="prob-label">94%</span>
+      </div>
+    </div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Spread</div>
+              <div class="pred-value" style="font-size:.9rem"><strong>Ohio State</strong> -24.7</div>
+              <div class="pred-sub">by 24.7 pts</div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Proj. Score</div>
+              <div class="pred-score">
+                <div><span class="team-abbr">MVSU</span>
+                     <span class="score-val">62</span></div>
+                <div><span class="team-abbr">OSU</span>
+                     <span class="score-val">86</span></div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">O/U Total</div>
+              <div class="pred-value">147.9</div>
+              <div class="pred-sub">combined pts</div>
+            </div>
+          </div>
+        </div>
+        <div class="game-card">
+          <div class="game-header">
+            <div class="game-time">Tue 5:00 PM ET  </div>
+            <div class="matchup">Stony Brook Seawolves <span class="at">@</span> Brown Bears</div>
+          </div>
+          <div class="predictions-grid">
+            <div class="pred-section">
+              <div class="pred-label">Win Probability</div>
+              <div class="team-row">
+                <span class="team-name away">Stony Brook </span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:63%; background:#dc2626;">
+        <span class="prob-label">63%</span>
+      </div>
+    </div>
+              </div>
+              <div class="team-row">
+                <span class="team-name home">Brown Bears</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:36%; background:#6b7280;">
+        <span class="prob-label">36%</span>
+      </div>
+    </div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Spread</div>
+              <div class="pred-value" style="font-size:.9rem"><strong>Stony Broo</strong> -3.2</div>
+              <div class="pred-sub">by 3.2 pts</div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Proj. Score</div>
+              <div class="pred-score">
+                <div><span class="team-abbr">STBK</span>
+                     <span class="score-val">73</span></div>
+                <div><span class="team-abbr">BRWN</span>
+                     <span class="score-val">70</span></div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">O/U Total</div>
+              <div class="pred-value">142.3</div>
+              <div class="pred-sub">combined pts</div>
+            </div>
+          </div>
+        </div>
+        <div class="game-card">
+          <div class="game-header">
+            <div class="game-time">Tue 5:00 PM ET  </div>
+            <div class="matchup">Presbyterian Blue Hose <span class="at">@</span> Wake Forest Demon Deacons</div>
+          </div>
+          <div class="predictions-grid">
+            <div class="pred-section">
+              <div class="pred-label">Win Probability</div>
+              <div class="team-row">
+                <span class="team-name away">Presbyterian</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:17%; background:#6b7280;">
+        <span class="prob-label">17%</span>
+      </div>
+    </div>
+              </div>
+              <div class="team-row">
+                <span class="team-name home">Wake Forest </span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:82%; background:#2563eb;">
+        <span class="prob-label">82%</span>
+      </div>
+    </div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Spread</div>
+              <div class="pred-value" style="font-size:.9rem"><strong>Wake Fores</strong> -11.1</div>
+              <div class="pred-sub">by 11.1 pts</div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Proj. Score</div>
+              <div class="pred-score">
+                <div><span class="team-abbr">PRES</span>
+                     <span class="score-val">68</span></div>
+                <div><span class="team-abbr">WAKE</span>
+                     <span class="score-val">80</span></div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">O/U Total</div>
+              <div class="pred-value">147.9</div>
+              <div class="pred-sub">combined pts</div>
+            </div>
+          </div>
+        </div>
+        <div class="game-card">
+          <div class="game-header">
+            <div class="game-time">Tue 5:00 PM ET  </div>
+            <div class="matchup">Binghamton Bearcats <span class="at">@</span> Syracuse Orange</div>
+          </div>
+          <div class="predictions-grid">
+            <div class="pred-section">
+              <div class="pred-label">Win Probability</div>
+              <div class="team-row">
+                <span class="team-name away">Binghamton B</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:9%; background:#6b7280;">
+        <span class="prob-label">9%</span>
+      </div>
+    </div>
+              </div>
+              <div class="team-row">
+                <span class="team-name home">Syracuse Ora</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:90%; background:#2563eb;">
+        <span class="prob-label">90%</span>
+      </div>
+    </div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Spread</div>
+              <div class="pred-value" style="font-size:.9rem"><strong>Syracuse O</strong> -18.1</div>
+              <div class="pred-sub">by 18.1 pts</div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Proj. Score</div>
+              <div class="pred-score">
+                <div><span class="team-abbr">BING</span>
+                     <span class="score-val">63</span></div>
+                <div><span class="team-abbr">SYR</span>
+                     <span class="score-val">81</span></div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">O/U Total</div>
+              <div class="pred-value">143.7</div>
+              <div class="pred-sub">combined pts</div>
+            </div>
+          </div>
+        </div>
+        <div class="game-card">
+          <div class="game-header">
+            <div class="game-time">Tue 6:00 PM ET  </div>
+            <div class="matchup">Portland Pilots <span class="at">@</span> Long Beach State Beach</div>
+          </div>
+          <div class="predictions-grid">
+            <div class="pred-section">
+              <div class="pred-label">Win Probability</div>
+              <div class="team-row">
+                <span class="team-name away">Portland Pil</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:55%; background:#dc2626;">
+        <span class="prob-label">55%</span>
+      </div>
+    </div>
+              </div>
+              <div class="team-row">
+                <span class="team-name home">Long Beach S</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:44%; background:#6b7280;">
+        <span class="prob-label">44%</span>
+      </div>
+    </div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Spread</div>
+              <div class="pred-value" style="font-size:.9rem"><strong>Portland P</strong> -0.9</div>
+              <div class="pred-sub">by 0.9 pts</div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Proj. Score</div>
+              <div class="pred-score">
+                <div><span class="team-abbr">PORT</span>
+                     <span class="score-val">76</span></div>
+                <div><span class="team-abbr">LBSU</span>
+                     <span class="score-val">74</span></div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">O/U Total</div>
+              <div class="pred-value">150.0</div>
+              <div class="pred-sub">combined pts</div>
+            </div>
+          </div>
+        </div>
+        <div class="game-card">
+          <div class="game-header">
+            <div class="game-time">Tue 7:00 PM ET  </div>
+            <div class="matchup">Louisiana Ragin' Cajuns <span class="at">@</span> LSU Tigers</div>
+          </div>
+          <div class="predictions-grid">
+            <div class="pred-section">
+              <div class="pred-label">Win Probability</div>
+              <div class="team-row">
+                <span class="team-name away">Louisiana Ra</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:9%; background:#6b7280;">
+        <span class="prob-label">9%</span>
+      </div>
+    </div>
+              </div>
+              <div class="team-row">
+                <span class="team-name home">LSU Tigers</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:91%; background:#2563eb;">
+        <span class="prob-label">91%</span>
+      </div>
+    </div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Spread</div>
+              <div class="pred-value" style="font-size:.9rem"><strong>LSU Tigers</strong> -21.9</div>
+              <div class="pred-sub">by 21.9 pts</div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Proj. Score</div>
+              <div class="pred-score">
+                <div><span class="team-abbr">UL</span>
+                     <span class="score-val">60</span></div>
+                <div><span class="team-abbr">LSU</span>
+                     <span class="score-val">82</span></div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">O/U Total</div>
+              <div class="pred-value">142.6</div>
+              <div class="pred-sub">combined pts</div>
+            </div>
+          </div>
+        </div>
+        <div class="game-card">
+          <div class="game-header">
+            <div class="game-time">Tue 7:00 PM ET  </div>
+            <div class="matchup">Oakland Golden Grizzlies <span class="at">@</span> Michigan State Spartans</div>
+          </div>
+          <div class="predictions-grid">
+            <div class="pred-section">
+              <div class="pred-label">Win Probability</div>
+              <div class="team-row">
+                <span class="team-name away">Oakland Gold</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:3%; background:#6b7280;">
+        <span class="prob-label">3%</span>
+      </div>
+    </div>
+              </div>
+              <div class="team-row">
+                <span class="team-name home">Michigan Sta</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:96%; background:#2563eb;">
+        <span class="prob-label">96%</span>
+      </div>
+    </div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Spread</div>
+              <div class="pred-value" style="font-size:.9rem"><strong>Michigan S</strong> -23.2</div>
+              <div class="pred-sub">by 23.2 pts</div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Proj. Score</div>
+              <div class="pred-score">
+                <div><span class="team-abbr">OAK</span>
+                     <span class="score-val">61</span></div>
+                <div><span class="team-abbr">MSU</span>
+                     <span class="score-val">84</span></div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">O/U Total</div>
+              <div class="pred-value">145.5</div>
+              <div class="pred-sub">combined pts</div>
+            </div>
+          </div>
+        </div>
+        <div class="game-card">
+          <div class="game-header">
+            <div class="game-time">Tue 7:00 PM ET  </div>
+            <div class="matchup">Indiana State Sycamores <span class="at">@</span> Kansas Jayhawks</div>
+          </div>
+          <div class="predictions-grid">
+            <div class="pred-section">
+              <div class="pred-label">Win Probability</div>
+              <div class="team-row">
+                <span class="team-name away">Indiana Stat</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:4%; background:#6b7280;">
+        <span class="prob-label">4%</span>
+      </div>
+    </div>
+              </div>
+              <div class="team-row">
+                <span class="team-name home">Kansas Jayha</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:95%; background:#2563eb;">
+        <span class="prob-label">95%</span>
+      </div>
+    </div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Spread</div>
+              <div class="pred-value" style="font-size:.9rem"><strong>Kansas Jay</strong> -21.2</div>
+              <div class="pred-sub">by 21.2 pts</div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Proj. Score</div>
+              <div class="pred-score">
+                <div><span class="team-abbr">INST</span>
+                     <span class="score-val">64</span></div>
+                <div><span class="team-abbr">KU</span>
+                     <span class="score-val">85</span></div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">O/U Total</div>
+              <div class="pred-value">149.2</div>
+              <div class="pred-sub">combined pts</div>
+            </div>
+          </div>
+        </div>
+        <div class="game-card">
+          <div class="game-header">
+            <div class="game-time">Tue 7:00 PM ET  </div>
+            <div class="matchup">Norfolk State Spartans <span class="at">@</span> Drexel Dragons</div>
+          </div>
+          <div class="predictions-grid">
+            <div class="pred-section">
+              <div class="pred-label">Win Probability</div>
+              <div class="team-row">
+                <span class="team-name away">Norfolk Stat</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:17%; background:#6b7280;">
+        <span class="prob-label">17%</span>
+      </div>
+    </div>
+              </div>
+              <div class="team-row">
+                <span class="team-name home">Drexel Drago</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:82%; background:#2563eb;">
+        <span class="prob-label">82%</span>
+      </div>
+    </div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Spread</div>
+              <div class="pred-value" style="font-size:.9rem"><strong>Drexel Dra</strong> -10.1</div>
+              <div class="pred-sub">by 10.1 pts</div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Proj. Score</div>
+              <div class="pred-score">
+                <div><span class="team-abbr">NORF</span>
+                     <span class="score-val">65</span></div>
+                <div><span class="team-abbr">DREX</span>
+                     <span class="score-val">75</span></div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">O/U Total</div>
+              <div class="pred-value">140.7</div>
+              <div class="pred-sub">combined pts</div>
+            </div>
+          </div>
+        </div>
+        <div class="game-card">
+          <div class="game-header">
+            <div class="game-time">Tue 7:00 PM ET  </div>
+            <div class="matchup">North Carolina A&T Aggies <span class="at">@</span> Charlotte 49ers</div>
+          </div>
+          <div class="predictions-grid">
+            <div class="pred-section">
+              <div class="pred-label">Win Probability</div>
+              <div class="team-row">
+                <span class="team-name away">North Caroli</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:33%; background:#6b7280;">
+        <span class="prob-label">33%</span>
+      </div>
+    </div>
+              </div>
+              <div class="team-row">
+                <span class="team-name home">Charlotte 49</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:66%; background:#2563eb;">
+        <span class="prob-label">66%</span>
+      </div>
+    </div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Spread</div>
+              <div class="pred-value" style="font-size:.9rem"><strong>Charlotte </strong> -5.6</div>
+              <div class="pred-sub">by 5.6 pts</div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Proj. Score</div>
+              <div class="pred-score">
+                <div><span class="team-abbr">NCAT</span>
+                     <span class="score-val">71</span></div>
+                <div><span class="team-abbr">CLT</span>
+                     <span class="score-val">76</span></div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">O/U Total</div>
+              <div class="pred-value">147.1</div>
+              <div class="pred-sub">combined pts</div>
+            </div>
+          </div>
+        </div>
+        <div class="game-card">
+          <div class="game-header">
+            <div class="game-time">Tue 7:00 PM ET  </div>
+            <div class="matchup">Long Island University Sharks <span class="at">@</span> San Diego State Aztecs</div>
+          </div>
+          <div class="predictions-grid">
+            <div class="pred-section">
+              <div class="pred-label">Win Probability</div>
+              <div class="team-row">
+                <span class="team-name away">Long Island </span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:2%; background:#6b7280;">
+        <span class="prob-label">2%</span>
+      </div>
+    </div>
+              </div>
+              <div class="team-row">
+                <span class="team-name home">San Diego St</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:97%; background:#2563eb;">
+        <span class="prob-label">97%</span>
+      </div>
+    </div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Spread</div>
+              <div class="pred-value" style="font-size:.9rem"><strong>San Diego </strong> -24.5</div>
+              <div class="pred-sub">by 24.5 pts</div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Proj. Score</div>
+              <div class="pred-score">
+                <div><span class="team-abbr">LIU</span>
+                     <span class="score-val">61</span></div>
+                <div><span class="team-abbr">SDSU</span>
+                     <span class="score-val">86</span></div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">O/U Total</div>
+              <div class="pred-value">147.4</div>
+              <div class="pred-sub">combined pts</div>
+            </div>
+          </div>
+        </div>
+        <div class="game-card">
+          <div class="game-header">
+            <div class="game-time">Tue 7:00 PM ET  </div>
+            <div class="matchup">Northeastern Huskies <span class="at">@</span> California Golden Bears</div>
+          </div>
+          <div class="predictions-grid">
+            <div class="pred-section">
+              <div class="pred-label">Win Probability</div>
+              <div class="team-row">
+                <span class="team-name away">Northeastern</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:28%; background:#6b7280;">
+        <span class="prob-label">28%</span>
+      </div>
+    </div>
+              </div>
+              <div class="team-row">
+                <span class="team-name home">California G</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:71%; background:#2563eb;">
+        <span class="prob-label">71%</span>
+      </div>
+    </div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Spread</div>
+              <div class="pred-value" style="font-size:.9rem"><strong>California</strong> -7.9</div>
+              <div class="pred-sub">by 7.9 pts</div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Proj. Score</div>
+              <div class="pred-score">
+                <div><span class="team-abbr">NE</span>
+                     <span class="score-val">70</span></div>
+                <div><span class="team-abbr">CAL</span>
+                     <span class="score-val">78</span></div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">O/U Total</div>
+              <div class="pred-value">147.7</div>
+              <div class="pred-sub">combined pts</div>
+            </div>
+          </div>
+        </div>
+        <div class="game-card">
+          <div class="game-header">
+            <div class="game-time">Tue 7:00 PM ET  </div>
+            <div class="matchup">Wyoming Cowboys <span class="at">@</span> Loyola Marymount Lions</div>
+          </div>
+          <div class="predictions-grid">
+            <div class="pred-section">
+              <div class="pred-label">Win Probability</div>
+              <div class="team-row">
+                <span class="team-name away">Wyoming Cowb</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:54%; background:#dc2626;">
+        <span class="prob-label">54%</span>
+      </div>
+    </div>
+              </div>
+              <div class="team-row">
+                <span class="team-name home">Loyola Marym</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:45%; background:#6b7280;">
+        <span class="prob-label">45%</span>
+      </div>
+    </div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Spread</div>
+              <div class="pred-value" style="font-size:.9rem"><strong>Wyoming Co</strong> -2.0</div>
+              <div class="pred-sub">by 2.0 pts</div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Proj. Score</div>
+              <div class="pred-score">
+                <div><span class="team-abbr">WYO</span>
+                     <span class="score-val">74</span></div>
+                <div><span class="team-abbr">LMU</span>
+                     <span class="score-val">72</span></div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">O/U Total</div>
+              <div class="pred-value">146.0</div>
+              <div class="pred-sub">combined pts</div>
+            </div>
+          </div>
+        </div>
+        <div class="game-card">
+          <div class="game-header">
+            <div class="game-time">Tue 7:00 PM ET  </div>
+            <div class="matchup">American University Eagles <span class="at">@</span> Pennsylvania Quakers</div>
+          </div>
+          <div class="predictions-grid">
+            <div class="pred-section">
+              <div class="pred-label">Win Probability</div>
+              <div class="team-row">
+                <span class="team-name away">American Uni</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:34%; background:#6b7280;">
+        <span class="prob-label">34%</span>
+      </div>
+    </div>
+              </div>
+              <div class="team-row">
+                <span class="team-name home">Pennsylvania</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:65%; background:#2563eb;">
+        <span class="prob-label">65%</span>
+      </div>
+    </div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Spread</div>
+              <div class="pred-value" style="font-size:.9rem"><strong>Pennsylvan</strong> -5.4</div>
+              <div class="pred-sub">by 5.4 pts</div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Proj. Score</div>
+              <div class="pred-score">
+                <div><span class="team-abbr">AMER</span>
+                     <span class="score-val">71</span></div>
+                <div><span class="team-abbr">PENN</span>
+                     <span class="score-val">76</span></div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">O/U Total</div>
+              <div class="pred-value">146.6</div>
+              <div class="pred-sub">combined pts</div>
+            </div>
+          </div>
+        </div>
+        <div class="game-card">
+          <div class="game-header">
+            <div class="game-time">Tue 7:00 PM ET  </div>
+            <div class="matchup">Western Carolina Catamounts <span class="at">@</span> Wofford Terriers</div>
+          </div>
+          <div class="predictions-grid">
+            <div class="pred-section">
+              <div class="pred-label">Win Probability</div>
+              <div class="team-row">
+                <span class="team-name away">Western Caro</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:22%; background:#6b7280;">
+        <span class="prob-label">22%</span>
+      </div>
+    </div>
+              </div>
+              <div class="team-row">
+                <span class="team-name home">Wofford Terr</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:77%; background:#2563eb;">
+        <span class="prob-label">77%</span>
+      </div>
+    </div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Spread</div>
+              <div class="pred-value" style="font-size:.9rem"><strong>Wofford Te</strong> -7.4</div>
+              <div class="pred-sub">by 7.4 pts</div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Proj. Score</div>
+              <div class="pred-score">
+                <div><span class="team-abbr">WCU</span>
+                     <span class="score-val">72</span></div>
+                <div><span class="team-abbr">WOF</span>
+                     <span class="score-val">80</span></div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">O/U Total</div>
+              <div class="pred-value">152.1</div>
+              <div class="pred-sub">combined pts</div>
+            </div>
+          </div>
+        </div>
+        <div class="game-card">
+          <div class="game-header">
+            <div class="game-time">Tue 7:00 PM ET  </div>
+            <div class="matchup">Buffalo Bulls <span class="at">@</span> Rhode Island Rams</div>
+          </div>
+          <div class="predictions-grid">
+            <div class="pred-section">
+              <div class="pred-label">Win Probability</div>
+              <div class="team-row">
+                <span class="team-name away">Buffalo Bull</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:28%; background:#6b7280;">
+        <span class="prob-label">28%</span>
+      </div>
+    </div>
+              </div>
+              <div class="team-row">
+                <span class="team-name home">Rhode Island</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:71%; background:#2563eb;">
+        <span class="prob-label">71%</span>
+      </div>
+    </div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Spread</div>
+              <div class="pred-value" style="font-size:.9rem"><strong>Rhode Isla</strong> -6.4</div>
+              <div class="pred-sub">by 6.4 pts</div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Proj. Score</div>
+              <div class="pred-score">
+                <div><span class="team-abbr">BUF</span>
+                     <span class="score-val">70</span></div>
+                <div><span class="team-abbr">URI</span>
+                     <span class="score-val">76</span></div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">O/U Total</div>
+              <div class="pred-value">146.1</div>
+              <div class="pred-sub">combined pts</div>
+            </div>
+          </div>
+        </div>
+        <div class="game-card">
+          <div class="game-header">
+            <div class="game-time">Tue 7:00 PM ET  </div>
+            <div class="matchup">Bethune-Cookman Wildcats <span class="at">@</span> Florida State Seminoles</div>
+          </div>
+          <div class="predictions-grid">
+            <div class="pred-section">
+              <div class="pred-label">Win Probability</div>
+              <div class="team-row">
+                <span class="team-name away">Bethune-Cook</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:5%; background:#6b7280;">
+        <span class="prob-label">5%</span>
+      </div>
+    </div>
+              </div>
+              <div class="team-row">
+                <span class="team-name home">Florida Stat</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:94%; background:#2563eb;">
+        <span class="prob-label">94%</span>
+      </div>
+    </div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Spread</div>
+              <div class="pred-value" style="font-size:.9rem"><strong>Florida St</strong> -22.2</div>
+              <div class="pred-sub">by 22.2 pts</div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Proj. Score</div>
+              <div class="pred-score">
+                <div><span class="team-abbr">BCU</span>
+                     <span class="score-val">64</span></div>
+                <div><span class="team-abbr">FSU</span>
+                     <span class="score-val">86</span></div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">O/U Total</div>
+              <div class="pred-value">150.2</div>
+              <div class="pred-sub">combined pts</div>
+            </div>
+          </div>
+        </div>
+        <div class="game-card">
+          <div class="game-header">
+            <div class="game-time">Tue 7:30 PM ET  </div>
+            <div class="matchup">Providence Friars <span class="at">@</span> Villanova Wildcats</div>
+          </div>
+          <div class="predictions-grid">
+            <div class="pred-section">
+              <div class="pred-label">Win Probability</div>
+              <div class="team-row">
+                <span class="team-name away">Providence F</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:30%; background:#6b7280;">
+        <span class="prob-label">30%</span>
+      </div>
+    </div>
+              </div>
+              <div class="team-row">
+                <span class="team-name home">Villanova Wi</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:69%; background:#2563eb;">
+        <span class="prob-label">69%</span>
+      </div>
+    </div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Spread</div>
+              <div class="pred-value" style="font-size:.9rem"><strong>Villanova </strong> -6.7</div>
+              <div class="pred-sub">by 6.7 pts</div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Proj. Score</div>
+              <div class="pred-score">
+                <div><span class="team-abbr">PROV</span>
+                     <span class="score-val">69</span></div>
+                <div><span class="team-abbr">VILL</span>
+                     <span class="score-val">76</span></div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">O/U Total</div>
+              <div class="pred-value">144.9</div>
+              <div class="pred-sub">combined pts</div>
+            </div>
+          </div>
+        </div>
+        <div class="game-card">
+          <div class="game-header">
+            <div class="game-time">Tue 8:00 PM ET  </div>
+            <div class="matchup">Fairleigh Dickinson Knights <span class="at">@</span> Indiana Hoosiers</div>
+          </div>
+          <div class="predictions-grid">
+            <div class="pred-section">
+              <div class="pred-label">Win Probability</div>
+              <div class="team-row">
+                <span class="team-name away">Fairleigh Di</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:10%; background:#6b7280;">
+        <span class="prob-label">10%</span>
+      </div>
+    </div>
+              </div>
+              <div class="team-row">
+                <span class="team-name home">Indiana Hoos</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:89%; background:#2563eb;">
+        <span class="prob-label">89%</span>
+      </div>
+    </div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Spread</div>
+              <div class="pred-value" style="font-size:.9rem"><strong>Indiana Ho</strong> -15.0</div>
+              <div class="pred-sub">by 15.0 pts</div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Proj. Score</div>
+              <div class="pred-score">
+                <div><span class="team-abbr">FDU</span>
+                     <span class="score-val">67</span></div>
+                <div><span class="team-abbr">IU</span>
+                     <span class="score-val">82</span></div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">O/U Total</div>
+              <div class="pred-value">149.0</div>
+              <div class="pred-sub">combined pts</div>
+            </div>
+          </div>
+        </div>
+        <div class="game-card">
+          <div class="game-header">
+            <div class="game-time">Tue 8:00 PM ET  </div>
+            <div class="matchup">UC Santa Barbara Gauchos <span class="at">@</span> Fresno State Bulldogs</div>
+          </div>
+          <div class="predictions-grid">
+            <div class="pred-section">
+              <div class="pred-label">Win Probability</div>
+              <div class="team-row">
+                <span class="team-name away">UC Santa Bar</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:56%; background:#dc2626;">
+        <span class="prob-label">56%</span>
+      </div>
+    </div>
+              </div>
+              <div class="team-row">
+                <span class="team-name home">Fresno State</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:43%; background:#6b7280;">
+        <span class="prob-label">43%</span>
+      </div>
+    </div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Spread</div>
+              <div class="pred-value" style="font-size:.9rem"><strong>UC Santa B</strong> -1.8</div>
+              <div class="pred-sub">by 1.8 pts</div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Proj. Score</div>
+              <div class="pred-score">
+                <div><span class="team-abbr">UCSB</span>
+                     <span class="score-val">74</span></div>
+                <div><span class="team-abbr">FRES</span>
+                     <span class="score-val">73</span></div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">O/U Total</div>
+              <div class="pred-value">147.0</div>
+              <div class="pred-sub">combined pts</div>
+            </div>
+          </div>
+        </div>
+        <div class="game-card">
+          <div class="game-header">
+            <div class="game-time">Tue 8:00 PM ET  </div>
+            <div class="matchup">Temple Owls <span class="at">@</span> Princeton Tigers</div>
+          </div>
+          <div class="predictions-grid">
+            <div class="pred-section">
+              <div class="pred-label">Win Probability</div>
+              <div class="team-row">
+                <span class="team-name away">Temple Owls</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:44%; background:#6b7280;">
+        <span class="prob-label">44%</span>
+      </div>
+    </div>
+              </div>
+              <div class="team-row">
+                <span class="team-name home">Princeton Ti</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:55%; background:#2563eb;">
+        <span class="prob-label">55%</span>
+      </div>
+    </div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Spread</div>
+              <div class="pred-value" style="font-size:.9rem"><strong>Princeton </strong> -1.7</div>
+              <div class="pred-sub">by 1.7 pts</div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Proj. Score</div>
+              <div class="pred-score">
+                <div><span class="team-abbr">TEM</span>
+                     <span class="score-val">72</span></div>
+                <div><span class="team-abbr">PRIN</span>
+                     <span class="score-val">74</span></div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">O/U Total</div>
+              <div class="pred-value">145.6</div>
+              <div class="pred-sub">combined pts</div>
+            </div>
+          </div>
+        </div>
+        <div class="game-card">
+          <div class="game-header">
+            <div class="game-time">Tue 8:00 PM ET  </div>
+            <div class="matchup">Southern Illinois Salukis <span class="at">@</span> Drake Bulldogs</div>
+          </div>
+          <div class="predictions-grid">
+            <div class="pred-section">
+              <div class="pred-label">Win Probability</div>
+              <div class="team-row">
+                <span class="team-name away">Southern Ill</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:49%; background:#6b7280;">
+        <span class="prob-label">49%</span>
+      </div>
+    </div>
+              </div>
+              <div class="team-row">
+                <span class="team-name home">Drake Bulldo</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:50%; background:#2563eb;">
+        <span class="prob-label">50%</span>
+      </div>
+    </div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Spread</div>
+              <div class="pred-value" style="font-size:.9rem"><strong>Drake Bull</strong> -1.6</div>
+              <div class="pred-sub">by 1.6 pts</div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Proj. Score</div>
+              <div class="pred-score">
+                <div><span class="team-abbr">SIU</span>
+                     <span class="score-val">72</span></div>
+                <div><span class="team-abbr">DRKE</span>
+                     <span class="score-val">73</span></div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">O/U Total</div>
+              <div class="pred-value">144.6</div>
+              <div class="pred-sub">combined pts</div>
+            </div>
+          </div>
+        </div>
+        <div class="game-card">
+          <div class="game-header">
+            <div class="game-time">Tue 8:00 PM ET  </div>
+            <div class="matchup">Marist Red Foxes <span class="at">@</span> Cincinnati Bearcats</div>
+          </div>
+          <div class="predictions-grid">
+            <div class="pred-section">
+              <div class="pred-label">Win Probability</div>
+              <div class="team-row">
+                <span class="team-name away">Marist Red F</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:6%; background:#6b7280;">
+        <span class="prob-label">6%</span>
+      </div>
+    </div>
+              </div>
+              <div class="team-row">
+                <span class="team-name home">Cincinnati B</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:93%; background:#2563eb;">
+        <span class="prob-label">93%</span>
+      </div>
+    </div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Spread</div>
+              <div class="pred-value" style="font-size:.9rem"><strong>Cincinnati</strong> -22.3</div>
+              <div class="pred-sub">by 22.3 pts</div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Proj. Score</div>
+              <div class="pred-score">
+                <div><span class="team-abbr">MRST</span>
+                     <span class="score-val">59</span></div>
+                <div><span class="team-abbr">CIN</span>
+                     <span class="score-val">82</span></div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">O/U Total</div>
+              <div class="pred-value">141.0</div>
+              <div class="pred-sub">combined pts</div>
+            </div>
+          </div>
+        </div>
+        <div class="game-card">
+          <div class="game-header">
+            <div class="game-time">Tue 8:00 PM ET  </div>
+            <div class="matchup">Elon Phoenix <span class="at">@</span> Radford Highlanders</div>
+          </div>
+          <div class="predictions-grid">
+            <div class="pred-section">
+              <div class="pred-label">Win Probability</div>
+              <div class="team-row">
+                <span class="team-name away">Elon Phoenix</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:53%; background:#dc2626;">
+        <span class="prob-label">53%</span>
+      </div>
+    </div>
+              </div>
+              <div class="team-row">
+                <span class="team-name home">Radford High</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:46%; background:#6b7280;">
+        <span class="prob-label">46%</span>
+      </div>
+    </div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Spread</div>
+              <div class="pred-value" style="font-size:.9rem"><strong>Elon Phoen</strong> -0.4</div>
+              <div class="pred-sub">by 0.4 pts</div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Proj. Score</div>
+              <div class="pred-score">
+                <div><span class="team-abbr">ELON</span>
+                     <span class="score-val">72</span></div>
+                <div><span class="team-abbr">RAD</span>
+                     <span class="score-val">71</span></div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">O/U Total</div>
+              <div class="pred-value">142.8</div>
+              <div class="pred-sub">combined pts</div>
+            </div>
+          </div>
+        </div>
+        <div class="game-card">
+          <div class="game-header">
+            <div class="game-time">Tue 8:00 PM ET  </div>
+            <div class="matchup">Longwood Lancers <span class="at">@</span> Georgia Tech Yellow Jackets</div>
+          </div>
+          <div class="predictions-grid">
+            <div class="pred-section">
+              <div class="pred-label">Win Probability</div>
+              <div class="team-row">
+                <span class="team-name away">Longwood Lan</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:34%; background:#6b7280;">
+        <span class="prob-label">34%</span>
+      </div>
+    </div>
+              </div>
+              <div class="team-row">
+                <span class="team-name home">Georgia Tech</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:65%; background:#2563eb;">
+        <span class="prob-label">65%</span>
+      </div>
+    </div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Spread</div>
+              <div class="pred-value" style="font-size:.9rem"><strong>Georgia Te</strong> -4.3</div>
+              <div class="pred-sub">by 4.3 pts</div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Proj. Score</div>
+              <div class="pred-score">
+                <div><span class="team-abbr">LONG</span>
+                     <span class="score-val">73</span></div>
+                <div><span class="team-abbr">GT</span>
+                     <span class="score-val">77</span></div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">O/U Total</div>
+              <div class="pred-value">150.2</div>
+              <div class="pred-sub">combined pts</div>
+            </div>
+          </div>
+        </div>
+        <div class="game-card">
+          <div class="game-header">
+            <div class="game-time">Tue 8:00 PM ET  </div>
+            <div class="matchup">Morgan State Bears <span class="at">@</span> VCU Rams</div>
+          </div>
+          <div class="predictions-grid">
+            <div class="pred-section">
+              <div class="pred-label">Win Probability</div>
+              <div class="team-row">
+                <span class="team-name away">Morgan State</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:4%; background:#6b7280;">
+        <span class="prob-label">4%</span>
+      </div>
+    </div>
+              </div>
+              <div class="team-row">
+                <span class="team-name home">VCU Rams</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:95%; background:#2563eb;">
+        <span class="prob-label">95%</span>
+      </div>
+    </div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Spread</div>
+              <div class="pred-value" style="font-size:.9rem"><strong>VCU Rams</strong> -20.7</div>
+              <div class="pred-sub">by 20.7 pts</div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Proj. Score</div>
+              <div class="pred-score">
+                <div><span class="team-abbr">MORG</span>
+                     <span class="score-val">64</span></div>
+                <div><span class="team-abbr">VCU</span>
+                     <span class="score-val">84</span></div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">O/U Total</div>
+              <div class="pred-value">147.8</div>
+              <div class="pred-sub">combined pts</div>
+            </div>
+          </div>
+        </div>
+        <div class="game-card">
+          <div class="game-header">
+            <div class="game-time">Tue 8:00 PM ET  </div>
+            <div class="matchup">Bryant Bulldogs <span class="at">@</span> George Mason Patriots</div>
+          </div>
+          <div class="predictions-grid">
+            <div class="pred-section">
+              <div class="pred-label">Win Probability</div>
+              <div class="team-row">
+                <span class="team-name away">Bryant Bulld</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:6%; background:#6b7280;">
+        <span class="prob-label">6%</span>
+      </div>
+    </div>
+              </div>
+              <div class="team-row">
+                <span class="team-name home">George Mason</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:93%; background:#2563eb;">
+        <span class="prob-label">93%</span>
+      </div>
+    </div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Spread</div>
+              <div class="pred-value" style="font-size:.9rem"><strong>George Mas</strong> -16.5</div>
+              <div class="pred-sub">by 16.5 pts</div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Proj. Score</div>
+              <div class="pred-score">
+                <div><span class="team-abbr">BRY</span>
+                     <span class="score-val">62</span></div>
+                <div><span class="team-abbr">GMU</span>
+                     <span class="score-val">78</span></div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">O/U Total</div>
+              <div class="pred-value">139.7</div>
+              <div class="pred-sub">combined pts</div>
+            </div>
+          </div>
+        </div>
+        <div class="game-card">
+          <div class="game-header">
+            <div class="game-time">Tue 8:00 PM ET  </div>
+            <div class="matchup">South Florida Bulls <span class="at">@</span> Charleston Cougars</div>
+          </div>
+          <div class="predictions-grid">
+            <div class="pred-section">
+              <div class="pred-label">Win Probability</div>
+              <div class="team-row">
+                <span class="team-name away">South Florid</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:40%; background:#6b7280;">
+        <span class="prob-label">40%</span>
+      </div>
+    </div>
+              </div>
+              <div class="team-row">
+                <span class="team-name home">Charleston C</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:59%; background:#2563eb;">
+        <span class="prob-label">59%</span>
+      </div>
+    </div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Spread</div>
+              <div class="pred-value" style="font-size:.9rem"><strong>Charleston</strong> -3.5</div>
+              <div class="pred-sub">by 3.5 pts</div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Proj. Score</div>
+              <div class="pred-score">
+                <div><span class="team-abbr">USF</span>
+                     <span class="score-val">76</span></div>
+                <div><span class="team-abbr">COFC</span>
+                     <span class="score-val">80</span></div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">O/U Total</div>
+              <div class="pred-value">156.5</div>
+              <div class="pred-sub">combined pts</div>
+            </div>
+          </div>
+        </div>
+        <div class="game-card">
+          <div class="game-header">
+            <div class="game-time">Tue 8:00 PM ET <span class="badge neutral">Neutral</span> </div>
+            <div class="matchup">Saint Joseph's Hawks <span class="at">@</span> Penn State Nittany Lions</div>
+          </div>
+          <div class="predictions-grid">
+            <div class="pred-section">
+              <div class="pred-label">Win Probability</div>
+              <div class="team-row">
+                <span class="team-name away">Saint Joseph</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:56%; background:#dc2626;">
+        <span class="prob-label">56%</span>
+      </div>
+    </div>
+              </div>
+              <div class="team-row">
+                <span class="team-name home">Penn State N</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:43%; background:#6b7280;">
+        <span class="prob-label">43%</span>
+      </div>
+    </div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Spread</div>
+              <div class="pred-value" style="font-size:.9rem"><strong>Saint Jose</strong> -1.6</div>
+              <div class="pred-sub">by 1.6 pts</div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Proj. Score</div>
+              <div class="pred-score">
+                <div><span class="team-abbr">JOES</span>
+                     <span class="score-val">72</span></div>
+                <div><span class="team-abbr">PSU</span>
+                     <span class="score-val">71</span></div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">O/U Total</div>
+              <div class="pred-value">143.4</div>
+              <div class="pred-sub">combined pts</div>
+            </div>
+          </div>
+        </div>
+        <div class="game-card">
+          <div class="game-header">
+            <div class="game-time">Tue 8:00 PM ET  </div>
+            <div class="matchup">Samford Bulldogs <span class="at">@</span> Chattanooga Mocs</div>
+          </div>
+          <div class="predictions-grid">
+            <div class="pred-section">
+              <div class="pred-label">Win Probability</div>
+              <div class="team-row">
+                <span class="team-name away">Samford Bull</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:43%; background:#6b7280;">
+        <span class="prob-label">43%</span>
+      </div>
+    </div>
+              </div>
+              <div class="team-row">
+                <span class="team-name home">Chattanooga </span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:56%; background:#2563eb;">
+        <span class="prob-label">56%</span>
+      </div>
+    </div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Spread</div>
+              <div class="pred-value" style="font-size:.9rem"><strong>Chattanoog</strong> -2.3</div>
+              <div class="pred-sub">by 2.3 pts</div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Proj. Score</div>
+              <div class="pred-score">
+                <div><span class="team-abbr">SAM</span>
+                     <span class="score-val">74</span></div>
+                <div><span class="team-abbr">UTC</span>
+                     <span class="score-val">76</span></div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">O/U Total</div>
+              <div class="pred-value">149.2</div>
+              <div class="pred-sub">combined pts</div>
+            </div>
+          </div>
+        </div>
+        <div class="game-card">
+          <div class="game-header">
+            <div class="game-time">Tue 8:00 PM ET  </div>
+            <div class="matchup">Furman Paladins <span class="at">@</span> East Tennessee State Buccaneers</div>
+          </div>
+          <div class="predictions-grid">
+            <div class="pred-section">
+              <div class="pred-label">Win Probability</div>
+              <div class="team-row">
+                <span class="team-name away">Furman Palad</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:56%; background:#dc2626;">
+        <span class="prob-label">56%</span>
+      </div>
+    </div>
+              </div>
+              <div class="team-row">
+                <span class="team-name home">East Tenness</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:43%; background:#6b7280;">
+        <span class="prob-label">43%</span>
+      </div>
+    </div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Spread</div>
+              <div class="pred-value" style="font-size:.9rem"><strong>East Tenne</strong> -0.1</div>
+              <div class="pred-sub">by 0.1 pts</div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Proj. Score</div>
+              <div class="pred-score">
+                <div><span class="team-abbr">FUR</span>
+                     <span class="score-val">74</span></div>
+                <div><span class="team-abbr">ETSU</span>
+                     <span class="score-val">74</span></div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">O/U Total</div>
+              <div class="pred-value">148.9</div>
+              <div class="pred-sub">combined pts</div>
+            </div>
+          </div>
+        </div>
+        <div class="game-card">
+          <div class="game-header">
+            <div class="game-time">Tue 8:00 PM ET  </div>
+            <div class="matchup">Wright State Raiders <span class="at">@</span> Miami (OH) RedHawks</div>
+          </div>
+          <div class="predictions-grid">
+            <div class="pred-section">
+              <div class="pred-label">Win Probability</div>
+              <div class="team-row">
+                <span class="team-name away">Wright State</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:27%; background:#6b7280;">
+        <span class="prob-label">27%</span>
+      </div>
+    </div>
+              </div>
+              <div class="team-row">
+                <span class="team-name home">Miami (OH) R</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:72%; background:#2563eb;">
+        <span class="prob-label">72%</span>
+      </div>
+    </div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Spread</div>
+              <div class="pred-value" style="font-size:.9rem"><strong>Miami (OH)</strong> -8.7</div>
+              <div class="pred-sub">by 8.7 pts</div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Proj. Score</div>
+              <div class="pred-score">
+                <div><span class="team-abbr">WRST</span>
+                     <span class="score-val">71</span></div>
+                <div><span class="team-abbr">M-OH</span>
+                     <span class="score-val">80</span></div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">O/U Total</div>
+              <div class="pred-value">150.3</div>
+              <div class="pred-sub">combined pts</div>
+            </div>
+          </div>
+        </div>
+        <div class="game-card">
+          <div class="game-header">
+            <div class="game-time">Tue 8:00 PM ET  </div>
+            <div class="matchup">Central Michigan Chippewas <span class="at">@</span> Arkansas Razorbacks</div>
+          </div>
+          <div class="predictions-grid">
+            <div class="pred-section">
+              <div class="pred-label">Win Probability</div>
+              <div class="team-row">
+                <span class="team-name away">Central Mich</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:12%; background:#6b7280;">
+        <span class="prob-label">12%</span>
+      </div>
+    </div>
+              </div>
+              <div class="team-row">
+                <span class="team-name home">Arkansas Raz</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:87%; background:#2563eb;">
+        <span class="prob-label">87%</span>
+      </div>
+    </div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Spread</div>
+              <div class="pred-value" style="font-size:.9rem"><strong>Arkansas R</strong> -14.0</div>
+              <div class="pred-sub">by 14.0 pts</div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Proj. Score</div>
+              <div class="pred-score">
+                <div><span class="team-abbr">CMU</span>
+                     <span class="score-val">68</span></div>
+                <div><span class="team-abbr">ARK</span>
+                     <span class="score-val">82</span></div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">O/U Total</div>
+              <div class="pred-value">150.3</div>
+              <div class="pred-sub">combined pts</div>
+            </div>
+          </div>
+        </div>
+        <div class="game-card">
+          <div class="game-header">
+            <div class="game-time">Tue 8:00 PM ET  </div>
+            <div class="matchup">Stonehill Skyhawks <span class="at">@</span> Boston College Eagles</div>
+          </div>
+          <div class="predictions-grid">
+            <div class="pred-section">
+              <div class="pred-label">Win Probability</div>
+              <div class="team-row">
+                <span class="team-name away">Stonehill Sk</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:3%; background:#6b7280;">
+        <span class="prob-label">3%</span>
+      </div>
+    </div>
+              </div>
+              <div class="team-row">
+                <span class="team-name home">Boston Colle</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:96%; background:#2563eb;">
+        <span class="prob-label">96%</span>
+      </div>
+    </div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Spread</div>
+              <div class="pred-value" style="font-size:.9rem"><strong>Boston Col</strong> -22.5</div>
+              <div class="pred-sub">by 22.5 pts</div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Proj. Score</div>
+              <div class="pred-score">
+                <div><span class="team-abbr">STO</span>
+                     <span class="score-val">60</span></div>
+                <div><span class="team-abbr">BC</span>
+                     <span class="score-val">82</span></div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">O/U Total</div>
+              <div class="pred-value">142.6</div>
+              <div class="pred-sub">combined pts</div>
+            </div>
+          </div>
+        </div>
+        <div class="game-card">
+          <div class="game-header">
+            <div class="game-time">Tue 8:30 PM ET  </div>
+            <div class="matchup">Mercer Bears <span class="at">@</span> Tennessee Tech Golden Eagles</div>
+          </div>
+          <div class="predictions-grid">
+            <div class="pred-section">
+              <div class="pred-label">Win Probability</div>
+              <div class="team-row">
+                <span class="team-name away">Mercer Bears</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:58%; background:#dc2626;">
+        <span class="prob-label">58%</span>
+      </div>
+    </div>
+              </div>
+              <div class="team-row">
+                <span class="team-name home">Tennessee Te</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:41%; background:#6b7280;">
+        <span class="prob-label">41%</span>
+      </div>
+    </div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Spread</div>
+              <div class="pred-value" style="font-size:.9rem"><strong>Mercer Bea</strong> -3.2</div>
+              <div class="pred-sub">by 3.2 pts</div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Proj. Score</div>
+              <div class="pred-score">
+                <div><span class="team-abbr">MER</span>
+                     <span class="score-val">75</span></div>
+                <div><span class="team-abbr">TNTC</span>
+                     <span class="score-val">72</span></div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">O/U Total</div>
+              <div class="pred-value">146.3</div>
+              <div class="pred-sub">combined pts</div>
+            </div>
+          </div>
+        </div>
+        <div class="game-card">
+          <div class="game-header">
+            <div class="game-time">Tue 8:30 PM ET  </div>
+            <div class="matchup">UC San Diego Tritons <span class="at">@</span> San José State Spartans</div>
+          </div>
+          <div class="predictions-grid">
+            <div class="pred-section">
+              <div class="pred-label">Win Probability</div>
+              <div class="team-row">
+                <span class="team-name away">UC San Diego</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:39%; background:#6b7280;">
+        <span class="prob-label">39%</span>
+      </div>
+    </div>
+              </div>
+              <div class="team-row">
+                <span class="team-name home">San José Sta</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:60%; background:#2563eb;">
+        <span class="prob-label">60%</span>
+      </div>
+    </div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Spread</div>
+              <div class="pred-value" style="font-size:.9rem"><strong>San José S</strong> -3.3</div>
+              <div class="pred-sub">by 3.3 pts</div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Proj. Score</div>
+              <div class="pred-score">
+                <div><span class="team-abbr">UCSD</span>
+                     <span class="score-val">72</span></div>
+                <div><span class="team-abbr">SJSU</span>
+                     <span class="score-val">76</span></div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">O/U Total</div>
+              <div class="pred-value">147.8</div>
+              <div class="pred-sub">combined pts</div>
+            </div>
+          </div>
+        </div>
+        <div class="game-card">
+          <div class="game-header">
+            <div class="game-time">Tue 9:00 PM ET  </div>
+            <div class="matchup">Central Baptist Mustangs <span class="at">@</span> Oral Roberts Golden Eagles</div>
+          </div>
+          <div class="predictions-grid">
+            <div class="pred-section">
+              <div class="pred-label">Win Probability</div>
+              <div class="team-row">
+                <span class="team-name away">Central Bapt</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:0%; background:#6b7280;">
+        <span class="prob-label">0%</span>
+      </div>
+    </div>
+              </div>
+              <div class="team-row">
+                <span class="team-name home">Oral Roberts</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:100%; background:#2563eb;">
+        <span class="prob-label">100%</span>
+      </div>
+    </div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Spread</div>
+              <div class="pred-value" style="font-size:.9rem"><strong>Oral Rober</strong> -44.8</div>
+              <div class="pred-sub">by 44.8 pts</div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Proj. Score</div>
+              <div class="pred-score">
+                <div><span class="team-abbr">CNTB</span>
+                     <span class="score-val">61</span></div>
+                <div><span class="team-abbr">ORU</span>
+                     <span class="score-val">106</span></div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">O/U Total</div>
+              <div class="pred-value">166.1</div>
+              <div class="pred-sub">combined pts</div>
+            </div>
+          </div>
+        </div>
+        <div class="game-card">
+          <div class="game-header">
+            <div class="game-time">Tue 9:00 PM ET  </div>
+            <div class="matchup">Purdue Fort Wayne Mastodons <span class="at">@</span> Wisconsin Badgers</div>
+          </div>
+          <div class="predictions-grid">
+            <div class="pred-section">
+              <div class="pred-label">Win Probability</div>
+              <div class="team-row">
+                <span class="team-name away">Purdue Fort </span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:33%; background:#6b7280;">
+        <span class="prob-label">33%</span>
+      </div>
+    </div>
+              </div>
+              <div class="team-row">
+                <span class="team-name home">Wisconsin Ba</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:66%; background:#2563eb;">
+        <span class="prob-label">66%</span>
+      </div>
+    </div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Spread</div>
+              <div class="pred-value" style="font-size:.9rem"><strong>Wisconsin </strong> -5.3</div>
+              <div class="pred-sub">by 5.3 pts</div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Proj. Score</div>
+              <div class="pred-score">
+                <div><span class="team-abbr">PFW</span>
+                     <span class="score-val">69</span></div>
+                <div><span class="team-abbr">WIS</span>
+                     <span class="score-val">74</span></div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">O/U Total</div>
+              <div class="pred-value">143.2</div>
+              <div class="pred-sub">combined pts</div>
+            </div>
+          </div>
+        </div>
+        <div class="game-card">
+          <div class="game-header">
+            <div class="game-time">Tue 9:00 PM ET  </div>
+            <div class="matchup">St. Thomas Tommies <span class="at">@</span> Stanford Cardinal</div>
+          </div>
+          <div class="predictions-grid">
+            <div class="pred-section">
+              <div class="pred-label">Win Probability</div>
+              <div class="team-row">
+                <span class="team-name away">St. Thomas T</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:21%; background:#6b7280;">
+        <span class="prob-label">21%</span>
+      </div>
+    </div>
+              </div>
+              <div class="team-row">
+                <span class="team-name home">Stanford Car</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:78%; background:#2563eb;">
+        <span class="prob-label">78%</span>
+      </div>
+    </div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Spread</div>
+              <div class="pred-value" style="font-size:.9rem"><strong>Stanford C</strong> -8.8</div>
+              <div class="pred-sub">by 8.8 pts</div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Proj. Score</div>
+              <div class="pred-score">
+                <div><span class="team-abbr">STMN</span>
+                     <span class="score-val">67</span></div>
+                <div><span class="team-abbr">STAN</span>
+                     <span class="score-val">76</span></div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">O/U Total</div>
+              <div class="pred-value">143.6</div>
+              <div class="pred-sub">combined pts</div>
+            </div>
+          </div>
+        </div>
+        <div class="game-card">
+          <div class="game-header">
+            <div class="game-time">Tue 9:00 PM ET  </div>
+            <div class="matchup">Chicago State Cougars <span class="at">@</span> Missouri Tigers</div>
+          </div>
+          <div class="predictions-grid">
+            <div class="pred-section">
+              <div class="pred-label">Win Probability</div>
+              <div class="team-row">
+                <span class="team-name away">Chicago Stat</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:6%; background:#6b7280;">
+        <span class="prob-label">6%</span>
+      </div>
+    </div>
+              </div>
+              <div class="team-row">
+                <span class="team-name home">Missouri Tig</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:93%; background:#2563eb;">
+        <span class="prob-label">93%</span>
+      </div>
+    </div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Spread</div>
+              <div class="pred-value" style="font-size:.9rem"><strong>Missouri T</strong> -20.8</div>
+              <div class="pred-sub">by 20.8 pts</div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Proj. Score</div>
+              <div class="pred-score">
+                <div><span class="team-abbr">CHST</span>
+                     <span class="score-val">61</span></div>
+                <div><span class="team-abbr">MIZ</span>
+                     <span class="score-val">82</span></div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">O/U Total</div>
+              <div class="pred-value">142.6</div>
+              <div class="pred-sub">combined pts</div>
+            </div>
+          </div>
+        </div>
+        <div class="game-card">
+          <div class="game-header">
+            <div class="game-time">Tue 9:00 PM ET  </div>
+            <div class="matchup">Houston Christian Huskies <span class="at">@</span> TCU Horned Frogs</div>
+          </div>
+          <div class="predictions-grid">
+            <div class="pred-section">
+              <div class="pred-label">Win Probability</div>
+              <div class="team-row">
+                <span class="team-name away">Houston Chri</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:25%; background:#6b7280;">
+        <span class="prob-label">25%</span>
+      </div>
+    </div>
+              </div>
+              <div class="team-row">
+                <span class="team-name home">TCU Horned F</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:75%; background:#2563eb;">
+        <span class="prob-label">75%</span>
+      </div>
+    </div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Spread</div>
+              <div class="pred-value" style="font-size:.9rem"><strong>TCU Horned</strong> -8.1</div>
+              <div class="pred-sub">by 8.1 pts</div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Proj. Score</div>
+              <div class="pred-score">
+                <div><span class="team-abbr">HCU</span>
+                     <span class="score-val">72</span></div>
+                <div><span class="team-abbr">TCU</span>
+                     <span class="score-val">80</span></div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">O/U Total</div>
+              <div class="pred-value">151.1</div>
+              <div class="pred-sub">combined pts</div>
+            </div>
+          </div>
+        </div>
+        <div class="game-card">
+          <div class="game-header">
+            <div class="game-time">Tue 9:00 PM ET  </div>
+            <div class="matchup">Little Rock Trojans <span class="at">@</span> Memphis Tigers</div>
+          </div>
+          <div class="predictions-grid">
+            <div class="pred-section">
+              <div class="pred-label">Win Probability</div>
+              <div class="team-row">
+                <span class="team-name away">Little Rock </span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:18%; background:#6b7280;">
+        <span class="prob-label">18%</span>
+      </div>
+    </div>
+              </div>
+              <div class="team-row">
+                <span class="team-name home">Memphis Tige</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:81%; background:#2563eb;">
+        <span class="prob-label">81%</span>
+      </div>
+    </div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Spread</div>
+              <div class="pred-value" style="font-size:.9rem"><strong>Memphis Ti</strong> -12.3</div>
+              <div class="pred-sub">by 12.3 pts</div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Proj. Score</div>
+              <div class="pred-score">
+                <div><span class="team-abbr">LR</span>
+                     <span class="score-val">70</span></div>
+                <div><span class="team-abbr">MEM</span>
+                     <span class="score-val">82</span></div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">O/U Total</div>
+              <div class="pred-value">151.3</div>
+              <div class="pred-sub">combined pts</div>
+            </div>
+          </div>
+        </div>
+        <div class="game-card">
+          <div class="game-header">
+            <div class="game-time">Tue 9:00 PM ET  </div>
+            <div class="matchup">UMBC Retrievers <span class="at">@</span> Grand Canyon Lopes</div>
+          </div>
+          <div class="predictions-grid">
+            <div class="pred-section">
+              <div class="pred-label">Win Probability</div>
+              <div class="team-row">
+                <span class="team-name away">UMBC Retriev</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:10%; background:#6b7280;">
+        <span class="prob-label">10%</span>
+      </div>
+    </div>
+              </div>
+              <div class="team-row">
+                <span class="team-name home">Grand Canyon</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:89%; background:#2563eb;">
+        <span class="prob-label">89%</span>
+      </div>
+    </div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Spread</div>
+              <div class="pred-value" style="font-size:.9rem"><strong>Grand Cany</strong> -17.8</div>
+              <div class="pred-sub">by 17.8 pts</div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Proj. Score</div>
+              <div class="pred-score">
+                <div><span class="team-abbr">UMBC</span>
+                     <span class="score-val">66</span></div>
+                <div><span class="team-abbr">GCU</span>
+                     <span class="score-val">83</span></div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">O/U Total</div>
+              <div class="pred-value">149.0</div>
+              <div class="pred-sub">combined pts</div>
+            </div>
+          </div>
+        </div>
+        <div class="game-card">
+          <div class="game-header">
+            <div class="game-time">Tue 9:00 PM ET  </div>
+            <div class="matchup">Canisius Golden Griffins <span class="at">@</span> DePaul Blue Demons</div>
+          </div>
+          <div class="predictions-grid">
+            <div class="pred-section">
+              <div class="pred-label">Win Probability</div>
+              <div class="team-row">
+                <span class="team-name away">Canisius Gol</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:13%; background:#6b7280;">
+        <span class="prob-label">13%</span>
+      </div>
+    </div>
+              </div>
+              <div class="team-row">
+                <span class="team-name home">DePaul Blue </span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:86%; background:#2563eb;">
+        <span class="prob-label">86%</span>
+      </div>
+    </div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Spread</div>
+              <div class="pred-value" style="font-size:.9rem"><strong>DePaul Blu</strong> -16.1</div>
+              <div class="pred-sub">by 16.1 pts</div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Proj. Score</div>
+              <div class="pred-score">
+                <div><span class="team-abbr">CAN</span>
+                     <span class="score-val">64</span></div>
+                <div><span class="team-abbr">DEP</span>
+                     <span class="score-val">80</span></div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">O/U Total</div>
+              <div class="pred-value">143.1</div>
+              <div class="pred-sub">combined pts</div>
+            </div>
+          </div>
+        </div>
+        <div class="game-card">
+          <div class="game-header">
+            <div class="game-time">Tue 9:30 PM ET  </div>
+            <div class="matchup">Crowley's Ridge Pioneers <span class="at">@</span> Arkansas State Red Wolves</div>
+          </div>
+          <div class="predictions-grid">
+            <div class="pred-section">
+              <div class="pred-label">Win Probability</div>
+              <div class="team-row">
+                <span class="team-name away">Crowley's Ri</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:0%; background:#6b7280;">
+        <span class="prob-label">0%</span>
+      </div>
+    </div>
+              </div>
+              <div class="team-row">
+                <span class="team-name home">Arkansas Sta</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:100%; background:#2563eb;">
+        <span class="prob-label">100%</span>
+      </div>
+    </div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Spread</div>
+              <div class="pred-value" style="font-size:.9rem"><strong>Arkansas S</strong> -47.5</div>
+              <div class="pred-sub">by 47.5 pts</div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Proj. Score</div>
+              <div class="pred-score">
+                <div><span class="team-abbr">CRC</span>
+                     <span class="score-val">54</span></div>
+                <div><span class="team-abbr">ARST</span>
+                     <span class="score-val">101</span></div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">O/U Total</div>
+              <div class="pred-value">155.0</div>
+              <div class="pred-sub">combined pts</div>
+            </div>
+          </div>
+        </div>
+        <div class="game-card">
+          <div class="game-header">
+            <div class="game-time">Tue 9:30 PM ET  </div>
+            <div class="matchup">Lehigh Mountain Hawks <span class="at">@</span> Auburn Tigers</div>
+          </div>
+          <div class="predictions-grid">
+            <div class="pred-section">
+              <div class="pred-label">Win Probability</div>
+              <div class="team-row">
+                <span class="team-name away">Lehigh Mount</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:4%; background:#6b7280;">
+        <span class="prob-label">4%</span>
+      </div>
+    </div>
+              </div>
+              <div class="team-row">
+                <span class="team-name home">Auburn Tiger</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:95%; background:#2563eb;">
+        <span class="prob-label">95%</span>
+      </div>
+    </div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Spread</div>
+              <div class="pred-value" style="font-size:.9rem"><strong>Auburn Tig</strong> -19.6</div>
+              <div class="pred-sub">by 19.6 pts</div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Proj. Score</div>
+              <div class="pred-score">
+                <div><span class="team-abbr">LEH</span>
+                     <span class="score-val">67</span></div>
+                <div><span class="team-abbr">AUB</span>
+                     <span class="score-val">86</span></div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">O/U Total</div>
+              <div class="pred-value">153.1</div>
+              <div class="pred-sub">combined pts</div>
+            </div>
+          </div>
+        </div>
+        <div class="game-card">
+          <div class="game-header">
+            <div class="game-time">Tue 9:30 PM ET  </div>
+            <div class="matchup">Creighton Bluejays <span class="at">@</span> Xavier Musketeers</div>
+          </div>
+          <div class="predictions-grid">
+            <div class="pred-section">
+              <div class="pred-label">Win Probability</div>
+              <div class="team-row">
+                <span class="team-name away">Creighton Bl</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:59%; background:#dc2626;">
+        <span class="prob-label">59%</span>
+      </div>
+    </div>
+              </div>
+              <div class="team-row">
+                <span class="team-name home">Xavier Muske</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:40%; background:#6b7280;">
+        <span class="prob-label">40%</span>
+      </div>
+    </div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Spread</div>
+              <div class="pred-value" style="font-size:.9rem"><strong>Creighton </strong> -2.1</div>
+              <div class="pred-sub">by 2.1 pts</div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Proj. Score</div>
+              <div class="pred-score">
+                <div><span class="team-abbr">CREI</span>
+                     <span class="score-val">75</span></div>
+                <div><span class="team-abbr">XAV</span>
+                     <span class="score-val">73</span></div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">O/U Total</div>
+              <div class="pred-value">148.0</div>
+              <div class="pred-sub">combined pts</div>
+            </div>
+          </div>
+        </div>
+        <div class="game-card">
+          <div class="game-header">
+            <div class="game-time">Tue 9:30 PM ET  </div>
+            <div class="matchup">Oklahoma Sooners <span class="at">@</span> SMU Mustangs</div>
+          </div>
+          <div class="predictions-grid">
+            <div class="pred-section">
+              <div class="pred-label">Win Probability</div>
+              <div class="team-row">
+                <span class="team-name away">Oklahoma Soo</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:26%; background:#6b7280;">
+        <span class="prob-label">26%</span>
+      </div>
+    </div>
+              </div>
+              <div class="team-row">
+                <span class="team-name home">SMU Mustangs</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:73%; background:#2563eb;">
+        <span class="prob-label">73%</span>
+      </div>
+    </div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Spread</div>
+              <div class="pred-value" style="font-size:.9rem"><strong>SMU Mustan</strong> -7.9</div>
+              <div class="pred-sub">by 7.9 pts</div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Proj. Score</div>
+              <div class="pred-score">
+                <div><span class="team-abbr">OU</span>
+                     <span class="score-val">70</span></div>
+                <div><span class="team-abbr">SMU</span>
+                     <span class="score-val">78</span></div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">O/U Total</div>
+              <div class="pred-value">147.3</div>
+              <div class="pred-sub">combined pts</div>
+            </div>
+          </div>
+        </div>
+        <div class="game-card">
+          <div class="game-header">
+            <div class="game-time">Tue 10:00 PM ET  </div>
+            <div class="matchup">Evansville Purple Aces <span class="at">@</span> Valparaiso Beacons</div>
+          </div>
+          <div class="predictions-grid">
+            <div class="pred-section">
+              <div class="pred-label">Win Probability</div>
+              <div class="team-row">
+                <span class="team-name away">Evansville P</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:50%; background:#dc2626;">
+        <span class="prob-label">50%</span>
+      </div>
+    </div>
+              </div>
+              <div class="team-row">
+                <span class="team-name home">Valparaiso B</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:49%; background:#6b7280;">
+        <span class="prob-label">49%</span>
+      </div>
+    </div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Spread</div>
+              <div class="pred-value" style="font-size:.9rem"><strong>Evansville</strong> -0.2</div>
+              <div class="pred-sub">by 0.2 pts</div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Proj. Score</div>
+              <div class="pred-score">
+                <div><span class="team-abbr">EVAN</span>
+                     <span class="score-val">73</span></div>
+                <div><span class="team-abbr">VAL</span>
+                     <span class="score-val">73</span></div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">O/U Total</div>
+              <div class="pred-value">145.6</div>
+              <div class="pred-sub">combined pts</div>
+            </div>
+          </div>
+        </div>
+        <div class="game-card">
+          <div class="game-header">
+            <div class="game-time">Tue 10:00 PM ET  </div>
+            <div class="matchup">Southern Utah Thunderbirds <span class="at">@</span> Utah Utes</div>
+          </div>
+          <div class="predictions-grid">
+            <div class="pred-section">
+              <div class="pred-label">Win Probability</div>
+              <div class="team-row">
+                <span class="team-name away">Southern Uta</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:25%; background:#6b7280;">
+        <span class="prob-label">25%</span>
+      </div>
+    </div>
+              </div>
+              <div class="team-row">
+                <span class="team-name home">Utah Utes</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:74%; background:#2563eb;">
+        <span class="prob-label">74%</span>
+      </div>
+    </div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Spread</div>
+              <div class="pred-value" style="font-size:.9rem"><strong>Utah Utes</strong> -7.7</div>
+              <div class="pred-sub">by 7.7 pts</div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Proj. Score</div>
+              <div class="pred-score">
+                <div><span class="team-abbr">SUU</span>
+                     <span class="score-val">69</span></div>
+                <div><span class="team-abbr">UTAH</span>
+                     <span class="score-val">77</span></div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">O/U Total</div>
+              <div class="pred-value">146.0</div>
+              <div class="pred-sub">combined pts</div>
+            </div>
+          </div>
+        </div>
+        <div class="game-card">
+          <div class="game-header">
+            <div class="game-time">Tue 10:00 PM ET  </div>
+            <div class="matchup">La Salle Explorers <span class="at">@</span> BYU Cougars</div>
+          </div>
+          <div class="predictions-grid">
+            <div class="pred-section">
+              <div class="pred-label">Win Probability</div>
+              <div class="team-row">
+                <span class="team-name away">La Salle Exp</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:23%; background:#6b7280;">
+        <span class="prob-label">23%</span>
+      </div>
+    </div>
+              </div>
+              <div class="team-row">
+                <span class="team-name home">BYU Cougars</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:76%; background:#2563eb;">
+        <span class="prob-label">76%</span>
+      </div>
+    </div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Spread</div>
+              <div class="pred-value" style="font-size:.9rem"><strong>BYU Cougar</strong> -9.3</div>
+              <div class="pred-sub">by 9.3 pts</div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Proj. Score</div>
+              <div class="pred-score">
+                <div><span class="team-abbr">LAS</span>
+                     <span class="score-val">70</span></div>
+                <div><span class="team-abbr">BYU</span>
+                     <span class="score-val">80</span></div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">O/U Total</div>
+              <div class="pred-value">150.4</div>
+              <div class="pred-sub">combined pts</div>
+            </div>
+          </div>
+        </div>
+        <div class="game-card">
+          <div class="game-header">
+            <div class="game-time">Tue 10:00 PM ET  </div>
+            <div class="matchup">Harvard Crimson <span class="at">@</span> Saint Mary's Gaels</div>
+          </div>
+          <div class="predictions-grid">
+            <div class="pred-section">
+              <div class="pred-label">Win Probability</div>
+              <div class="team-row">
+                <span class="team-name away">Harvard Crim</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:12%; background:#6b7280;">
+        <span class="prob-label">12%</span>
+      </div>
+    </div>
+              </div>
+              <div class="team-row">
+                <span class="team-name home">Saint Mary's</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:87%; background:#2563eb;">
+        <span class="prob-label">87%</span>
+      </div>
+    </div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Spread</div>
+              <div class="pred-value" style="font-size:.9rem"><strong>Saint Mary</strong> -12.5</div>
+              <div class="pred-sub">by 12.5 pts</div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Proj. Score</div>
+              <div class="pred-score">
+                <div><span class="team-abbr">HARV</span>
+                     <span class="score-val">67</span></div>
+                <div><span class="team-abbr">SMC</span>
+                     <span class="score-val">80</span></div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">O/U Total</div>
+              <div class="pred-value">146.7</div>
+              <div class="pred-sub">combined pts</div>
+            </div>
+          </div>
+        </div>
+        <div class="game-card">
+          <div class="game-header">
+            <div class="game-time">Tue 11:00 PM ET  </div>
+            <div class="matchup">Western Michigan Broncos <span class="at">@</span> USC Trojans</div>
+          </div>
+          <div class="predictions-grid">
+            <div class="pred-section">
+              <div class="pred-label">Win Probability</div>
+              <div class="team-row">
+                <span class="team-name away">Western Mich</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:35%; background:#6b7280;">
+        <span class="prob-label">35%</span>
+      </div>
+    </div>
+              </div>
+              <div class="team-row">
+                <span class="team-name home">USC Trojans</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:65%; background:#2563eb;">
+        <span class="prob-label">65%</span>
+      </div>
+    </div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Spread</div>
+              <div class="pred-value" style="font-size:.9rem"><strong>USC Trojan</strong> -6.3</div>
+              <div class="pred-sub">by 6.3 pts</div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Proj. Score</div>
+              <div class="pred-score">
+                <div><span class="team-abbr">WMU</span>
+                     <span class="score-val">72</span></div>
+                <div><span class="team-abbr">USC</span>
+                     <span class="score-val">78</span></div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">O/U Total</div>
+              <div class="pred-value">149.4</div>
+              <div class="pred-sub">combined pts</div>
+            </div>
+          </div>
+        </div>
+        <div class="game-card">
+          <div class="game-header">
+            <div class="game-time">Tue 11:00 PM ET <span class="badge neutral">Neutral</span> </div>
+            <div class="matchup">Washington State Cougars <span class="at">@</span> Eastern Washington Eagles</div>
+          </div>
+          <div class="predictions-grid">
+            <div class="pred-section">
+              <div class="pred-label">Win Probability</div>
+              <div class="team-row">
+                <span class="team-name away">Washington S</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:32%; background:#6b7280;">
+        <span class="prob-label">32%</span>
+      </div>
+    </div>
+              </div>
+              <div class="team-row">
+                <span class="team-name home">Eastern Wash</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:67%; background:#2563eb;">
+        <span class="prob-label">67%</span>
+      </div>
+    </div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Spread</div>
+              <div class="pred-value" style="font-size:.9rem"><strong>Eastern Wa</strong> -4.3</div>
+              <div class="pred-sub">by 4.3 pts</div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Proj. Score</div>
+              <div class="pred-score">
+                <div><span class="team-abbr">WSU</span>
+                     <span class="score-val">71</span></div>
+                <div><span class="team-abbr">EWU</span>
+                     <span class="score-val">75</span></div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">O/U Total</div>
+              <div class="pred-value">145.9</div>
+              <div class="pred-sub">combined pts</div>
+            </div>
+          </div>
+        </div>
+        <div class="game-card">
+          <div class="game-header">
+            <div class="game-time">Tue 11:00 PM ET  </div>
+            <div class="matchup">North Dakota State Bison <span class="at">@</span> Cal State Northridge Matadors</div>
+          </div>
+          <div class="predictions-grid">
+            <div class="pred-section">
+              <div class="pred-label">Win Probability</div>
+              <div class="team-row">
+                <span class="team-name away">North Dakota</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:24%; background:#6b7280;">
+        <span class="prob-label">24%</span>
+      </div>
+    </div>
+              </div>
+              <div class="team-row">
+                <span class="team-name home">Cal State No</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:76%; background:#2563eb;">
+        <span class="prob-label">76%</span>
+      </div>
+    </div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Spread</div>
+              <div class="pred-value" style="font-size:.9rem"><strong>Cal State </strong> -11.4</div>
+              <div class="pred-sub">by 11.4 pts</div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Proj. Score</div>
+              <div class="pred-score">
+                <div><span class="team-abbr">NDSU</span>
+                     <span class="score-val">72</span></div>
+                <div><span class="team-abbr">CSUN</span>
+                     <span class="score-val">84</span></div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">O/U Total</div>
+              <div class="pred-value">155.8</div>
+              <div class="pred-sub">combined pts</div>
+            </div>
+          </div>
+        </div>
+        <div class="game-card">
+          <div class="game-header">
+            <div class="game-time">Tue 11:00 PM ET  </div>
+            <div class="matchup">Cal Poly Mustangs <span class="at">@</span> UNLV Rebels</div>
+          </div>
+          <div class="predictions-grid">
+            <div class="pred-section">
+              <div class="pred-label">Win Probability</div>
+              <div class="team-row">
+                <span class="team-name away">Cal Poly Mus</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:36%; background:#6b7280;">
+        <span class="prob-label">36%</span>
+      </div>
+    </div>
+              </div>
+              <div class="team-row">
+                <span class="team-name home">UNLV Rebels</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:64%; background:#2563eb;">
+        <span class="prob-label">64%</span>
+      </div>
+    </div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Spread</div>
+              <div class="pred-value" style="font-size:.9rem"><strong>UNLV Rebel</strong> -3.5</div>
+              <div class="pred-sub">by 3.5 pts</div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Proj. Score</div>
+              <div class="pred-score">
+                <div><span class="team-abbr">CP</span>
+                     <span class="score-val">73</span></div>
+                <div><span class="team-abbr">UNLV</span>
+                     <span class="score-val">76</span></div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">O/U Total</div>
+              <div class="pred-value">149.4</div>
+              <div class="pred-sub">combined pts</div>
+            </div>
+          </div>
+        </div>
+        <div class="game-card">
+          <div class="game-header">
+            <div class="game-time">Tue 11:00 PM ET  </div>
+            <div class="matchup">Pacific Tigers <span class="at">@</span> Sacramento State Hornets</div>
+          </div>
+          <div class="predictions-grid">
+            <div class="pred-section">
+              <div class="pred-label">Win Probability</div>
+              <div class="team-row">
+                <span class="team-name away">Pacific Tige</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:72%; background:#dc2626;">
+        <span class="prob-label">72%</span>
+      </div>
+    </div>
+              </div>
+              <div class="team-row">
+                <span class="team-name home">Sacramento S</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:27%; background:#6b7280;">
+        <span class="prob-label">27%</span>
+      </div>
+    </div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Spread</div>
+              <div class="pred-value" style="font-size:.9rem"><strong>Pacific Ti</strong> -5.8</div>
+              <div class="pred-sub">by 5.8 pts</div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Proj. Score</div>
+              <div class="pred-score">
+                <div><span class="team-abbr">PAC</span>
+                     <span class="score-val">75</span></div>
+                <div><span class="team-abbr">SAC</span>
+                     <span class="score-val">69</span></div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">O/U Total</div>
+              <div class="pred-value">143.7</div>
+              <div class="pred-sub">combined pts</div>
+            </div>
+          </div>
+        </div>
+        <div class="game-card">
+          <div class="game-header">
+            <div class="game-time">Tue 11:00 PM ET  </div>
+            <div class="matchup">UC Davis Aggies <span class="at">@</span> Seattle U Redhawks</div>
+          </div>
+          <div class="predictions-grid">
+            <div class="pred-section">
+              <div class="pred-label">Win Probability</div>
+              <div class="team-row">
+                <span class="team-name away">UC Davis Agg</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:36%; background:#6b7280;">
+        <span class="prob-label">36%</span>
+      </div>
+    </div>
+              </div>
+              <div class="team-row">
+                <span class="team-name home">Seattle U Re</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:63%; background:#2563eb;">
+        <span class="prob-label">63%</span>
+      </div>
+    </div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Spread</div>
+              <div class="pred-value" style="font-size:.9rem"><strong>Seattle U </strong> -5.8</div>
+              <div class="pred-sub">by 5.8 pts</div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Proj. Score</div>
+              <div class="pred-score">
+                <div><span class="team-abbr">UCD</span>
+                     <span class="score-val">71</span></div>
+                <div><span class="team-abbr">SEA</span>
+                     <span class="score-val">76</span></div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">O/U Total</div>
+              <div class="pred-value">146.9</div>
+              <div class="pred-sub">combined pts</div>
+            </div>
+          </div>
+        </div>
+        <div class="game-card">
+          <div class="game-header">
+            <div class="game-time">Wed 12:59 AM ET  </div>
+            <div class="matchup">Alabama State Hornets <span class="at">@</span> Hawai'i Rainbow Warriors</div>
+          </div>
+          <div class="predictions-grid">
+            <div class="pred-section">
+              <div class="pred-label">Win Probability</div>
+              <div class="team-row">
+                <span class="team-name away">Alabama Stat</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:15%; background:#6b7280;">
+        <span class="prob-label">15%</span>
+      </div>
+    </div>
+              </div>
+              <div class="team-row">
+                <span class="team-name home">Hawai'i Rain</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:84%; background:#2563eb;">
+        <span class="prob-label">84%</span>
+      </div>
+    </div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Spread</div>
+              <div class="pred-value" style="font-size:.9rem"><strong>Hawai'i Ra</strong> -12.4</div>
+              <div class="pred-sub">by 12.4 pts</div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Proj. Score</div>
+              <div class="pred-score">
+                <div><span class="team-abbr">ALST</span>
+                     <span class="score-val">66</span></div>
+                <div><span class="team-abbr">HAW</span>
+                     <span class="score-val">78</span></div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">O/U Total</div>
+              <div class="pred-value">144.0</div>
+              <div class="pred-sub">combined pts</div>
+            </div>
+          </div>
+        </div>
+        <div class="game-card">
+          <div class="game-header">
+            <div class="game-time">Wed 2:00 PM ET  </div>
+            <div class="matchup">NJIT Highlanders <span class="at">@</span> Wagner Seahawks</div>
+          </div>
+          <div class="predictions-grid">
+            <div class="pred-section">
+              <div class="pred-label">Win Probability</div>
+              <div class="team-row">
+                <span class="team-name away">NJIT Highlan</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:32%; background:#6b7280;">
+        <span class="prob-label">32%</span>
+      </div>
+    </div>
+              </div>
+              <div class="team-row">
+                <span class="team-name home">Wagner Seaha</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:68%; background:#2563eb;">
+        <span class="prob-label">68%</span>
+      </div>
+    </div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Spread</div>
+              <div class="pred-value" style="font-size:.9rem"><strong>Wagner Sea</strong> -4.6</div>
+              <div class="pred-sub">by 4.6 pts</div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Proj. Score</div>
+              <div class="pred-score">
+                <div><span class="team-abbr">NJIT</span>
+                     <span class="score-val">67</span></div>
+                <div><span class="team-abbr">WAG</span>
+                     <span class="score-val">72</span></div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">O/U Total</div>
+              <div class="pred-value">139.2</div>
+              <div class="pred-sub">combined pts</div>
+            </div>
+          </div>
+        </div>
+        <div class="game-card">
+          <div class="game-header">
+            <div class="game-time">Wed 3:00 PM ET  </div>
+            <div class="matchup">Ohio Bobcats <span class="at">@</span> Robert Morris Colonials</div>
+          </div>
+          <div class="predictions-grid">
+            <div class="pred-section">
+              <div class="pred-label">Win Probability</div>
+              <div class="team-row">
+                <span class="team-name away">Ohio Bobcats</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:55%; background:#dc2626;">
+        <span class="prob-label">55%</span>
+      </div>
+    </div>
+              </div>
+              <div class="team-row">
+                <span class="team-name home">Robert Morri</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:45%; background:#6b7280;">
+        <span class="prob-label">45%</span>
+      </div>
+    </div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Spread</div>
+              <div class="pred-value" style="font-size:.9rem"><strong>Ohio Bobca</strong> -1.9</div>
+              <div class="pred-sub">by 1.9 pts</div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Proj. Score</div>
+              <div class="pred-score">
+                <div><span class="team-abbr">OHIO</span>
+                     <span class="score-val">75</span></div>
+                <div><span class="team-abbr">RMU</span>
+                     <span class="score-val">73</span></div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">O/U Total</div>
+              <div class="pred-value">148.5</div>
+              <div class="pred-sub">combined pts</div>
+            </div>
+          </div>
+        </div>
+        <div class="game-card">
+          <div class="game-header">
+            <div class="game-time">Wed 4:00 PM ET  </div>
+            <div class="matchup">Georgetown Hoyas <span class="at">@</span> UConn Huskies</div>
+          </div>
+          <div class="predictions-grid">
+            <div class="pred-section">
+              <div class="pred-label">Win Probability</div>
+              <div class="team-row">
+                <span class="team-name away">Georgetown H</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:35%; background:#6b7280;">
+        <span class="prob-label">35%</span>
+      </div>
+    </div>
+              </div>
+              <div class="team-row">
+                <span class="team-name home">UConn Huskie</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:64%; background:#2563eb;">
+        <span class="prob-label">64%</span>
+      </div>
+    </div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Spread</div>
+              <div class="pred-value" style="font-size:.9rem"><strong>UConn Husk</strong> -5.0</div>
+              <div class="pred-sub">by 5.0 pts</div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Proj. Score</div>
+              <div class="pred-score">
+                <div><span class="team-abbr">GTWN</span>
+                     <span class="score-val">73</span></div>
+                <div><span class="team-abbr">CONN</span>
+                     <span class="score-val">78</span></div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">O/U Total</div>
+              <div class="pred-value">151.4</div>
+              <div class="pred-sub">combined pts</div>
+            </div>
+          </div>
+        </div>
+        <div class="game-card">
+          <div class="game-header">
+            <div class="game-time">Wed 4:30 PM ET <span class="badge neutral">Neutral</span> </div>
+            <div class="matchup">New Mexico Lobos <span class="at">@</span> Boise State Broncos</div>
+          </div>
+          <div class="predictions-grid">
+            <div class="pred-section">
+              <div class="pred-label">Win Probability</div>
+              <div class="team-row">
+                <span class="team-name away">New Mexico L</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:61%; background:#dc2626;">
+        <span class="prob-label">61%</span>
+      </div>
+    </div>
+              </div>
+              <div class="team-row">
+                <span class="team-name home">Boise State </span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:38%; background:#6b7280;">
+        <span class="prob-label">38%</span>
+      </div>
+    </div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Spread</div>
+              <div class="pred-value" style="font-size:.9rem"><strong>New Mexico</strong> -4.0</div>
+              <div class="pred-sub">by 4.0 pts</div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Proj. Score</div>
+              <div class="pred-score">
+                <div><span class="team-abbr">UNM</span>
+                     <span class="score-val">75</span></div>
+                <div><span class="team-abbr">BOIS</span>
+                     <span class="score-val">71</span></div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">O/U Total</div>
+              <div class="pred-value">145.4</div>
+              <div class="pred-sub">combined pts</div>
+            </div>
+          </div>
+        </div>
+  
+</div>
+
+<div class="footer">
+  CBB Predictor · PyTorch neural network · Odds via The Odds API ·
+  For informational purposes only · Not financial or betting advice
+</div>
+
+<script>
+(function () {
+  if (location.pathname !== '/cbb') return;
+  var p = new URLSearchParams(location.search);
+  var t = p.get('token') || localStorage.getItem('mlb_ctl_token');
+  if (!t) return;
+  var enc = encodeURIComponent(t);
+  var routes = {'nav-mlb': '/report', 'nav-nfl': '/nfl', 'nav-nba': '/nba'};
+  for (var id in routes) {
+    var a = document.getElementById(id);
+    if (a) a.href = routes[id] + '?token=' + enc;
+  }
+})();
+</script>
+</body>
+</html>
