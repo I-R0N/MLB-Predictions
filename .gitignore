@@ -1,0 +1,3 @@
+# Model data is private: it lives in each model repo (see README, Model data).
+/data/*
+!/data/sample/

@@ -20,7 +20,8 @@ with its id, for example `index.html#cbb`.
 Under the tabs, each active sport with a `controls` entry in `sports.json`
 gets buttons that start its GitHub Actions workflows (for CBB: run
 predictions, retrain). By default a button opens GitHub's Run workflow page.
-With a fine-grained token limited to that repo's Actions, pasted on the page,
+With a fine-grained token limited to that repo (Actions: read and write, plus
+Contents: read-only for Model data), pasted on the page,
 the page starts runs itself and shows their status. See
 `docs/one-page-plan.md` for how the token is kept and what it can do.
 
@@ -69,6 +70,34 @@ that storage too, so publish only your own pages there.
 Revoke a key at polymarket.us/developer if a device is lost. Code:
 `bet/bet.js`; tests: `node --test tests/bet.test.cjs`.
 
+## Model data
+
+**Model data** in the header opens `data.html`, a read-only viewer of the
+numbers behind each prediction (the CBB counterpart of the MLB model's `/db`
+page). It has four tabs:
+
+- **Games**: every predicted game of the last 30 days. Tap one for all 31
+  numbers the model got, which ones moved the result most, and when they were
+  read from ESPN.
+- **Teams**: each team's 15 numbers, searchable and sortable, as last used in a
+  prediction and as of the last retrain.
+- **Players**: says that the CBB model uses no player data.
+- **About the model**: training facts, where each number comes from, and what
+  the code does when ESPN sends nothing.
+
+Numbers that ESPN didn't send and the code filled in are marked wherever they
+show.
+
+**The data is private and must never be committed here.** Each CBB run writes
+it to the `data-store` branch of cbb_predictor (`deploy/make_data.py` there),
+and the viewer reads it from GitHub with the key saved on the device under
+Model controls, which needs Contents: Read-only besides Actions. Without that
+key the viewer shows only how to connect. `.gitignore` and a test keep
+`data/cbb/` out of this repo. A sport gets the link when its entry in
+`sports.json` has a `data` block (repo, branch, folder).
+`data.html?sample=1` shows made-up teams. Code: `assets/data.js`,
+`assets/data.css`; tests: `tests/data.test.cjs`.
+
 ## Page design
 
 `index.html` is built for phones first and grows to two and three columns on
@@ -96,7 +125,7 @@ made-up games, open the page with `?sample=agents`
 (`picks/sample/cbb-agents.json`).
 
 When you change a css or js file, bump the `?v=` value on every asset in
-`index.html` (one shared value; `tests/page.test.cjs` checks). GitHub Pages
+`index.html` and `data.html` (one shared value; the tests check). GitHub Pages
 lets browsers keep files for 10 minutes, and without the bump a phone can load
 the new page with an old script.
 

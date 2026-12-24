@@ -8,8 +8,10 @@
  *  - No token (default): the buttons open GitHub's own "Run workflow" page
  *    for that workflow in a new tab. Nothing secret lives on this page.
  *  - Token: the owner pastes a fine-grained GitHub token limited to the
- *    sport's repo with only "Actions: read and write". The page then starts
- *    runs itself and shows their status. The token is kept in this page's
+ *    sport's repo with "Actions: read and write" and, for a sport whose model
+ *    data stays in that private repo ("data" in sports.json), "Contents:
+ *    read-only". The page then starts runs itself, shows their status and
+ *    lets data.html read the data. The token is kept in this page's
  *    memory for the visit, or, only on its own origin (GitHub Pages, never
  *    raw.githack.com, which every GitHub repo shares), in this browser's
  *    localStorage if the owner ticks "Remember on this device". It is only
@@ -120,6 +122,11 @@
     } catch (e) { /* storage blocked: memory only */ }
   }
 
+  // data.html is its own page, so it only has a token that was remembered.
+  function remembered() {
+    try { return !!localStorage.getItem(STORE_KEY); } catch (e) { return false; }
+  }
+
   function forgetToken() {
     token = null;
     try { localStorage.removeItem(STORE_KEY); } catch (e) {}
@@ -127,11 +134,80 @@
 
   function gh(path, opts) {
     opts = opts || {};
-    var headers = {"Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28"};
+    var headers = {"Accept": opts.raw ? "application/vnd.github.raw+json" : "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28"};
     if (opts.auth !== false && token) headers.Authorization = "Bearer " + token;
     if (opts.body) headers["Content-Type"] = "application/json";
     return fetch(path.indexOf("http") === 0 ? path : API + path,
                  {method: opts.method || "GET", headers: headers, body: opts.body, cache: "no-store"});
+  }
+
+  function contentsPath(repo, path, ref) {
+    return "/repos/" + repo + "/contents/" + path.split("/").map(encodeURIComponent).join("/") +
+      (ref ? "?ref=" + encodeURIComponent(ref) : "");
+  }
+
+  // One JSON file from a private repo, for data.html: {repo, ref, path} is the
+  // sport's "data" in sports.json. Null when the file isn't there yet. Fails
+  // with an Error whose message is no-key, bad-key, no-access or busy, or the
+  // HTTP status. The token itself never leaves this file.
+  function readFile(src, file) {
+    loadToken();
+    if (!token) return Promise.reject(new Error("no-key"));
+    return gh(contentsPath(src.repo, src.path + "/" + file, src.ref), {raw: true}).then(function (r) {
+      if (r.ok) return r.json();
+      if (r.status === 401) { forgetToken(); throw new Error("bad-key"); }
+      if (r.status === 429 || (r.status === 403 && r.headers.get("x-ratelimit-remaining") === "0")) throw new Error("busy");
+      if (r.status === 403) throw new Error("no-access");
+      if (r.status !== 404) throw new Error("HTTP " + r.status);
+      // GitHub also says 404 for a repo the token can't see, so ask for a file that is always there.
+      return gh(contentsPath(src.repo, "README.md")).then(function (p) {
+        if (p.ok) return null;
+        throw new Error("no-access");
+      });
+    });
+  }
+
+  var TOKENS_PAGE = "https://github.com/settings/personal-access-tokens";
+
+  // Model data line: whether this device can open data.html, and how to fix it.
+  function dataRow(s) {
+    var box = el("div", {class: "ctl-data"});
+    var line = el("p", {class: "ctl-data-line"});
+    box.appendChild(line);
+    function say(text, href, label) {
+      line.textContent = "";
+      line.appendChild(document.createTextNode(text));
+      if (href) line.appendChild(el("a", {href: href}, label));
+    }
+    if (!token) { say("Model data needs a GitHub key on this device. Add one with \u201crun from this page instead\u201d above."); return box; }
+    if (!remembered()) { say("Model data needs a key that is remembered. Disconnect, then connect again with \u201cRemember on this device\u201d ticked."); return box; }
+    function check() {
+      Array.prototype.slice.call(box.children, 1).forEach(function (n) { n.remove(); });
+      say("Checking access to the model data…");
+      readFile(s.data, "index.json").then(function (d) {
+        if (!d) return say("This key can read the model data. The first numbers arrive with the next prediction run.");
+        say("This key can read the model data. ", "data.html#" + s.id, "Open it");
+      }).catch(function (e) {
+        if (e.message === "bad-key") return render("GitHub no longer accepts the saved key. Connect again.");
+        if (e.message !== "no-access") say("Couldn't check the model data just now.");
+        else {
+          say("Your GitHub key needs one more permission to open the model data:");
+          var ol = el("ol");
+          var li = el("li", null, "Open ");
+          li.appendChild(el("a", {href: TOKENS_PAGE, target: "_blank", rel: "noopener"}, "your GitHub tokens"));
+          li.appendChild(document.createTextNode(", pick the one you use here and edit it."));
+          ol.appendChild(li);
+          ol.appendChild(el("li", null, "Under repository permissions, set Contents to Read-only. Leave Actions at Read and write."));
+          ol.appendChild(el("li", null, "Save it on GitHub, then come back and check again."));
+          box.appendChild(ol);
+        }
+        var b = el("button", {type: "button"}, "Check again");
+        b.onclick = check;
+        box.appendChild(b);
+      });
+    }
+    check();
+    return box;
   }
 
   function stopPolls() { polls.forEach(clearTimeout); polls = []; }
@@ -238,13 +314,17 @@
     var d = el("dialog", {class: "ctl-dialog"});
     var f = el("form", {method: "dialog", class: "ctl-sheet"});
     f.appendChild(el("h2", null, "Run from this page"));
-    f.appendChild(el("p", null,
+    f.appendChild(el("p", null, cfgSport.data ?
+      "Paste a GitHub fine-grained token that can start runs and read files in " + c.repo +
+      " only. It can't change your code or see your secrets, and you can revoke it on GitHub at any time." :
       "Paste a GitHub fine-grained token that can only start and read workflow runs in " + c.repo +
       ". It can't read your code or secrets, and you can revoke it on GitHub at any time."));
     var steps = el("ol");
     [["Open ", "GitHub's new token page", "https://github.com/settings/personal-access-tokens/new"],
      ["Repository access: Only select repositories, then pick " + c.repo + "."],
-     ["Permissions: Actions, Read and write. Leave everything else at No access."],
+     [cfgSport.data ?
+       "Permissions: Actions, Read and write, and Contents, Read-only (for Model data). Leave everything else at No access." :
+       "Permissions: Actions, Read and write. Leave everything else at No access."],
      ["Expiration: 90 days is a good start. Generate, copy, paste below."]]
       .forEach(function (s) {
         var li = el("li");
@@ -284,7 +364,8 @@
       msg.textContent = "Checking with GitHub…";
       var prev = token;
       token = t;
-      // It must read this repo's runs; it should not read the code.
+      // It must read this repo's runs. It should read files only for a sport
+      // whose model data is there; render() checks that and says what to do.
       Promise.all([
         gh("/repos/" + c.repo + "/actions/workflows?per_page=1"),
         gh("/repos/" + c.repo + "/contents/README.md")
@@ -299,7 +380,7 @@
         saveToken(t, rem.checked);
         var warn = [];
         if (!isFineGrained(t)) warn.push("This is a classic token, which reaches all your repos. A fine-grained one limited to " + c.repo + " is safer.");
-        else if (rs[1].ok) warn.push("This token can also read your code. One with only Actions access is safer.");
+        else if (rs[1].ok && !cfgSport.data) warn.push("This token can also read your code. One with only Actions access is safer.");
         d.close(); d.remove();
         render(warn.join(" "));
       }).catch(function () { token = prev; save.disabled = false; msg.textContent = "Couldn't reach GitHub."; });
@@ -374,6 +455,7 @@
       }
     });
     panel.appendChild(list);
+    if (s.data) panel.appendChild(dataRow(s));
 
     // Other parts of the page add their own settings here (bet/bet.js adds
     // the Polymarket US key), so they stay out of the way until opened.
@@ -391,7 +473,7 @@
   function showSport(s) { cfgSport = s; render(); }
 
   return {
-    init: init, showSport: showSport, addSection: addSection,
+    init: init, showSport: showSport, addSection: addSection, readFile: readFile,
     // for tests
     canRemember: canRemember, looksLikeToken: looksLikeToken, isFineGrained: isFineGrained,
     workflowPage: workflowPage, dispatchRequest: dispatchRequest, describeRun: describeRun, when: when

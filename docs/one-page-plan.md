@@ -49,16 +49,18 @@ Ryan's, made by him and kept only in his browser:
 
 - **Token:** a GitHub *fine-grained* personal access token, Repository access
   "Only select repositories: I-R0N/cbb_predictor", Permissions "Actions: Read
-  and write", nothing else, 90-day expiry. The page's "run from this page
-  instead" link walks through it and checks it with GitHub (warns if it can
-  also read code, or if it's a classic all-repos token).
+  and write" and, for the data viewer, "Contents: Read-only", nothing else,
+  90-day expiry. The page's "run from this page instead" link walks through it
+  and checks it with GitHub (warns if it's a classic all-repos token). One
+  token does both jobs because both would sit in the same browser storage, so
+  a second one would add typing and protect nothing.
 - **Kept:** in page memory for the visit. On GitHub Pages only, he can tick
   "Remember on this device" to keep it in that browser's localStorage. It is
   only ever sent to api.github.com. "Disconnect" removes it.
 - **What a leaked token could do:** start, cancel, re-run or delete runs and
   read run logs and artifacts in cbb_predictor, and turn its workflows on or
-  off. It can't read or change code, secrets or settings, or touch any other
-  repo. Runs can't be made to run new code; the worst case is wasted Actions
+  off, and read cbb_predictor's files, including its code and the model data.
+  It can't change code or settings, read secrets, or touch any other repo. Runs can't be made to run new code; the worst case is wasted Actions
   minutes, and the `cbb-pipeline` concurrency group stops a pile-up.
 - **Report frames run no scripts.** The reports are built from outside data
   (ESPN team names are not escaped in `report.py`) and share the page's
