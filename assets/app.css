@@ -141,6 +141,8 @@ input, select { font-size: 16px !important; } /* no zoom-in on iPhone */
 .ctl-run-status.busy { color: var(--live); } .ctl-run-status.dim, .ctl-dim { color: var(--text-3); }
 .ctl-note { margin: 8px 0 0; color: var(--live); font-size: 13px; }
 .ctl-later { margin: 12px 0 0; color: var(--text-3); font-size: 12px; }
+.ctl-pm { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); color: var(--text-2); font-size: 13px; }
+.ctl-pm-btns { display: flex; gap: 6px; flex-wrap: wrap; margin-left: auto; }
 @media (max-width: 600px) {
   #ctl button { width: 100%; min-width: 0; }
   .ctl-row { flex-direction: column; align-items: stretch; gap: 6px; }

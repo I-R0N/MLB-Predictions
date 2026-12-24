@@ -45,7 +45,10 @@ targets; two columns on wider screens.
 Betting is on while `live_betting` in `sports.json` is `true` (set to
 `false` to turn every Bet button off). Each team's button works only after a
 Polymarket US API key is typed in on that device: the first tap on a team
-opens key entry (or use Connect API key), then the bet sheet. A bet takes
+opens key entry, then the bet sheet. The key's own settings (Add API key,
+Change key, Forget key) live in Model controls, so they stay out of the way
+once a key is saved and are there whether or not games are listed. With no upcoming games, the Polymarket US bar shows a line
+saying so above the report. A bet takes
 two taps: the team shows the price, contracts and most it can cost; Place
 bet sends one fill-now-or-cancel limit order, after re-reading the price and
 stopping if it moved. The sheet can't be closed while the order is on its

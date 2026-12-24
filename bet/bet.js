@@ -391,7 +391,7 @@
       ["away", "home"].map(function (k) {
         return sides[k] ? outcomeHTML(v, sides[k], live) : '<span class="gc-out gc-out-none">No price</span>';
       }).join("") + '</div>';
-    var why = !v.liveBetting ? "Betting is off." : !v.hasKey ? "Connect your API key to bet." : "";
+    var why = !v.liveBetting ? "Betting is off." : !v.hasKey ? "Tap a team to add your API key." : "";
     h += '<p class="gc-fine">' + (live ? '<span class="gc-note">Live in-game prices; the pre-game edge no longer applies.</span> ' : "") +
       (why ? '<b>' + why + '</b> ' : "") + 'Pays $1 a contract if that team wins, before fees.</p>';
     return h + '</div>';
@@ -520,6 +520,27 @@
     return '<div class="gc-list" aria-busy="true" aria-label="Loading games">' + new Array((n || 4) + 1).join(one) + '</div>';
   }
 
+  // The Polymarket US bar when a sport has no upcoming games to show (no
+  // picks file, or every game started): with betting on it still shows, so
+  // the key can be connected or forgotten before games are listed.
+  // Returns {show, text}.
+  function noGamesBar(cfg, sport, hasKey) {
+    if (!cfg || !cfg.live_betting || !sport || !sport.polymarket_league) return {show: false, text: ""};
+    var name = sport.short || sport.name || "";
+    return {show: true, text: "No upcoming " + (name ? name + " " : "") + "games to bet on right now. " +
+      (hasKey ? "Your API key is saved, so Bet buttons appear when the next picks list games."
+              : "You can add your API key now in Model controls.")};
+  }
+
+  // The Polymarket US key row inside Model controls. Returns null when
+  // betting is off; otherwise the line to show and the buttons it offers.
+  function keyRow(cfg, hasKey, remembered) {
+    if (!cfg || !cfg.live_betting) return null;
+    if (!hasKey) return {line: "No Polymarket US API key on this device. Add it once and it's remembered here.", main: "Add API key", forget: false};
+    return {line: remembered ? "Polymarket US API key saved on this device." : "Polymarket US API key connected until this tab closes.",
+      main: "Change key", forget: true};
+  }
+
   function buildOrder(market, quote, quantity) {
     return {
       marketSlug: market.slug,
@@ -563,7 +584,7 @@
   var api = {esc: esc, norm: norm, teamScore: teamScore, matchPick: matchPick, sideQuote: sideQuote,
     sizeBet: sizeBet, estimate: estimate, projScores: projScores, cardHTML: cardHTML, whenET: whenET, hasStarted: hasStarted,
     edgePts: edgePts, sideRow: sideRow, priceRow: priceRow, sideEdge: sideEdge, bestEdge: bestEdge, edgeTone: edgeTone, fmtEdge: fmtEdge, sortItems: sortItems, summaryText: summaryText, staleHours: staleHours,
-    skeletonHTML: skeletonHTML, agentsHTML: agentsHTML, statsHTML: statsHTML, moreHTML: moreHTML, hasAgents: hasAgents, lean: lean, sampleGames: sampleGames, VALUE_PTS: VALUE_PTS, amountChoices: amountChoices, buildOrder: buildOrder, pkcs8FromSecret: pkcs8FromSecret, b64encode: b64encode,
+    skeletonHTML: skeletonHTML, agentsHTML: agentsHTML, statsHTML: statsHTML, moreHTML: moreHTML, hasAgents: hasAgents, lean: lean, sampleGames: sampleGames, VALUE_PTS: VALUE_PTS, amountChoices: amountChoices, noGamesBar: noGamesBar, keyRow: keyRow, buildOrder: buildOrder, pkcs8FromSecret: pkcs8FromSecret, b64encode: b64encode,
     signingMessage: signingMessage, isSharedHost: function (h) { return SHARED_HOSTS.indexOf(h) >= 0; },
     canRemember: function (h) { return REMEMBER_HOSTS.indexOf(String(h || "").toLowerCase()) >= 0; }};
   root.PMUSBet = api;
@@ -735,7 +756,7 @@
     setStamp("Prices " + new Date().toLocaleTimeString("en-US", {timeZone: TZ, hour: "numeric", minute: "2-digit", second: "2-digit"}) + " ET");
     if (first || manual) {
       setStatus(matched + " of " + v.games.length + " games priced · " +
-        (config.live_betting ? (keys ? "each bet takes two taps" : "connect your API key to bet") : "betting is off"));
+        (config.live_betting ? (keys ? "each bet takes two taps" : "tap a team to add your API key") : "betting is off"));
     }
   }
 
@@ -750,6 +771,7 @@
   var seq = 0;
   async function renderCards(sport, host) {
     stopCards();
+    noGamesSport = null;
     var token = ++seq;
     if (!sport || !sport.polymarket_league) { bar.hidden = true; return false; }
     var skel = el("div", "gc-wrap");
@@ -757,15 +779,16 @@
     host.appendChild(skel);
     var picks;
     var sample = sport.id === "cbb" && /(?:^|[?&])sample=agents(?:&|$)/.test(location.search);
-    try { picks = await getJSON(sample ? "picks/sample/cbb-agents.json" : "picks/" + sport.id + ".json"); } catch (e) { skel.remove(); bar.hidden = true; return false; }
+    try { picks = await getJSON(sample ? "picks/sample/cbb-agents.json" : "picks/" + sport.id + ".json"); } catch (e) { skel.remove(); if (token === seq) showNoGames(sport); return false; }
     if (token !== seq) { skel.remove(); return true; }   // another sport was opened meanwhile
     if (sample) picks = {generated_at: new Date().toISOString(), games: sampleGames(picks)};
     var games = (picks.games || []).filter(function (g) {
       return !g.start_time || Date.parse(g.start_time) > Date.now() - 3 * 3600e3;
     }).sort(function (a, b) { return Date.parse(a.start_time || 0) - Date.parse(b.start_time || 0); });
     skel.remove();
-    if (!games.length) { bar.hidden = true; return false; }
+    if (!games.length) { showNoGames(sport); return false; }
     bar.hidden = false;
+    document.getElementById("pm-reload").hidden = false;
 
     var p = prefs();
     var wrap = el("div", "gc-wrap");
@@ -850,6 +873,19 @@
     loadPrices();
     view.timer = setInterval(function () { if (!document.hidden && !(sheet && sheet.open)) loadPrices(); }, REFRESH_MS);
     return true;
+  }
+
+  // No cards to draw: keep the bar (key buttons and a short line) while
+  // betting is on, so the key can be connected from the report view too.
+  var noGamesSport = null;
+  function showNoGames(sport) {
+    noGamesSport = sport;
+    var st = noGamesBar(config, sport, !!keys);
+    bar.hidden = !st.show;
+    // Refresh only reloads prices for listed games, so it has nothing to do here.
+    document.getElementById("pm-reload").hidden = true;
+    setStamp("");
+    setStatus(st.text);
   }
 
   function stopCards() {
@@ -1014,12 +1050,45 @@
     out.textContent = "Connection check: " + res.join("; ") + ".";
   }
 
+  // Key settings live in Model controls: added once, then out of the way.
+  var keyBox = null;
+  function keySection(panel, sport) {
+    keyBox = null;
+    if (!sport || !sport.polymarket_league || !config.live_betting) return;
+    keyBox = document.createElement("div");
+    keyBox.className = "ctl-pm";
+    panel.appendChild(keyBox);
+    paintKeyRow();
+  }
+  function paintKeyRow() {
+    if (!keyBox || !keyBox.isConnected) return;
+    var k = keyRow(config, !!keys, remembered);
+    keyBox.innerHTML = "";
+    if (!k) return;
+    var line = document.createElement("span");
+    line.className = "ctl-pm-line";
+    line.textContent = k.line;
+    var btns = document.createElement("span");
+    btns.className = "ctl-pm-btns";
+    var main = document.createElement("button");
+    main.type = "button"; main.textContent = k.main;
+    main.addEventListener("click", function () { openKeys(); });
+    btns.appendChild(main);
+    if (k.forget) {
+      var f = document.createElement("button");
+      f.type = "button"; f.textContent = "Forget key";
+      f.addEventListener("click", forgetKey);
+      btns.appendChild(f);
+    }
+    keyBox.appendChild(line);
+    keyBox.appendChild(btns);
+  }
+
   var bar;
   function refreshAll() {
-    document.getElementById("pm-connect").textContent = keys ? (remembered ? "API key remembered" : "API key connected") : "Connect API key";
-    // Forget key shows whenever a key is held, even with betting off.
-    document.getElementById("pm-forget").hidden = !keys;
+    paintKeyRow();
     if (view) view.games.forEach(function (_, i) { paint(i); });
+    else if (noGamesSport) showNoGames(noGamesSport);
   }
 
   root.PMUSBet.init = function (cfg, barEl) {
@@ -1028,16 +1097,17 @@
     bar.innerHTML =
       '<span class="pm-src"><span class="pm-logo" aria-hidden="true"></span>Polymarket US <span class="pm-stamp"></span></span>' +
       '<span class="pm-status" role="status" aria-live="polite"></span>' +
-      '<span class="pm-btns"><button id="pm-reload" type="button" aria-label="Refresh prices">Refresh</button> <button id="pm-connect" type="button"></button> <button id="pm-forget" type="button" hidden>Forget key</button></span>' +
-      '<dialog class="pm-dialog"></dialog>';
+      '<span class="pm-btns"><button id="pm-reload" type="button" aria-label="Refresh prices">Refresh</button></span>';
     status = bar.querySelector(".pm-status");
     stamp = bar.querySelector(".pm-stamp");
-    sheet = bar.querySelector("dialog");
+    // The key and bet sheets sit outside the bar, so they open even while
+    // the bar is hidden (no games listed, key opened from Model controls).
+    sheet = document.createElement("dialog");
+    sheet.className = "pm-dialog";
+    document.body.appendChild(sheet);
     loadKeys();
-    document.getElementById("pm-connect").addEventListener("click", function () { openKeys(); });
-    document.getElementById("pm-forget").addEventListener("click", forgetKey);
+    if (root.PredControls && root.PredControls.addSection) root.PredControls.addSection(keySection);
     document.getElementById("pm-reload").addEventListener("click", function () { setStatus("Refreshing prices…"); loadPrices(true); });
-    if (!config.live_betting) document.getElementById("pm-connect").hidden = true;
     refreshAll();
     // index.html?pmprobe=1 checks, with no key, whether this browser may call
     // the order API from this page (a cross-origin check). Sends no order.

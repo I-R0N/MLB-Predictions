@@ -375,16 +375,23 @@
     });
     panel.appendChild(list);
 
+    // Other parts of the page add their own settings here (bet/bet.js adds
+    // the Polymarket US key), so they stay out of the way until opened.
+    sections.forEach(function (fn) { try { fn(panel, s); } catch (e) { /* a section's fault stays its own */ } });
+
     if (c.later && c.later.length) {
       panel.appendChild(el("p", {class: "ctl-later"}, "Coming to this panel: " + c.later.join(" · ")));
     }
   }
 
+  var sections = [];
+  function addSection(fn) { sections.push(fn); if (cfgSport) render(); }
+
   function init(el_) { panel = el_; }
   function showSport(s) { cfgSport = s; render(); }
 
   return {
-    init: init, showSport: showSport,
+    init: init, showSport: showSport, addSection: addSection,
     // for tests
     canRemember: canRemember, looksLikeToken: looksLikeToken, isFineGrained: isFineGrained,
     workflowPage: workflowPage, dispatchRequest: dispatchRequest, describeRun: describeRun, when: when

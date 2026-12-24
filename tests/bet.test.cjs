@@ -171,5 +171,34 @@ test("card escapes team names", () => {
 test("with betting on but no key yet, both teams stay tappable so the tap can ask for the key", () => {
   const h = B.cardHTML({g: G, r: both(), amount: 2, liveBetting: true, hasKey: false, now: 0});
   assert.doesNotMatch(h, /gc-out[^"]*" data-side="(home|away)" disabled/);
-  assert.match(h, /Connect your API key to bet\./);
+  assert.match(h, /Tap a team to add your API key\./);
+});
+
+test("with no upcoming games the key bar still shows while betting is on", () => {
+  const cbb = {id: "cbb", short: "CBB", polymarket_league: "cbb"};
+  const off = B.noGamesBar({live_betting: false}, cbb, false);
+  assert.equal(off.show, false);
+  const noKey = B.noGamesBar({live_betting: true}, cbb, false);
+  assert.equal(noKey.show, true);
+  assert.match(noKey.text, /^No upcoming CBB games to bet on right now\. You can add your API key now in Model controls/);
+  const withKey = B.noGamesBar({live_betting: true}, cbb, true);
+  assert.match(withKey.text, /Your API key is saved/);
+  assert.equal(B.noGamesBar({live_betting: true}, {id: "x"}, false).show, false, "no league, no bar");
+});
+
+test("the key lives in Model controls: add it once, then change or forget it there", () => {
+  assert.equal(B.keyRow({live_betting: false}, false, false), null, "nothing while betting is off");
+  const none = B.keyRow({live_betting: true}, false, false);
+  assert.equal(none.main, "Add API key");
+  assert.equal(none.forget, false);
+  const saved = B.keyRow({live_betting: true}, true, true);
+  assert.equal(saved.main, "Change key");
+  assert.equal(saved.forget, true);
+  assert.match(saved.line, /saved on this device/);
+  assert.match(B.keyRow({live_betting: true}, true, false).line, /until this tab closes/);
+});
+
+test("the no-games line points to Model controls for the key", () => {
+  const t = B.noGamesBar({live_betting: true}, {id: "cbb", short: "CBB", polymarket_league: "cbb"}, false).text;
+  assert.match(t, /add your API key now in Model controls/);
 });
