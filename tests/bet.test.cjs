@@ -173,3 +173,15 @@ test("with betting on but no key yet, both teams stay tappable so the tap can as
   assert.doesNotMatch(h, /gc-out[^"]*" data-side="(home|away)" disabled/);
   assert.match(h, /Connect your API key to bet\./);
 });
+
+test("with no upcoming games the key bar still shows while betting is on", () => {
+  const cbb = {id: "cbb", short: "CBB", polymarket_league: "cbb"};
+  const off = B.noGamesBar({live_betting: false}, cbb, false);
+  assert.equal(off.show, false);
+  const noKey = B.noGamesBar({live_betting: true}, cbb, false);
+  assert.equal(noKey.show, true);
+  assert.match(noKey.text, /^No upcoming CBB games to bet on right now\. You can connect your API key now/);
+  const withKey = B.noGamesBar({live_betting: true}, cbb, true);
+  assert.match(withKey.text, /Your API key is connected/);
+  assert.equal(B.noGamesBar({live_betting: true}, {id: "x"}, false).show, false, "no league, no bar");
+});

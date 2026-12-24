@@ -520,6 +520,18 @@
     return '<div class="gc-list" aria-busy="true" aria-label="Loading games">' + new Array((n || 4) + 1).join(one) + '</div>';
   }
 
+  // The Polymarket US bar when a sport has no upcoming games to show (no
+  // picks file, or every game started): with betting on it still shows, so
+  // the key can be connected or forgotten before games are listed.
+  // Returns {show, text}.
+  function noGamesBar(cfg, sport, hasKey) {
+    if (!cfg || !cfg.live_betting || !sport || !sport.polymarket_league) return {show: false, text: ""};
+    var name = sport.short || sport.name || "";
+    return {show: true, text: "No upcoming " + (name ? name + " " : "") + "games to bet on right now. " +
+      (hasKey ? "Your API key is connected, so Bet buttons appear when the next picks list games."
+              : "You can connect your API key now, and Bet buttons appear when the next picks list games.")};
+  }
+
   function buildOrder(market, quote, quantity) {
     return {
       marketSlug: market.slug,
@@ -563,7 +575,7 @@
   var api = {esc: esc, norm: norm, teamScore: teamScore, matchPick: matchPick, sideQuote: sideQuote,
     sizeBet: sizeBet, estimate: estimate, projScores: projScores, cardHTML: cardHTML, whenET: whenET, hasStarted: hasStarted,
     edgePts: edgePts, sideRow: sideRow, priceRow: priceRow, sideEdge: sideEdge, bestEdge: bestEdge, edgeTone: edgeTone, fmtEdge: fmtEdge, sortItems: sortItems, summaryText: summaryText, staleHours: staleHours,
-    skeletonHTML: skeletonHTML, agentsHTML: agentsHTML, statsHTML: statsHTML, moreHTML: moreHTML, hasAgents: hasAgents, lean: lean, sampleGames: sampleGames, VALUE_PTS: VALUE_PTS, amountChoices: amountChoices, buildOrder: buildOrder, pkcs8FromSecret: pkcs8FromSecret, b64encode: b64encode,
+    skeletonHTML: skeletonHTML, agentsHTML: agentsHTML, statsHTML: statsHTML, moreHTML: moreHTML, hasAgents: hasAgents, lean: lean, sampleGames: sampleGames, VALUE_PTS: VALUE_PTS, amountChoices: amountChoices, noGamesBar: noGamesBar, buildOrder: buildOrder, pkcs8FromSecret: pkcs8FromSecret, b64encode: b64encode,
     signingMessage: signingMessage, isSharedHost: function (h) { return SHARED_HOSTS.indexOf(h) >= 0; },
     canRemember: function (h) { return REMEMBER_HOSTS.indexOf(String(h || "").toLowerCase()) >= 0; }};
   root.PMUSBet = api;
@@ -750,6 +762,7 @@
   var seq = 0;
   async function renderCards(sport, host) {
     stopCards();
+    noGamesSport = null;
     var token = ++seq;
     if (!sport || !sport.polymarket_league) { bar.hidden = true; return false; }
     var skel = el("div", "gc-wrap");
@@ -757,14 +770,14 @@
     host.appendChild(skel);
     var picks;
     var sample = sport.id === "cbb" && /(?:^|[?&])sample=agents(?:&|$)/.test(location.search);
-    try { picks = await getJSON(sample ? "picks/sample/cbb-agents.json" : "picks/" + sport.id + ".json"); } catch (e) { skel.remove(); bar.hidden = true; return false; }
+    try { picks = await getJSON(sample ? "picks/sample/cbb-agents.json" : "picks/" + sport.id + ".json"); } catch (e) { skel.remove(); if (token === seq) showNoGames(sport); return false; }
     if (token !== seq) { skel.remove(); return true; }   // another sport was opened meanwhile
     if (sample) picks = {generated_at: new Date().toISOString(), games: sampleGames(picks)};
     var games = (picks.games || []).filter(function (g) {
       return !g.start_time || Date.parse(g.start_time) > Date.now() - 3 * 3600e3;
     }).sort(function (a, b) { return Date.parse(a.start_time || 0) - Date.parse(b.start_time || 0); });
     skel.remove();
-    if (!games.length) { bar.hidden = true; return false; }
+    if (!games.length) { showNoGames(sport); return false; }
     bar.hidden = false;
 
     var p = prefs();
@@ -850,6 +863,17 @@
     loadPrices();
     view.timer = setInterval(function () { if (!document.hidden && !(sheet && sheet.open)) loadPrices(); }, REFRESH_MS);
     return true;
+  }
+
+  // No cards to draw: keep the bar (key buttons and a short line) while
+  // betting is on, so the key can be connected from the report view too.
+  var noGamesSport = null;
+  function showNoGames(sport) {
+    noGamesSport = sport;
+    var st = noGamesBar(config, sport, !!keys);
+    bar.hidden = !st.show;
+    setStamp("");
+    setStatus(st.text);
   }
 
   function stopCards() {
@@ -1020,6 +1044,7 @@
     // Forget key shows whenever a key is held, even with betting off.
     document.getElementById("pm-forget").hidden = !keys;
     if (view) view.games.forEach(function (_, i) { paint(i); });
+    else if (noGamesSport) showNoGames(noGamesSport);
   }
 
   root.PMUSBet.init = function (cfg, barEl) {
