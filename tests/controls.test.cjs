@@ -50,3 +50,59 @@ test('sports.json: only CBB has buttons, and they match its workflows', () => {
   assert.deepEqual(withButtons[0].controls.workflows.map(w => w.file), ['cbb-predict.yml', 'cbb-retrain.yml']);
   for (const s of sports.sports.filter(s => s.id !== 'cbb')) assert.notEqual(s.status, 'active');
 });
+
+// ── Reading the private model data (data.html) ──
+const SRC = {repo: 'I-R0N/cbb_predictor', ref: 'data-store', path: 'data/cbb'};
+const PAT = 'github_pat_' + 'A'.repeat(40);
+function withGitHub(answers, token, fn) {
+  const calls = [], store = token ? {predictions_gh_actions_token: token} : {};
+  const old = {fetch: global.fetch, localStorage: global.localStorage};
+  Object.defineProperty(global, 'localStorage', {configurable: true, writable: true, value: {
+    getItem: (k) => (k in store ? store[k] : null), setItem: (k, v) => { store[k] = v; }, removeItem: (k) => { delete store[k]; }}});
+  global.fetch = (url, opts) => {
+    calls.push({url, opts});
+    const a = answers[calls.length - 1];
+    return Promise.resolve({ok: a.status === 200, status: a.status, headers: new Map(Object.entries(a.headers || {})), json: () => Promise.resolve(a.body)});
+  };
+  // A fresh copy each time: the module keeps the token in memory.
+  delete require.cache[require.resolve('../controls/controls.js')];
+  const mod = require('../controls/controls.js');
+  return Promise.resolve(fn(mod, calls, store)).finally(() => {
+    global.fetch = old.fetch;
+    Object.defineProperty(global, 'localStorage', {configurable: true, writable: true, value: old.localStorage});
+  });
+}
+
+test('model data: read from the private branch, key sent only to api.github.com', () =>
+  withGitHub([{status: 200, body: {schema: 'inputs.v1'}}], PAT, async (m, calls) => {
+    assert.deepEqual(await m.readFile(SRC, 'games/2026-12-27.json'), {schema: 'inputs.v1'});
+    assert.equal(calls[0].url, 'https://api.github.com/repos/I-R0N/cbb_predictor/contents/data/cbb/games/2026-12-27.json?ref=data-store');
+    assert.equal(calls[0].opts.headers.Authorization, 'Bearer ' + PAT);
+    assert.equal(calls[0].opts.headers.Accept, 'application/vnd.github.raw+json');
+    assert.equal(calls[0].opts.method, 'GET');
+  }));
+
+test('model data: without a key nothing is requested', () =>
+  withGitHub([], null, async (m, calls) => {
+    await assert.rejects(m.readFile(SRC, 'index.json'), /^Error: no-key$/);
+    assert.equal(calls.length, 0);
+  }));
+
+test('model data: a key without Contents access, by either answer GitHub gives', async () => {
+  await withGitHub([{status: 403}], PAT, (m) => assert.rejects(m.readFile(SRC, 'index.json'), /no-access/));
+  await withGitHub([{status: 404}, {status: 404}], PAT, (m) => assert.rejects(m.readFile(SRC, 'index.json'), /no-access/));
+});
+
+test('model data: a file that is not there yet is null, not an error', () =>
+  withGitHub([{status: 404}, {status: 200, body: {}}], PAT, async (m) => assert.equal(await m.readFile(SRC, 'index.json'), null)));
+
+test('model data: an expired key is forgotten; a rate limit is not', async () => {
+  await withGitHub([{status: 401}], PAT, async (m, calls, store) => {
+    await assert.rejects(m.readFile(SRC, 'index.json'), /bad-key/);
+    assert.deepEqual(store, {});
+  });
+  await withGitHub([{status: 403, headers: {'x-ratelimit-remaining': '0'}}], PAT, async (m, calls, store) => {
+    await assert.rejects(m.readFile(SRC, 'index.json'), /busy/);
+    assert.equal(store.predictions_gh_actions_token, PAT);
+  });
+});

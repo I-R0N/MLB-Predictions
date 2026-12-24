@@ -19,7 +19,7 @@
      below (tests/page.test.cjs checks they all match). GitHub Pages lets
      browsers keep files for 10 minutes, so without it a phone can get the
      new page with an old script. -->
-<link rel="stylesheet" href="assets/app.css?v=2026-12-24.3">
+<link rel="stylesheet" href="assets/app.css?v=2026-12-24.5">
 </head>
 <body>
 <a class="skip" href="#main">Skip to games</a>
@@ -27,6 +27,7 @@
   <div class="wrap">
     <div class="top-row">
       <h1 class="brand"><img class="brand-mark" src="assets/icon.svg" alt="" width="26" height="26">Predictions</h1>
+      <a class="top-link" id="data-link" href="data.html" hidden>Model data</a>
     </div>
     <nav class="tabs" id="tabs" aria-label="Sports"></nav>
   </div>
@@ -51,8 +52,8 @@
   </main>
 </div>
 
-<script src="controls/controls.js?v=2026-12-24.3"></script>
-<script src="bet/bet.js?v=2026-12-24.3"></script>
+<script src="controls/controls.js?v=2026-12-24.5"></script>
+<script src="bet/bet.js?v=2026-12-24.5"></script>
 <script>
 // One page for every sport. The list of sports, their order and whether
 // each is running come from sports.json beside this file. A sport with a
@@ -69,6 +70,7 @@
   var drawer = document.getElementById("ctl-drawer");
   var ctl = document.getElementById("ctl");
   var ctlSub = document.getElementById("ctl-sub");
+  var dataLink = document.getElementById("data-link");
   var sports = [];
   var current = null;
   var PREFS_KEY = "pred-ui-v1";   // sort, filter, drawer open; nothing private
@@ -79,7 +81,7 @@
   // The drawer follows the controls panel: shown when the panel has
   // something, closed by default, and its one line says when the report
   // last changed.
-  drawer.open = !!prefs().ctlOpen;
+  drawer.open = !!prefs().ctlOpen || /[?&]controls=1/.test(location.search);  // data.html sends people here for a key
   drawer.addEventListener("toggle", function () { savePrefs({ctlOpen: drawer.open}); });
   function syncDrawer() {
     drawer.hidden = ctl.hidden;
@@ -108,6 +110,9 @@
     });
     document.title = (s.short || s.name) + " predictions";
     main.innerHTML = "";
+    // The numbers behind the predictions (data.html), for a sport that has them.
+    dataLink.hidden = !s.data;
+    dataLink.href = "data.html#" + s.id;
     if (window.PredControls) PredControls.showSport(s);
     syncDrawer();
 

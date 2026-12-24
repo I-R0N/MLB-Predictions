@@ -88,6 +88,7 @@ input, select { font-size: 16px !important; } /* no zoom-in on iPhone */
 .brand { display: flex; align-items: center; gap: 9px; margin: 0; font-size: 17px; font-weight: 700; letter-spacing: -.01em; }
 .brand-mark { width: 26px; height: 26px; border-radius: 8px; flex: none; }
 .brand small { font-weight: 500; color: var(--text-3); font-size: 13px; }
+.top-link { display: inline-flex; align-items: center; min-height: var(--tap); margin-left: auto; font-size: 14px; font-weight: 600; text-decoration: none; }
 .tabs { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; padding: 0 0 10px; margin: 0 -2px; }
 .tabs::-webkit-scrollbar { display: none; }
 .tabs a {
@@ -140,6 +141,8 @@ input, select { font-size: 16px !important; } /* no zoom-in on iPhone */
 .ctl-run-status.good { color: var(--pos); } .ctl-run-status.bad { color: var(--bad); }
 .ctl-run-status.busy { color: var(--live); } .ctl-run-status.dim, .ctl-dim { color: var(--text-3); }
 .ctl-note { margin: 8px 0 0; color: var(--live); font-size: 13px; }
+.ctl-data { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); color: var(--text-2); font-size: 13px; }
+.ctl-data p { margin: 0; } .ctl-data ol { margin: 8px 0 10px; padding-left: 20px; } .ctl-data li { margin: 4px 0; }
 .ctl-later { margin: 12px 0 0; color: var(--text-3); font-size: 12px; }
 .ctl-pm { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); color: var(--text-2); font-size: 13px; }
 .ctl-pm-btns { display: flex; gap: 6px; flex-wrap: wrap; margin-left: auto; }

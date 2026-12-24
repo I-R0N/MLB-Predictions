@@ -1,11 +1,12 @@
 {
-  "_comment": "Tabs on index.html, in this order. status: active, paused (until next season) or off. page: the report published beside index.html. controls: the GitHub workflows the page's buttons start for that sport (controls/controls.js); a sport that isn't active shows no buttons. polymarket_league: the Polymarket US league whose prices show beside that sport's picks (picks/<id>.json, bet/bet.js).",
+  "_comment": "Tabs on index.html, in this order. status: active, paused (until next season) or off. page: the report published beside index.html. controls: the GitHub workflows the page's buttons start for that sport (controls/controls.js); a sport that isn't active shows no buttons. polymarket_league: the Polymarket US league whose prices show beside that sport's picks (picks/<id>.json, bet/bet.js). data: the private repo, branch and folder that the data viewer (data.html) reads with the key saved in Model controls.",
   "_betting": "live_betting true shows working Bet buttons: each bet takes two taps on the device and a Polymarket US API key typed in there. bet_amount_usd is the amount the bet sheet starts with; bet_amount_options are the quick picks beside it, and the sheet also takes a custom amount.",
   "live_betting": true,
   "bet_amount_usd": 2,
   "bet_amount_options": [4, 8],
   "sports": [
-    {"id": "cbb", "name": "College basketball", "short": "CBB", "page": "cbb.html", "status": "active", "polymarket_league": "cbb",
+    {"id": "cbb", "name": "College basketball", "short": "CBB", "page": "cbb.html", "status": "active", "polymarket_league": "cbb", 
+     "data": {"repo": "I-R0N/cbb_predictor", "ref": "data-store", "path": "data/cbb"},
      "controls": {
        "repo": "I-R0N/cbb_predictor",
        "workflows": [

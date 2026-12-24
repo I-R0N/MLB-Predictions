@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Model data</title>
+<meta name="description" content="The numbers behind each prediction: what the model was given for every team and game.">
+<meta name="theme-color" content="#0b0f14" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f3f5f8" media="(prefers-color-scheme: light)">
+<meta name="color-scheme" content="dark light">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<!-- One ?v= value for every css and js file here and in index.html; bump them
+     together (tests/data.test.cjs checks). -->
+<link rel="stylesheet" href="assets/app.css?v=2026-12-24.5">
+<link rel="stylesheet" href="assets/data.css?v=2026-12-24.5">
+</head>
+<body>
+<a class="skip" href="#main">Skip to data</a>
+<header class="top">
+  <div class="wrap">
+    <div class="top-row">
+      <a class="dv-back" id="back" href="index.html" aria-label="Back to predictions"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M15 5l-7 7 7 7"/></svg></a>
+      <h1 class="brand" id="title">Model data</h1>
+    </div>
+    <nav class="tabs" id="tabs" aria-label="Data"></nav>
+  </div>
+</header>
+<div class="wrap">
+  <p class="dv-fresh" id="fresh" role="status"></p>
+  <main id="main" tabindex="-1"><p class="gc-empty">Loading the data…</p></main>
+</div>
+<script src="controls/controls.js?v=2026-12-24.5"></script>
+<script src="assets/data.js?v=2026-12-24.5"></script>
+</body>
+</html>
