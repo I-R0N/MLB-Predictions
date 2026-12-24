@@ -42,12 +42,16 @@ page is open. The full report stays one tap away at the bottom. The layout
 is built for phones first: one column, the whole page scrolls, large tap
 targets; two columns on wider screens.
 
-Betting is off until `live_betting` in `sports.json` is `true`. Then each
-pick gets a Bet button, which works only after a Polymarket US API key is
-typed in on that device (Connect API key). A bet takes two taps: Bet shows
-the team, price, contracts and most it can cost; Place bet sends one
-fill-now-or-cancel limit order, after re-reading the price and stopping if
-it moved. Nothing is placed automatically, and orders are never retried.
+Betting is on while `live_betting` in `sports.json` is `true` (set to
+`false` to turn every Bet button off). Each team's button works only after a
+Polymarket US API key is typed in on that device: the first tap on a team
+opens key entry (or use Connect API key), then the bet sheet. A bet takes
+two taps: the team shows the price, contracts and most it can cost; Place
+bet sends one fill-now-or-cancel limit order, after re-reading the price and
+stopping if it moved. The sheet can't be closed while the order is on its
+way. Nothing is placed automatically, and orders are never retried: Place
+bet comes back only after a clear refusal (a 4xx answer), never after a
+server error or a lost reply, which may still have made an order.
 
 The bet sheet starts at `bet_amount_usd` ($2) with quick picks from
 `bet_amount_options` ($4, $8) and a Custom amount.

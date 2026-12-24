@@ -167,3 +167,9 @@ test("card escapes team names", () => {
   const h = B.cardHTML({g, r: null, amount: 2, now: 0});
   assert.doesNotMatch(h, /<img/);
 });
+
+test("with betting on but no key yet, both teams stay tappable so the tap can ask for the key", () => {
+  const h = B.cardHTML({g: G, r: both(), amount: 2, liveBetting: true, hasKey: false, now: 0});
+  assert.doesNotMatch(h, /gc-out[^"]*" data-side="(home|away)" disabled/);
+  assert.match(h, /Connect your API key to bet\./);
+});

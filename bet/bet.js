@@ -337,7 +337,9 @@
     var est = cost == null ? null : estimate(v.amount, cost, rs.m.market);
     var pts = live ? null : sideEdge(rs);
     var tone = edgeTone(pts);
-    var can = v.liveBetting && v.hasKey && est && rs.q.tradable;
+    // With betting on, a tradable side stays tappable before a key is
+    // connected: the tap opens key entry first (paint()).
+    var can = v.liveBetting && est && rs.q.tradable;
     var pay = est ? fmtAmt(v.amount) + ' pays <b>' + fmtMoney(est.payout) + '</b>' :
       cost == null ? "No sellers" : fmtAmt(v.amount) + " buys less than 1";
     var label = "Bet " + fmtAmt(v.amount) + " on " + t.name +
@@ -666,7 +668,10 @@
     card.setAttribute("aria-label", g.away.name + " at " + g.home.name);
     main.querySelectorAll(".gc-out[data-side]").forEach(function (b) {
       var rs = r && r.sides ? r.sides[b.dataset.side] : null;
-      if (rs && !b.disabled) b.addEventListener("click", function () { openConfirm(rs, b); });
+      if (rs && !b.disabled) b.addEventListener("click", function () {
+        if (keys) openConfirm(rs, b);
+        else openKeys(function () { openConfirm(rs, b); });
+      });
     });
   }
 
@@ -872,6 +877,12 @@
       '<div class="pm-actions"><button value="cancel">Cancel</button> <button value="go" class="pm-go">Place bet</button></div>' +
       '<p class="pm-result" role="status"></p></form>';
     var form = sheet.querySelector("form"), sum = sheet.querySelector(".pm-sum"), go = sheet.querySelector(".pm-go"), out = sheet.querySelector(".pm-result");
+    var stop = sheet.querySelector('button[value="cancel"]');
+    // While an order is on its way the sheet can't be closed, so its answer
+    // is always seen before another bet can be started.
+    var busy = false;
+    function setBusy(b) { busy = b; stop.disabled = b; }
+    sheet.oncancel = function (ev) { if (busy) ev.preventDefault(); };
     function refresh() {
       var s = sizeBet(Number(form.amt.value), r.q.cost, r.m.market);
       go.disabled = !s;
@@ -899,8 +910,9 @@
     go.addEventListener("click", async function (e) {
       e.preventDefault();
       var s = refresh();
-      if (!s) return;
+      if (!s || busy) return;
       go.disabled = true;
+      setBusy(true);
       out.textContent = "Checking the price…";
       try {
         // Re-read the price; stop if it moved against the summary shown.
@@ -909,6 +921,7 @@
         var q = sideQuote(r.m.market, (side === "home" ? r.m.home : r.m.away).id, bbo);
         if (!q || q.cost == null || q.cost > r.q.cost + 1e-9) {
           out.textContent = "The price moved to " + cents(q && q.cost) + ". Nothing was sent. Close this and tap Bet again to see the new price.";
+          setBusy(false);
           return;
         }
         out.textContent = "Sending…";
@@ -917,14 +930,23 @@
         var res = await authed("POST", "/v1/orders", order, idem);
         var body = await res.json().catch(function () { return {}; });
         if (!res.ok) {
-          out.textContent = "Polymarket US refused the order (" + res.status + "): " + (body.message || body.error || "no reason given") + ".";
-          go.disabled = false;
+          setBusy(false);
+          if (res.status >= 400 && res.status < 500 && res.status !== 408 && res.status !== 409) {
+            // A clear refusal: no order was made, so trying again is safe.
+            out.textContent = "Polymarket US refused the order (" + res.status + "): " + (body.message || body.error || "no reason given") + ". Nothing was bought.";
+            go.disabled = false;
+          } else {
+            // A server error or timeout may still have made an order: no retry here.
+            out.textContent = "Polymarket US answered " + res.status + ", so the order may or may not exist. Check the Polymarket US app before betting again.";
+          }
           return;
         }
+        setBusy(false);
         btn.disabled = true; btn.textContent = "Sent";
         out.textContent = "Order sent (id " + (body.id || "?") + "). Check the Polymarket US app for whether it filled.";
       } catch (err) {
         // Never retry a POST automatically: a lost reply may still be an order.
+        setBusy(false);
         out.textContent = "Couldn't confirm the order (" + err.message + "). Check the Polymarket US app before trying again.";
       }
     });
@@ -938,7 +960,8 @@
     refreshAll();
   }
 
-  function openKeys() {
+  // then: what to open once the key works (the bet sheet for a tapped team).
+  function openKeys(then) {
     var canKeep = api.canRemember(location.hostname);
     sheet.innerHTML =
       '<form method="dialog" class="pm-sheet">' +
@@ -968,6 +991,7 @@
         if (form.keep.checked && canKeep) { localStorage.setItem(STORE_KEY, JSON.stringify(keys)); remembered = true; }
         else { try { localStorage.removeItem(STORE_KEY); } catch (x) {} remembered = false; }
         sheet.close(); refreshAll();
+        if (typeof then === "function") then();
       } catch (x) {
         keys = null; cryptoKey = null;
         out.textContent = "The key didn't work: " + x.message + ".";
@@ -1010,7 +1034,7 @@
     stamp = bar.querySelector(".pm-stamp");
     sheet = bar.querySelector("dialog");
     loadKeys();
-    document.getElementById("pm-connect").addEventListener("click", openKeys);
+    document.getElementById("pm-connect").addEventListener("click", function () { openKeys(); });
     document.getElementById("pm-forget").addEventListener("click", forgetKey);
     document.getElementById("pm-reload").addEventListener("click", function () { setStatus("Refreshing prices…"); loadPrices(true); });
     if (!config.live_betting) document.getElementById("pm-connect").hidden = true;
