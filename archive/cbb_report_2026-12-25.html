@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CBB Predictions — December 25, 2026 at 7:12 PM UTC</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+       background: #0f172a; color: #e2e8f0; min-height: 100vh; }
+
+/* ── Header ── */
+.header { background: linear-gradient(135deg, #1e3a8a, #1e40af);
+          padding: 1.5rem 2rem; border-bottom: 3px solid #3b82f6; }
+.header h1 { font-size: 1.8rem; font-weight: 800; color: #fff; }
+.header h1 span { color: #93c5fd; }
+.header .subtitle { color: #bfdbfe; margin-top: 0.3rem; font-size: 0.85rem; }
+.sportnav { display: flex; gap: 6px; margin-top: 0.7rem; flex-wrap: wrap; }
+.sportnav a { border: 1px solid rgba(191,219,254,0.5); border-radius: 20px;
+  padding: 3px 14px; font-size: 0.75rem; color: #bfdbfe; text-decoration: none; }
+.sportnav a.on { border-color: #fff; color: #fff; background: rgba(255,255,255,0.15); }
+.model-bar { background: #1e293b; border-bottom: 1px solid #334155;
+             padding: 0.5rem 1.5rem; display: flex; gap: 2rem;
+             justify-content: center; flex-wrap: wrap;
+             font-size: 0.78rem; color: #94a3b8; }
+.model-bar strong { color: #60a5fa; }
+
+/* ── Layout ── */
+.container { max-width: 1000px; margin: 1.5rem auto; padding: 0 1rem; }
+.section-title { font-size: 1rem; font-weight: 700; color: #94a3b8;
+                 text-transform: uppercase; letter-spacing: .08em;
+                 margin: 1.5rem 0 0.75rem; border-bottom: 1px solid #334155;
+                 padding-bottom: 0.4rem; }
+.games-count { color: #64748b; font-size: 0.8rem; text-align: right; margin-bottom: 0.75rem; }
+
+/* ── Game cards ── */
+.game-card { background: #1e293b; border: 1px solid #334155; border-radius: 10px;
+             margin-bottom: 1rem; overflow: hidden; transition: border-color .2s; }
+.game-card:hover { border-color: #3b82f6; }
+.game-header { background: #0f172a; padding: 0.7rem 1.2rem;
+               border-bottom: 1px solid #334155;
+               display: flex; justify-content: space-between;
+               align-items: center; flex-wrap: wrap; gap: 0.4rem; }
+.game-time { color: #64748b; font-size: 0.75rem; display: flex; gap: 0.5rem; align-items: center; }
+.matchup { font-weight: 700; font-size: 1rem; color: #f1f5f9; }
+.at { color: #64748b; font-weight: 400; margin: 0 0.25rem; }
+.badge { font-size: 0.6rem; padding: .15rem .45rem; border-radius: 999px;
+         font-weight: 600; letter-spacing: .05em; text-transform: uppercase; }
+.badge.neutral { background: #7c3aed22; color: #a78bfa; border: 1px solid #7c3aed44; }
+.badge.odds { background: #0f766e22; color: #2dd4bf; border: 1px solid #0f766e44; }
+
+.predictions-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 0; }
+@media(max-width:640px){ .predictions-grid { grid-template-columns: 1fr 1fr; } }
+
+.pred-section { padding: 0.8rem 1rem; border-right: 1px solid #334155; }
+.pred-section:last-child { border-right: none; }
+@media(max-width:640px){
+  .pred-section:first-child { grid-column: span 2; }
+}
+.pred-label { font-size: 0.6rem; font-weight: 700; color: #64748b;
+              text-transform: uppercase; letter-spacing: .08em; margin-bottom: 0.5rem; }
+.team-row { display: flex; align-items: center; gap: 0.4rem; margin-bottom: 0.35rem; }
+.team-name { font-size: 0.72rem; font-weight: 600; width: 72px;
+             flex-shrink: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.team-name.home { color: #60a5fa; }
+.team-name.away { color: #f87171; }
+.prob-bar-outer { flex: 1; background: #0f172a; border-radius: 3px; height: 20px; overflow: hidden; }
+.prob-bar-fill { height: 100%; border-radius: 3px; display: flex; align-items: center; min-width: 24px; }
+.prob-label { font-size: 0.68rem; font-weight: 700; color: #fff; padding: 0 5px; white-space: nowrap; }
+.compact { text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.pred-value { font-size: 1.05rem; font-weight: 800; color: #f1f5f9; margin-top: 0.15rem; }
+.pred-sub { font-size: 0.68rem; color: #64748b; margin-top: 0.15rem; }
+.pred-score { display: flex; flex-direction: column; gap: 0.25rem; margin-top: 0.15rem; }
+.team-abbr { font-size: 0.72rem; color: #94a3b8; font-weight: 600; width: 28px; display: inline-block; }
+.score-val { font-size: 1rem; font-weight: 800; color: #f1f5f9; }
+.error-card { opacity: 0.6; }
+.team-take { padding: 0.6rem 1.2rem 0.8rem; border-top: 1px solid #334155; }
+.team-summary { font-size: 0.8rem; color: #cbd5e1; margin-top: 0.25rem; line-height: 1.35; }
+.error-msg { padding: 0.7rem 1.2rem; font-size: 0.8rem; color: #f87171; }
+.no-games { text-align: center; padding: 3rem 2rem; color: #64748b; }
+
+/* ── Sportsbook comparison table ── */
+.odds-section { margin-top: 2rem; }
+.odds-table-wrap { overflow-x: auto; }
+table.odds-table { width: 100%; border-collapse: collapse; font-size: 0.82rem;
+                   background: #1e293b; border-radius: 10px; overflow: hidden; }
+table.odds-table th { background: #0f4c75; color: #7dd3fc; padding: 0.6rem 0.8rem;
+                      text-align: left; font-size: 0.68rem; text-transform: uppercase;
+                      letter-spacing: .07em; white-space: nowrap; }
+table.odds-table td { padding: 0.55rem 0.8rem; border-bottom: 1px solid #334155;
+                      vertical-align: middle; white-space: nowrap; }
+table.odds-table tr:last-child td { border-bottom: none; }
+table.odds-table tr:hover td { background: #0f172a33; }
+.moneyline { font-family: monospace; font-size: 0.78rem; color: #e2e8f0; }
+.book-pct  { color: #c084fc; font-weight: 600; }
+.model-pct { color: #60a5fa; font-weight: 600; }
+.edge-pos  { color: #34d399; font-weight: 700; }
+.edge-neg  { color: #f87171; font-weight: 700; }
+.edge-neutral { color: #94a3b8; }
+.sig-edge  { background: #05966910; }
+.bk-label  { font-size: 0.65rem; color: #64748b; }
+.tag-edge { display: inline-block; padding: .1rem .4rem; border-radius: 4px;
+            font-size: 0.65rem; font-weight: 700; letter-spacing: .04em;
+            text-transform: uppercase; }
+.tag-edge.pos { background: #05966930; color: #34d399; }
+.tag-edge.neg { background: #dc262630; color: #f87171; }
+
+/* ── Footer ── */
+.footer { text-align: center; color: #334155; font-size: 0.7rem; padding: 1.5rem; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>🏀 NCAA <span>Basketball Predictions</span></h1>
+  <div class="subtitle">Generated December 25, 2026 at 7:12 PM UTC &nbsp;·&nbsp; Next 24 hours</div>
+  <div class="sportnav"><a href="index.html">All sports</a><a id="nav-mlb" href="mlb.html">MLB</a><a id="nav-nfl" href="nfl.html">NFL</a><a id="nav-nba" href="nba.html">NBA</a><a class="on" href="#">CBB</a></div>
+</div>
+
+<div class="model-bar">
+  <span>Trained: <strong>2026-12-24</strong></span>
+  <span>Seasons: <strong>2023-24, 2024-25, 2025-26, 2026-27</strong></span>
+  <span>Training games: <strong>18,384</strong></span>
+  <span>Val accuracy: <strong>70.3%</strong></span>
+  
+</div>
+
+<div class="container">
+  <div class="games-count">0 of 0 games with model predictions</div>
+  <div class="no-games"><h2>No upcoming games found.</h2></div>
+  
+</div>
+
+<div class="footer">
+  CBB Predictor · PyTorch neural network · Odds via The Odds API ·
+  For informational purposes only · Not financial or betting advice
+</div>
+
+<script>
+(function () {
+  if (location.pathname !== '/cbb') return;
+  var p = new URLSearchParams(location.search);
+  var t = p.get('token') || localStorage.getItem('mlb_ctl_token');
+  if (!t) return;
+  var enc = encodeURIComponent(t);
+  var routes = {'nav-mlb': '/report', 'nav-nfl': '/nfl', 'nav-nba': '/nba'};
+  for (var id in routes) {
+    var a = document.getElementById(id);
+    if (a) a.href = routes[id] + '?token=' + enc;
+  }
+})();
+</script>
+</body>
+</html>
