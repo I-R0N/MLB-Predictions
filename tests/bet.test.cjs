@@ -38,6 +38,41 @@ test('Iowa State does not match Iowa', () => {
   assert.equal(B.matchPick(pick('Iowa State Cyclones', 'Western Illinois Leathernecks', '2026-12-14T23:00Z'), events), null);
 });
 
+// Real spellings from Dec 2026: ESPN "Florida State Seminoles" is "FSU" there.
+const syr = { id: 20, name: 'Syracuse', alias: 'Orange', safeName: 'Syracuse' };
+const fsu = { id: 21, name: 'FSU', alias: 'Seminoles', safeName: 'FSU' };
+const fsuGame = { startTime: '2026-12-29T23:00:00Z', teams: [syr, fsu], markets: [market('aec-cbb-syra-flst-2026-12-29', syr, fsu, 0.47, 0.52)] };
+const fsuPick = (start = '2026-12-29T23:00Z', home = 'Florida State Seminoles', away = 'Syracuse Orange') => pick(home, away, start);
+
+test('a school spelled differently matches on the other team, its nickname and the tip-off, with the right sides', () => {
+  const m = B.matchPick(fsuPick(), [...events, fsuGame]);
+  assert.deepEqual([m.market.slug, m.home.id, m.away.id, m.by], ['aec-cbb-syra-flst-2026-12-29', 21, 20, 'one team, nickname and tip-off']);
+  const r = B.priceRow(fsuPick(), m);
+  assert.deepEqual([r.sides.home.q.cost, r.sides.home.q.intent], [0.53, 'ORDER_INTENT_BUY_SHORT']);
+  assert.deepEqual([r.sides.away.q.cost, r.sides.away.q.intent], [0.52, 'ORDER_INTENT_BUY_LONG']);
+  const swapped = B.matchPick(fsuPick(undefined, 'Syracuse Orange', 'Florida State Seminoles'), [fsuGame]);   // home and away the other way round
+  assert.deepEqual([swapped.home.id, swapped.away.id], [20, 21]);
+});
+
+test('a spelling match that is in any doubt shows no market', () => {
+  const none = (p, evs) => assert.equal(B.matchPick(p, evs), null);
+  none(fsuPick('2026-12-30T00:01Z'), [fsuGame]);                                         // tip-off over an hour apart
+  none(fsuPick(undefined, 'Florida State Gators'), [fsuGame]);                            // the opponent's nickname differs
+  none(fsuPick(undefined, 'Florida State Seminoles', 'Syracuse State Orange'), [fsuGame]);   // neither school fits by its full name
+  none(fsuPick(null), [fsuGame]);                                                        // no tip-off time
+  none(fsuPick(), [fsuGame, { ...fsuGame, markets: [market('second', syr, fsu, 0.4, 0.5)] }]);   // two events qualify
+  none(fsuPick(), [{ ...fsuGame, startTime: undefined, markets: fsuGame.markets.map((m) => ({ ...m })) }]);   // the event has no time
+  none(fsuPick(), [{ ...fsuGame, teams: [syr, fsu, iowa] }]);                             // not a two-team event
+  none(fsuPick(), [{ ...fsuGame, markets: [{ ...fsuGame.markets[0], sportsMarketType: 'spread' }] }]);   // not the game winner
+  const noNick = { ...fsu, alias: undefined };
+  none(fsuPick(), [{ ...fsuGame, teams: [syr, noNick], markets: [market('x', syr, noNick, 0.4, 0.5)] }]);
+});
+
+test('accents do not matter', () => {
+  const sjsu = { id: 30, name: 'San Jose State', alias: 'Spartans' };
+  assert.equal(B.teamScore('San José State Spartans', sjsu), 2);
+});
+
 test('a game two days away does not match; the closest start wins', () => {
   const later = { ...events[0], startTime: '2026-12-15T01:00:00Z', markets: [{ ...events[0].markets[0], slug: 'later' }] };
   assert.equal(B.matchPick(pick('Washington Huskies', 'UCLA Bruins', '2026-12-15T00:00Z'), [events[0], later]).market.slug, 'later');

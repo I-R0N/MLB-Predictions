@@ -43,6 +43,12 @@ page is open. The full report stays one tap away at the bottom. The layout
 is built for phones first: one column, the whole page scrolls, large tap
 targets; two columns on wider screens.
 
+A pick is matched to its market by both teams' names. Where the two sites spell
+a school differently ("Florida State" and "FSU"), it takes the other team's full
+name, the school's nickname, a tip-off within an hour and only one event that
+fits (`matchBySpelling` in `bet/bet.js`). Anything less shows no market.
+cbb_predictor's `prices.py` follows the same rule for the price log.
+
 Betting is on while `live_betting` in `sports.json` is `true` (set to
 `false` to turn every Bet button off). Each team's button works only after a
 Polymarket US API key is typed in on that device: the first tap on a team

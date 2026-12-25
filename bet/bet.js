@@ -32,6 +32,7 @@
   // Hosts where "Remember on this device" is offered: this site's own GitHub
   // Pages address. Only pages Ryan publishes there share its storage.
   var REMEMBER_HOSTS = ["i-r0n.github.io"];
+  var SAME_TIP_MS = 3600e3;
 
   // ── Pure helpers (tested in tests/bet.test.cjs) ─────────────────────────
 
@@ -42,7 +43,7 @@
   }
 
   function norm(s) {
-    return String(s || "").toLowerCase()
+    return String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()   // San José = San Jose
       .replace(/&/g, " and ").replace(/\bst\.?\b/g, "state")
       .replace(/[^a-z0-9]+/g, " ").trim();
   }
@@ -109,8 +110,45 @@
     return t.indexOf("moneyline") >= 0 || /full_game_winner|game_winner$/.test(t);
   }
 
+  function lastWord(s) { return norm(s).split(" ").pop(); }
+
+  function marketFor(ev, team) {
+    return (ev.markets || []).filter(function (m) {
+      return isMoneyline(m) && (m.marketSides || []).some(function (s) { return s.teamId === team.id || (s.team && s.team.id === team.id); });
+    })[0];
+  }
+
+  // For schools the two sites spell differently ("Florida State" / "FSU").
+  // All of this has to hold, or the game shows no market: one team fits by its
+  // full name and nickname, the other team's nickname fits, tip-off is within
+  // an hour, and only one event qualifies. A team plays one game at a time, so
+  // the first and third settle the game; the nickname confirms the opponent.
+  function matchBySpelling(pick, events) {
+    var start = pick.start_time ? Date.parse(pick.start_time) : NaN;
+    if (!isFinite(start)) return null;
+    var found = [];
+    (events || []).forEach(function (ev) {
+      var es = eventStart(ev), teams = eventTeams(ev);
+      if (es == null || Math.abs(es - start) > SAME_TIP_MS || teams.length !== 2) return;
+      [["home", "away"], ["away", "home"]].forEach(function (k) {
+        [0, 1].forEach(function (i) {
+          var known = teams[i], other = teams[1 - i], name = pick[k[1]].name;
+          if (!known.alias || !other.alias || known.id === other.id) return;
+          if (teamScore(pick[k[0]].name, known) !== 2 || lastWord(name) !== lastWord(other.alias)) return;
+          var market = marketFor(ev, known);
+          if (!market || marketFor(ev, other) !== market) return;
+          var m = {event: ev, market: market, score: 3, gap: Math.abs(es - start), by: "one team, nickname and tip-off"};
+          m[k[0]] = known; m[k[1]] = other;
+          found.push(m);
+        });
+      });
+    });
+    return found.length === 1 ? found[0] : null;
+  }
+
   // Find the Polymarket US event and moneyline market for one pick.
-  // Returns null unless both teams fit and the start times are within 36 h.
+  // Returns null unless both teams fit and the start times are within 36 h,
+  // or the stricter matchBySpelling finds exactly one event.
   // (Wide on purpose: in Dec 2026 the CBB report's game days ran a day
   // behind Polymarket US's. Two teams rarely meet twice in 36 hours, and
   // the closest start time wins.)
@@ -129,15 +167,13 @@
         if (a > as) { as = a; away = t; }
       });
       if (!home || !away || home.id === away.id) return;
-      var market = (ev.markets || []).filter(function (m) {
-        return isMoneyline(m) && (m.marketSides || []).some(function (s) { return s.teamId === home.id || (s.team && s.team.id === home.id); });
-      })[0];
+      var market = marketFor(ev, home);
       if (!market) return;
       var score = hs + as;
       if (!best || score > best.score || (score === best.score && gap < best.gap))
-        best = {event: ev, market: market, home: home, away: away, score: score, gap: gap};
+        best = {event: ev, market: market, home: home, away: away, score: score, gap: gap, by: "both teams"};
     });
-    return best;
+    return best || matchBySpelling(pick, events);
   }
 
   // The order for buying the picked team, and what one contract costs.
