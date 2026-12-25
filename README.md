@@ -36,7 +36,7 @@ For a sport with a picks file (`picks/<id>.json`, written by that sport's
 model run) and a `polymarket_league` in `sports.json`, the page shows one
 card per game instead of the report frame: the model's win probabilities,
 spread, projected score and total, the Polymarket US price for the picked
-team, the edge, what the default bet (`bet_amount_usd`) would cost and pay
+team, the gap between the two, what the default bet (`bet_amount_usd`) would cost and pay
 at that price (before fees), and the Bet button. Prices come from
 Polymarket US's public market data and refresh every 30 seconds while the
 page is open. The full report stays one tap away at the bottom. The layout
@@ -104,12 +104,14 @@ key the viewer shows only how to connect. `.gitignore` and a test keep
 wider screens. Styles live in `assets/app.css` (dark by default, light when the
 device is light; text colors meet WCAG AA). Game cards show times in Eastern
 time and, like Polymarket's own game cards, one outcome button per team:
-its price, what the default bet pays, and the model's chance and edge (model
-chance minus price, in points) for that team. Either team can be bet; the
-model's pick is outlined and a side with an edge of 5 points or more is green. Games that have started move
-to a collapsed "In progress" section, where the edge is hidden because the
-price is live. Sort by time or best edge and the "Value only" filter (edge of
-5 points or more) are remembered on the device. Model controls sit in a
+its price, what the default bet pays, and the model's chance with its gap to
+the price (chance minus price, in points) for that team. Either team can be
+bet; the model's pick is outlined. The gap is plain text: nothing marks, sorts
+or filters games by it, because in cbb_predictor's test on past games
+(`evaluation/RESULTS.md` there, Dec 2026) teams with a gap of 5 points or more
+over the sportsbook line won no more often than the line said. Games are in
+order of start time. Games that have started move to a collapsed "In progress"
+section, where the gap is hidden because the price is live. Model controls sit in a
 drawer at the top. Paused and off sports show a short panel; their last report
 opens on tap.
 
