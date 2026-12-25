@@ -19,37 +19,25 @@ test('times read in Eastern time with Today and Tomorrow', () => {
   assert.equal(B.whenET(null, NOW), '');
 });
 
-test('edge is model chance minus price, in points, with tones', () => {
+test('gap is model chance minus price, in points', () => {
   assert.equal(B.edgePts(G(''), R(0.40)), 29);
   assert.equal(B.edgePts(G(''), R(null)), null);
   assert.equal(B.edgePts(G(''), null), null);
-  assert.equal(B.edgeTone(29), 'pos');
-  assert.equal(B.edgeTone(B.VALUE_PTS), 'pos');
-  assert.equal(B.edgeTone(2), 'flat');
-  assert.equal(B.edgeTone(0), 'neg');
-  assert.equal(B.edgeTone(-9), 'neg');
-  assert.equal(B.edgeTone(null), 'none');
   assert.equal(B.fmtEdge(29), '+29');
   assert.equal(B.fmtEdge(-9), '−9');
   assert.equal(B.fmtEdge(0), '0');
 });
 
-test('sorting: by time, or best edge first with unpriced last', () => {
-  const a = {g: G('2026-12-20T17:00Z'), edge: 2}, b = {g: G('2026-12-20T18:00Z'), edge: 29}, c = {g: G('2026-12-20T16:00Z'), edge: null};
-  assert.deepEqual(B.sortItems([a, b, c], 'time'), [c, a, b]);
-  assert.deepEqual(B.sortItems([a, b, c], 'edge'), [b, a, c]);
+test('games are always in order of start time', () => {
+  const a = {g: G('2026-12-20T17:00Z')}, b = {g: G('2026-12-20T18:00Z')}, c = {g: G('2026-12-20T16:00Z')};
+  assert.deepEqual(B.sortItems([a, b, c]), [c, a, b]);
 });
 
-test('summary counts upcoming, priced and value picks', () => {
-  const items = [
-    {g: G('x'), edge: 29, started: false},
-    {g: G('x', 'away', 0.3), edge: 2, started: false},
-    {g: G('x'), edge: null, started: false},
-    {g: G('x'), edge: null, started: true},
-  ];
-  assert.equal(B.summaryText(items), '3 upcoming games · 2 priced · 1 value pick (best Colgate Raiders +29)');
+test('summary counts upcoming and priced games and names no bet', () => {
+  const items = [{g: G('x'), priced: true}, {g: G('x'), priced: true}, {g: G('x')}, {g: G('x'), started: true, priced: true}];
+  assert.equal(B.summaryText(items), '3 upcoming games · 2 priced');
   assert.equal(B.summaryText(items, true), '3 upcoming games · loading prices…');
-  assert.equal(B.summaryText([{g: G('x'), edge: 1, started: false}]), '1 upcoming game · 1 priced · no value picks right now');
+  assert.equal(B.summaryText([{g: G('x')}]), '1 upcoming game · no Polymarket US prices yet');
 });
 
 test('stale picks age in hours', () => {
@@ -62,18 +50,17 @@ const mkt = (bid, ask) => ({slug: 's', minimumTradeQty: 1, bestBidQuote: bid == 
   marketSides: [{long: true, teamId: 1, team: teamH, tradable: true}, {long: false, teamId: 2, team: teamA, tradable: true}]});
 const row = (g, bid, ask) => B.priceRow(g, {market: mkt(bid, ask), home: teamH, away: teamA});
 
-test('either side: edge per team and the best one wins the header chip', () => {
+test('either side shows its plain gap to the price, with no mark or color', () => {
   const g = G('2026-12-20T17:00Z');                // model: COLG 69%, SIE 31%
   const r = row(g, 0.60, 0.62);                    // COLG costs 62c, SIE costs 40c
   assert.equal(B.sideEdge(r.sides.home), 7);
   assert.equal(B.sideEdge(r.sides.away), -9);
-  assert.deepEqual(B.bestEdge(g, r), {side: 'home', pts: 7});
-  const dog = row(g, 0.80, 0.82);                  // COLG 82c, SIE 20c: the underdog has the edge
-  assert.deepEqual(B.bestEdge(g, dog), {side: 'away', pts: 11});
+  const dog = row(g, 0.80, 0.82);                  // COLG 82c, SIE 20c: +11 on the underdog
   const h = B.cardHTML({g, r: dog, amount: 2, liveBetting: false, hasKey: false, now: NOW});
-  assert.match(h, /class="gc-edge gc-edge-pos"[^>]*>\+11<small> SIE/);
-  assert.match(h, /gc-out-away gc-out-value/);
-  assert.match(h, /aria-label="Bet \$2 on Siena Saints at 20 cents, pays \$10\.00\. Model 31%, edge \+11 points\. Not available now"/);
+  assert.match(h, /<span class="gc-out-edge">Model 31% · \+11<\/span>/);
+  assert.match(h, /<span class="gc-out-edge">Model 69% · −13<\/span>/);
+  assert.doesNotMatch(h, /value|gc-edge|gc-t-|best/i);
+  assert.match(h, /aria-label="Bet \$2 on Siena Saints at 20 cents, pays \$10\.00\. Model 31%, \+11 points against the price\. Not available now"/);
   assert.match(h, /Tomorrow · 12:00 PM ET/);
   assert.match(h, /COLG −5\.6/);
   assert.match(h, /Proj SIE 71–76 COLG/);
@@ -81,15 +68,16 @@ test('either side: edge per team and the best one wins the header chip', () => {
   assert.match(h, /gc-picked[^]*Colgate Raiders <span class="gc-tag">Pick/);
 });
 
-test('summary names the team with the best edge, underdog included', () => {
-  const g = G('x');
-  assert.equal(B.summaryText([{g, edge: 11, side: 'away', started: false}]), '1 upcoming game · 1 priced · 1 value pick (best Siena Saints +11)');
+test('nothing on the page can mark, rank or filter games by the gap', () => {
+  const fs = require('node:fs'), path = require('node:path'), read = (f) => fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
+  assert.doesNotMatch(read('bet/bet.js'), /value pick|best edge|valueOnly|VALUE_PTS|edgeTone/i);
+  assert.doesNotMatch(read('assets/app.css'), /\.gc-(edge|value|out-value|chip-value|t-pos)/);
 });
 
-test('card for a started game: Live, no edges, a note about live prices', () => {
+test('card for a started game: Live, no gaps, a note about live prices', () => {
   const h = B.cardHTML({g: G('2026-12-20T01:00Z'), r: row(G('2026-12-20T01:00Z'), 0.98, 0.99), amount: 2, liveBetting: false, hasKey: false, now: NOW});
   assert.match(h, /<span class="gc-live">Live<\/span>/);
-  assert.doesNotMatch(h, /gc-edge |gc-t-(pos|neg|flat)/);
+  assert.doesNotMatch(h, /Model \d+% ·/);
   assert.match(h, /Live in-game prices/);
   assert.match(h, /gc-out-home/);
 });
@@ -98,7 +86,7 @@ test('card while loading and with no market', () => {
   assert.match(B.cardHTML({g: G('2026-12-20T17:00Z'), r: null, amount: 2, now: NOW, loading: true}), /Loading Polymarket US prices/);
   const h = B.cardHTML({g: G('2026-12-20T17:00Z'), r: null, amount: 2, now: NOW});
   assert.match(h, /No Polymarket US market/);
-  assert.doesNotMatch(h, /gc-out|gc-edge /);
+  assert.doesNotMatch(h, /gc-out/);
 });
 
 test('a side with no seller says so', () => {

@@ -157,7 +157,8 @@
     var list = day.games.filter(function (g) { return matches(q, [g.home.name, g.away.name, g.home.abbr, g.away.abbr]); });
     if (!list.length) return '<p class="gc-empty">No games match.</p>';
     return '<div class="dv-card"><ul class="dv-list">' + list.map(function (g) {
-      var hp = g.home_win_prob, homePick = hp >= 0.5;
+      // The list matches the page; the game's own view explains the network's number.
+      var hp = g.published_home_win_prob == null ? g.home_win_prob : g.published_home_win_prob, homePick = hp >= 0.5;
       var val = g.error || hp == null ? '<span class="dv-flag">No prediction</span>' :
         esc(homePick ? g.home.abbr : g.away.abbr) + " " + pct(homePick ? hp : 1 - hp) + "<small>model's pick</small>";
       return '<li><a class="dv-row" href="' + esc(link([sport, "games", day.date, g.id])) + '"><b>' + esc(g.away.name) +
@@ -183,6 +184,8 @@
     h += '<div class="dv-card dv-pad"><dl class="dv-sum">' +
       "<div><dt>" + esc(g.away.name) + "</dt><dd>" + pct(1 - g.home_win_prob) + "</dd></div>" +
       "<div><dt>" + esc(g.home.name) + "</dt><dd>" + pct(g.home_win_prob) + "</dd></div></dl>" +
+      (g.published_home_win_prob == null ? "" : '<p class="dv-note" style="margin-top:10px">These are the neural network\'s chances, which the numbers below explain. The page shows a different model\'s: ' +
+        esc(g.away.abbr) + " " + pct(1 - g.published_home_win_prob) + ", " + esc(g.home.abbr) + " " + pct(g.published_home_win_prob) + ".</p>") +
       '<p class="dv-note" style="margin-top:10px">Predicted ' + esc(stamp(g.run_at)) + " for a " + esc(clock(g.start_time)) + " tip-off" +
       (g.neutral_site ? " at a neutral site" : "") + "." + marginText(g) +
       (g.started ? ' <span class="dv-warn">That run came after tip-off.</span>' : "") + "</p></div>";

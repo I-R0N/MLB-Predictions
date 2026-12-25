@@ -133,10 +133,9 @@ test("card shows both teams' prices, what $2 pays on each, and disabled Bets whi
   assert.match(h, /data-side="away" disabled[^>]*><span class="gc-out-top"><span class="gc-out-team">VILL<\/span><span class="gc-out-price">44¢/);
   assert.match(h, /data-side="home" disabled[^>]*><span class="gc-out-top"><span class="gc-out-team">CREI<\/span><span class="gc-out-price">58¢/);
   assert.match(h, /\$2 pays <b>\$4\.00<\/b>[^]*\$2 pays <b>\$3\.00<\/b>/);   // VILL 4 x 44c, then CREI 3 x 58c
-  assert.match(h, /Model 34% · <b class="gc-t-neg">−10<\/b>/);
-  assert.match(h, /Model 66% · <b class="gc-t-pos">\+8<\/b>/);
-  assert.match(h, /gc-out-home gc-out-pick gc-out-value/);
-  assert.match(h, /class="gc-edge gc-edge-pos"[^>]*>\+8<small> CREI/);
+  assert.match(h, /Model 34% · −10</);
+  assert.match(h, /Model 66% · \+8</);
+  assert.match(h, /gc-out-home gc-out-pick"/);
   assert.match(h, /<b>Betting is off\.<\/b>/);
   assert.match(h, /Neutral/);
 });

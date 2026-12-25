@@ -154,3 +154,14 @@ test('about says what the accuracy leaves out', () => {
   assert.match(h, /Read that score with care/);
   assert.match(h, /1 of 6 teams were missing numbers/);
 });
+
+test("a game whose published chance comes from another model shows both, clearly labeled", () => {
+  const day = read('games/' + fs.readdirSync(path.join(root, 'data/sample/cbb/games'))[0]);
+  const g = JSON.parse(JSON.stringify(day.games.find((x) => !x.error)));
+  g.home_win_prob = 0.42; g.published_home_win_prob = 0.61;
+  const h = D.gameHTML('cbb', day, g);
+  assert.match(h, /neural network's chances[^]*different model's: [^<]*39\.0%|neural network's chances[^]*different model's: [^<]*39%/);
+  assert.match(D.gamesHTML('cbb', {date: day.date, games: [g]}, ''), new RegExp(g.home.abbr + ' 61'));
+  delete g.published_home_win_prob;
+  assert.doesNotMatch(D.gameHTML('cbb', day, g), /different model/);
+});
