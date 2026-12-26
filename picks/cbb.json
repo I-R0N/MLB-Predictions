@@ -1,6 +1,93 @@
 {
  "schema": "picks.v1",
  "sport": "cbb",
- "generated_at": "2026-12-26T02:17:55.559567+00:00",
- "games": []
+ "generated_at": "2026-12-26T19:30:40.077844+00:00",
+ "games": [
+  {
+   "id": "401925784",
+   "start_time": "2026-12-27T19:00Z",
+   "neutral_site": false,
+   "home": {
+    "name": "Duquesne Dukes",
+    "abbr": "DUQ",
+    "win_prob": 0.996,
+    "stats": {
+     "record": "8-5",
+     "home_record": "6-2",
+     "ppg": 72.2,
+     "opp_ppg": 66.8,
+     "fg_pct": 49.256,
+     "3p_pct": 31.718,
+     "ft_pct": 68.562,
+     "rpg": 33.2,
+     "topg": 12.4
+    }
+   },
+   "away": {
+    "name": "Cleary University Cougars",
+    "abbr": "CLRY",
+    "win_prob": 0.004,
+    "stats": {
+     "ppg": 66.0,
+     "fg_pct": 38.235,
+     "3p_pct": 42.308,
+     "ft_pct": 33.333,
+     "rpg": 31.0,
+     "topg": 16.0
+    }
+   },
+   "pick": "home",
+   "pick_prob": 0.996,
+   "spread": 33.8,
+   "total": 156.6,
+   "score": {
+    "home": 95.2,
+    "away": 61.4
+   },
+   "agents": {
+    "home_prob": 0.92,
+    "confidence": "medium",
+    "summary": "Duquesne should win at home, since its season numbers are about average but Cleary has only one game on the sheet, a 24-point loss, which makes the away side's true level hard to read. The main risk is that the rating model's near-certain margin leans on that single away data point, and Duquesne has no top-50 results to confirm its strength.",
+    "huddled": false,
+    "relied_on": [
+     "efficiency",
+     "form",
+     "situational",
+     "skeptic"
+    ],
+    "rating_home_prob": 0.9835,
+    "blend_home_prob": 0.977,
+    "model_home_prob": 0.996,
+    "applied": false,
+    "notes": [
+     {
+      "role": "efficiency",
+      "home_prob": 0.9,
+      "confidence": "low",
+      "evidence": "Cleary has a single game on the sheet, a 90-point allowance in a 24-point loss, so its unranked status means we have almost no read on its true level. The home advantage and the visible gap in the single data point support a strong home lean, but the model's near-certainty rests on a margin estimate that Duquesne's own rating does not fully back up.",
+      "flag": "Duquesne rating near zero on a soft schedule; AWAY side has only one game so its quality is unknown."
+     },
+     {
+      "role": "form",
+      "home_prob": 0.9,
+      "confidence": "medium",
+      "evidence": "Home Duquesne has a rating near average (-0.3, rank 203 of 397) and its last five adjusted for opponent sit near that same level (-0.1), so its recent form matches its season numbers with no sign of a real change; the two-game losing streak comes from a 2-3 stretch with close losses. Away Cleary has played only one game, a 24-point loss, so its adjusted last five of -34.0 is one game against a hard opponent and carries almost no information about its true level."
+     },
+     {
+      "role": "situational",
+      "home_prob": 0.93,
+      "confidence": "medium",
+      "evidence": "Duquesne is at home, with a 6-2 home record, and the sheet lists no neutral-site or travel burden for Cleary. Cleary is 0-1 with no road record beyond one loss, so the away side has no travel track record to lean on. Duquesne has one game in the last seven days against zero for Cleary, but seven days of rest is ample and that is no real disadvantage. Cleary has had 14 days off, which is a rest edge but a minor one given its opponent-adjusted form. The rating model's standard home-court value of 3.9 points looks reasonable for this setting, so the situation does not clearly push the probability",
+      "flag": "Cleary's rating is unavailable with one game; the setting itself adds nothing beyond standard home court."
+     },
+     {
+      "role": "skeptic",
+      "home_prob": 0.93,
+      "confidence": "medium",
+      "evidence": "Duquesne's rating is only slightly below average and its record is 8-5 with a 1-4 close-game mark, so the team is not dominant. The away side is 0-1 with one game of data, so its unranked status reflects almost no sample rather than real weakness. The rating model's near-certain home win rests on a single away loss and a -24 margin in that one game, which is thin evidence. Duquesne has played no top-50 opponents, so its strength is untested against quality teams. Home court and the away team's lack of road results support a clear home edge, but I would not push it to the extreme end."
+     }
+    ]
+   }
+  }
+ ]
 }
