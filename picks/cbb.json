@@ -1,7 +1,7 @@
 {
  "schema": "picks.v1",
  "sport": "cbb",
- "generated_at": "2026-12-26T19:30:40.077844+00:00",
+ "generated_at": "2026-12-27T01:27:53.549029+00:00",
  "games": [
   {
    "id": "401925784",
@@ -45,9 +45,96 @@
     "away": 61.4
    },
    "agents": {
+    "home_prob": 0.8,
+    "confidence": "medium",
+    "summary": "Duquesne's rating sits near average and its last five adjusted for opponent is about even, so the home edge is real but modest. Cleary's quality is essentially unknown after a single 24-point road loss, which argues against the extreme rating-model line. The main risk is that Cleary is better than its one game shows.",
+    "huddled": false,
+    "relied_on": [
+     "efficiency",
+     "form",
+     "skeptic"
+    ],
+    "rating_home_prob": 0.9835,
+    "blend_home_prob": 0.947,
+    "model_home_prob": 0.996,
+    "applied": false,
+    "notes": [
+     {
+      "role": "efficiency",
+      "home_prob": 0.9,
+      "confidence": "medium",
+      "evidence": "Duquesne's rating sits near average at -0.3 on a schedule rated -3.1, so its true quality is modest and its last five adjusted for opponent has slipped to about even despite a 2-3 mark. Cleary has one game on the books, a 24-point loss, so its quality is essentially unknown and the away side's rating is not meaningful.",
+      "flag": "Model line looks too extreme; Duquesne's rating is near average and Cleary's is based on one game."
+     },
+     {
+      "role": "form",
+      "home_prob": 0.93,
+      "confidence": "medium",
+      "evidence": "Duquesne's last five adjusted for opponent is roughly even (-0.1) and its last ten is 5-5, well below what its 8-5 record suggests, and its season rating sits near average at -0.3, so its recent form is not clearly different from its season numbers. Cleary's only game is a 24-point loss with a -34.0 adjusted margin, but that is one game on a sample of one, so it says little about a real trend. Duquesne's home record is solid, but its true level is near average, so I would pull the probability down somewhat toward a still-strong home favorite.",
+      "flag": "Cleary has one game; its form signal is noise. Duquesne is only average recently, so the rating model may overstate the margin."
+     },
+     {
+      "role": "situational",
+      "home_prob": 0.93,
+      "confidence": "medium",
+      "evidence": "Home court is a standard setting for Duquesne: 6-2 at home against a 2-3 neutral and only 0-0 on the road. Cleary is 0-1 with its only game a road loss, so the away side has no home/road split to lean on, and the away side has 14 days of rest versus 7 for the home side. Duquesne played one game in the last week and Cleary none, so fatigue is not a factor. The rating model's home value of about 3.9 points looks reasonable here, and the situational picture neither adds to nor subtracts from it."
+     },
+     {
+      "role": "skeptic",
+      "home_prob": 0.93,
+      "confidence": "medium",
+      "evidence": "Duquesne is 8-5 with a rating near even (-0.3, rank 203) and a last-five adjusted margin of -0.1, so the home record is built on home games (6-2) and close wins (1-4 in close games). Duquesne's own form is ordinary, so I trim the probability.",
+      "flag": "Cleary has only one game on the sheet; check whether that single 90-point allowed loss reflects a true weakness or a blowout by an unusually strong opponent."
+     }
+    ]
+   }
+  },
+  {
+   "id": "401911260",
+   "start_time": "2026-12-27T20:00Z",
+   "neutral_site": false,
+   "home": {
+    "name": "Saint Louis Billikens",
+    "abbr": "SLU",
+    "win_prob": 1.0,
+    "stats": {
+     "record": "9-4",
+     "home_record": "7-1",
+     "road_record": "0-1",
+     "ppg": 88.2,
+     "opp_ppg": 73.5,
+     "fg_pct": 52.611,
+     "3p_pct": 38.462,
+     "ft_pct": 72.535,
+     "rpg": 35.0,
+     "topg": 12.1
+    }
+   },
+   "away": {
+    "name": "Missouri Baptist Spartans",
+    "abbr": "MOBU",
+    "win_prob": 0.0,
+    "stats": {
+     "ppg": 38.0,
+     "fg_pct": 26.667,
+     "3p_pct": 15.789,
+     "ft_pct": 75.0,
+     "rpg": 23.0,
+     "topg": 10.0
+    }
+   },
+   "pick": "home",
+   "pick_prob": 1.0,
+   "spread": 45.2,
+   "total": 143.8,
+   "score": {
+    "home": 94.5,
+    "away": 49.3
+   },
+   "agents": {
     "home_prob": 0.92,
     "confidence": "medium",
-    "summary": "Duquesne should win at home, since its season numbers are about average but Cleary has only one game on the sheet, a 24-point loss, which makes the away side's true level hard to read. The main risk is that the rating model's near-certain margin leans on that single away data point, and Duquesne has no top-50 results to confirm its strength.",
+    "summary": "Saint Louis has a solid rating of +8.1 and a five-game winning streak with a strong adjusted recent form, while Missouri Baptist has only one 71-point loss on the sheet. Home court adds to the edge. The main risk is that the recent surge runs above the season rating and gets tested against a stronger opponent.",
     "huddled": false,
     "relied_on": [
      "efficiency",
@@ -55,36 +142,213 @@
      "situational",
      "skeptic"
     ],
-    "rating_home_prob": 0.9835,
-    "blend_home_prob": 0.977,
-    "model_home_prob": 0.996,
+    "rating_home_prob": 0.989,
+    "blend_home_prob": 0.98,
+    "model_home_prob": 1.0,
     "applied": false,
     "notes": [
      {
       "role": "efficiency",
-      "home_prob": 0.9,
-      "confidence": "low",
-      "evidence": "Cleary has a single game on the sheet, a 90-point allowance in a 24-point loss, so its unranked status means we have almost no read on its true level. The home advantage and the visible gap in the single data point support a strong home lean, but the model's near-certainty rests on a margin estimate that Duquesne's own rating does not fully back up.",
-      "flag": "Duquesne rating near zero on a soft schedule; AWAY side has only one game so its quality is unknown."
+      "home_prob": 0.95,
+      "confidence": "medium",
+      "evidence": "Saint Louis has a solid rating of +8.1 on a schedule rated +1.4, with a five-game winning streak and an adjusted last five of +20.1, so its strength is credible. Missouri Baptist has one game, a 71-point loss, which tells us little beyond a very weak start.",
+      "flag": "Agree the home side is strongly favored; Missouri Baptist's rating is based on one game."
      },
      {
       "role": "form",
-      "home_prob": 0.9,
-      "confidence": "medium",
-      "evidence": "Home Duquesne has a rating near average (-0.3, rank 203 of 397) and its last five adjusted for opponent sit near that same level (-0.1), so its recent form matches its season numbers with no sign of a real change; the two-game losing streak comes from a 2-3 stretch with close losses. Away Cleary has played only one game, a 24-point loss, so its adjusted last five of -34.0 is one game against a hard opponent and carries almost no information about its true level."
+      "home_prob": 0.96,
+      "confidence": "high",
+      "evidence": "Saint Louis is on a five-game win streak with a last-five adjusted margin of +20.1, well above its season rating of +8.1, so its recent form is genuinely better than its season numbers, though five games is a modest sample and some of the gain may be noise. Missouri Baptist has one game, a 71-point loss with a -73.1 adjusted margin, which is too thin to read as a trend.",
+      "flag": "Saint Louis is hot relative to its rating; weight the streak modestly, not fully."
      },
      {
       "role": "situational",
-      "home_prob": 0.93,
-      "confidence": "medium",
-      "evidence": "Duquesne is at home, with a 6-2 home record, and the sheet lists no neutral-site or travel burden for Cleary. Cleary is 0-1 with no road record beyond one loss, so the away side has no travel track record to lean on. Duquesne has one game in the last seven days against zero for Cleary, but seven days of rest is ample and that is no real disadvantage. Cleary has had 14 days off, which is a rest edge but a minor one given its opponent-adjusted form. The rating model's standard home-court value of 3.9 points looks reasonable for this setting, so the situation does not clearly push the probability",
-      "flag": "Cleary's rating is unavailable with one game; the setting itself adds nothing beyond standard home court."
+      "home_prob": 0.98,
+      "confidence": "high",
+      "evidence": "Saint Louis is 7-1 at home and has won five straight, with a rating of +8.1 that is well above average. Missouri Baptist is 0-1 with its only game a 71-point loss, and has 14 days of rest against 7 for the home side. Saint Louis played one game in the last week and Missouri Baptist none, so fatigue does not change the picture. Circumstances favour the home side at least as much as the standard home-court value assumes.",
+      "flag": "None; situational factors agree with the rating model."
      },
      {
       "role": "skeptic",
+      "home_prob": 0.95,
+      "confidence": "medium",
+      "evidence": "Saint Louis is rated +8.1 (rank 90) and has won five straight with a last-five adjusted margin of +20.1, well above its season rating, so the form is genuine rather than inflated. Missouri Baptist is 0-1 with a single game allowing 109 points.",
+      "flag": "Saint Louis's recent five-game surge is well above its season rating, so check whether the form holds against a stronger opponent, since its only top-50 test was a loss."
+     }
+    ]
+   }
+  },
+  {
+   "id": "401928799",
+   "start_time": "2026-12-27T20:30Z",
+   "neutral_site": false,
+   "home": {
+    "name": "Sam Houston Bearkats",
+    "abbr": "SHSU",
+    "win_prob": 0.999,
+    "stats": {
+     "record": "7-6",
+     "home_record": "3-0",
+     "road_record": "3-6",
+     "ppg": 78.2,
+     "opp_ppg": 76.0,
+     "fg_pct": 45.19,
+     "3p_pct": 36.095,
+     "ft_pct": 69.084,
+     "rpg": 40.5,
+     "topg": 15.0
+    }
+   },
+   "away": {
+    "name": "Our Lady of the Lake Saints",
+    "abbr": "OLLU",
+    "win_prob": 0.001,
+    "stats": {
+     "ppg": 55.0,
+     "fg_pct": 30.645,
+     "3p_pct": 26.087,
+     "ft_pct": 55.0,
+     "rpg": 31.0,
+     "topg": 10.0
+    }
+   },
+   "pick": "home",
+   "pick_prob": 0.999,
+   "spread": 39.4,
+   "total": 144.2,
+   "score": {
+    "home": 91.8,
+    "away": 52.4
+   },
+   "agents": {
+    "home_prob": 0.83,
+    "confidence": "medium",
+    "summary": "Sam Houston's rating of +5.6 is moderate, and its last-five adjusted margin of +2.3 is consistent with that level rather than a sharp shift. Our Lady of the Lake is unrated with one game, so the rating model's near-certain line is too confident. The main risk is that Sam Houston's average margin of +2.2 lags its rating and it is 0-2 against the top 50.",
+    "huddled": false,
+    "relied_on": [
+     "efficiency",
+     "form",
+     "skeptic"
+    ],
+    "rating_home_prob": 0.9882,
+    "blend_home_prob": 0.9567,
+    "model_home_prob": 0.999,
+    "applied": false,
+    "notes": [
+     {
+      "role": "efficiency",
       "home_prob": 0.93,
       "confidence": "medium",
-      "evidence": "Duquesne's rating is only slightly below average and its record is 8-5 with a 1-4 close-game mark, so the team is not dominant. The away side is 0-1 with one game of data, so its unranked status reflects almost no sample rather than real weakness. The rating model's near-certain home win rests on a single away loss and a -24 margin in that one game, which is thin evidence. Duquesne has played no top-50 opponents, so its strength is untested against quality teams. Home court and the away team's lack of road results support a clear home edge, but I would not push it to the extreme end."
+      "evidence": "Sam Houston's rating is +5.6 on a schedule rated +3.2, and it is 3-0 at home with a 3-6 road record, so the quality is real but moderate. Our Lady of the Lake has one game and a 30-point average loss, so its quality is not established.",
+      "flag": "Model too confident; Sam Houston's rating is moderate and the opponent is unrated."
+     },
+     {
+      "role": "form",
+      "home_prob": 0.95,
+      "confidence": "medium",
+      "evidence": "Sam Houston's last five adjusted margin of +2.3 matches its season rating of +5.6 closely, so there is no clear form shift, and its last ten is 5-5. Our Lady of the Lake has a single game, a 30-point loss, which is not informative about its level."
+     },
+     {
+      "role": "situational",
+      "home_prob": 0.95,
+      "confidence": "medium",
+      "evidence": "Sam Houston is 3-0 at home and 3-6 on the road, so its home advantage is real but the team is only 7-6 overall with a modest rating of +5.6 and an average margin of +2.2. Our Lady of the Lake is 0-1 with a 30-point loss and has 12 days of rest against 8 for the home side. Neither team played in the last week, so rest does not add a factor."
+     },
+     {
+      "role": "skeptic",
+      "home_prob": 0.95,
+      "confidence": "medium",
+      "evidence": "Sam Houston is rated only +5.6 with a season average margin of +2.2 and is 0-2 against the top 50, so its strength is moderate rather than dominant. Our Lady of the Lake is 0-1 and its single game was a 30-point loss.",
+      "flag": "Sam Houston's average margin (+2.2) sits well below its rating, so double-check whether the rating is inflated by its early home results before trusting the lopsided line."
+     }
+    ]
+   }
+  },
+  {
+   "id": "401920083",
+   "start_time": "2026-12-27T21:00Z",
+   "neutral_site": false,
+   "home": {
+    "name": "George Mason Patriots",
+    "abbr": "GMU",
+    "win_prob": 1.0,
+    "stats": {
+     "record": "11-2",
+     "home_record": "9-0",
+     "road_record": "0-1",
+     "ppg": 75.0,
+     "opp_ppg": 60.2,
+     "fg_pct": 43.822,
+     "3p_pct": 30.418,
+     "ft_pct": 74.219,
+     "rpg": 37.4,
+     "topg": 10.9
+    }
+   },
+   "away": {
+    "name": "McDaniel Green Terror",
+    "abbr": "MCD",
+    "win_prob": 0.0,
+    "stats": {
+     "ppg": 61.0,
+     "fg_pct": 36.765,
+     "3p_pct": 25.926,
+     "ft_pct": 66.667,
+     "rpg": 36.0,
+     "topg": 12.0
+    }
+   },
+   "pick": "home",
+   "pick_prob": 1.0,
+   "spread": 43.8,
+   "total": 146.4,
+   "score": {
+    "home": 95.1,
+    "away": 51.3
+   },
+   "agents": {
+    "home_prob": 0.89,
+    "confidence": "medium",
+    "summary": "George Mason is 9-0 at home with a rating of +7.8 that matches its adjusted recent form, giving a clear and steady edge. McDaniel has only one game after a 48-day layoff, so its level is hard to read. The main risk is that George Mason's schedule is weak, with no top-50 games, so its record may overstate its quality.",
+    "huddled": false,
+    "relied_on": [
+     "efficiency",
+     "form",
+     "situational",
+     "skeptic"
+    ],
+    "rating_home_prob": 0.9932,
+    "blend_home_prob": 0.9725,
+    "model_home_prob": 1.0,
+    "applied": false,
+    "notes": [
+     {
+      "role": "efficiency",
+      "home_prob": 0.95,
+      "confidence": "medium",
+      "evidence": "George Mason is 11-2 with a rating of +7.8 on a schedule rated -2.5, so its record is somewhat better than its schedule-adjusted quality suggests, and its adjusted last five of +8.2 matches the rating. McDaniel has one game, a 30-point loss, and 48 days of rest, so it is a limited unknown.",
+      "flag": "Agree on home favorite; tone down the extreme probability given moderate rating and weak sample for McDaniel."
+     },
+     {
+      "role": "form",
+      "home_prob": 0.96,
+      "confidence": "medium",
+      "evidence": "George Mason's last five adjusted margin of +8.2 is essentially in line with its season rating of +7.8, so its form is steady rather than changing, and its 9-0 home record with a 8-2 last ten supports a strong home team. McDaniel has one game after a long 48-day layoff, a 30-point loss with a -36.7 adjusted margin, which is not enough to establish a trend.",
+      "flag": "George Mason form matches its rating; McDaniel's single game is not a reliable signal."
+     },
+     {
+      "role": "situational",
+      "home_prob": 0.97,
+      "confidence": "high",
+      "evidence": "George Mason is 9-0 at home and 11-2 overall with a rating of +7.8 and a strong recent form at 4-1. McDaniel is 0-1 with a 30-point loss and has 48 days of rest, a long layoff that does not clearly help a team that has only played one game. George Mason played one game in the last week and McDaniel none, so fatigue is not a factor. The home record is strong and consistent with the model's standard home-court value.",
+      "flag": "None; situational factors agree with the rating model."
+     },
+     {
+      "role": "skeptic",
+      "home_prob": 0.96,
+      "confidence": "medium",
+      "evidence": "George Mason is 11-2 with a 9-0 home record and a rating of +7.8 that matches its last-five adjusted margin of +8.2, so the strength is consistent. McDaniel is 0-1 after a 48-day layoff with a single 91-point allowance. The home advantage is real and the form sound, so the pick is safe with low risk, though the sample for McDaniel is minimal.",
+      "flag": "George Mason's schedule strength is -2.5 with no top-50 games, so its record may be padded against weaker opposition; treat the pick as safe but not as proof of elite quality."
      }
     ]
    }
