@@ -109,11 +109,15 @@ key the viewer shows only how to connect. `.gitignore` and a test keep
 `index.html` is built for phones first and grows to two and three columns on
 wider screens. Styles live in `assets/app.css` (dark by default, light when the
 device is light; text colors meet WCAG AA). Game cards show times in Eastern
-time and, like Polymarket's own game cards, one outcome button per team:
-its price, what the default bet pays, and the model's chance with its gap to
-the price (chance minus price, in points) for that team. Either team can be
-bet; the model's pick is outlined. The gap is plain text: nothing marks, sorts
-or filters games by it, because in cbb_predictor's test on past games
+time and keep the two sources apart: a **Model** column (win chance from the
+picks file, blue, square mark) beside a **Polymarket** column (the price to buy
+that team, written as a percent, plum, diamond mark). Neither column is ever
+filled in from the other; a missing price reads "No sellers", "No market" or
+"Didn't load". A buy price is close to a chance but not the same, so the two
+teams can add to more than 100%. One line says in words how far apart the two
+are. Below, like Polymarket's own game cards, is one bet button per team with
+only its price and what the default bet pays. Either team can be bet. The gap
+is plain text: nothing marks, sorts or filters games by it, because in cbb_predictor's test on past games
 (`evaluation/RESULTS.md` there, Dec 2026) teams with a gap of 5 points or more
 over the sportsbook line won no more often than the line said. Games are in
 order of start time. Games that have started move to a collapsed "In progress"

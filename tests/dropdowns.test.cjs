@@ -42,7 +42,7 @@ test('agent team: flags a split with the model and a huddle', () => {
 test('agent team: says so when the card already blends the agents in', () => {
   const g = JSON.parse(JSON.stringify(withAgents));
   g.agents.applied = true;
-  assert.match(B.agentsHTML(g), /blend the model with the agents/);
+  assert.match(B.agentsHTML(g), /blends the model with the agents/);
 });
 
 test('agent text is escaped', () => {
