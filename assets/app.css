@@ -15,6 +15,8 @@
   --text-3: #8696a7;   /* 5.4:1 on --card */
   --accent: #6cb6ff;   /* 7.6:1 on --card */
   --accent-ink: #04121f;
+  --model: var(--accent);  /* the model's numbers, everywhere */
+  --pm: #f0a6f5;           /* Polymarket's numbers, everywhere; 9:1 on --card */
   --pos: #4fd18b;      /* 8.4:1 */
   --pos-bg: rgba(79, 209, 139, .14);
   --flat-bg: rgba(167, 180, 194, .12);
@@ -43,6 +45,7 @@
     --text-3: #5d6b7e;   /* 5.6:1 */
     --accent: #0b63ce;   /* 5.6:1 */
     --accent-ink: #ffffff;
+    --pm: #9c1d9f;       /* 7:1 on white */
     --pos: #0b7a3e;      /* 5.4:1 */
     --pos-bg: rgba(11, 122, 62, .10);
     --flat-bg: rgba(70, 84, 106, .08);
@@ -190,7 +193,7 @@ input, select { font-size: 16px !important; } /* no zoom-in on iPhone */
 /* ── Polymarket US bar ──────────────────────────────────────────────── */
 #pm { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin: 12px 0 0; padding: 10px 12px 10px 14px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); color: var(--text-3); font-size: 13px; }
 #pm .pm-src { display: inline-flex; align-items: center; gap: 7px; color: var(--text-2); font-weight: 600; }
-#pm .pm-logo { width: 8px; height: 8px; border-radius: 50%; background: var(--pos); box-shadow: 0 0 0 3px var(--pos-bg); }
+#pm .pm-logo { width: 8px; height: 8px; background: var(--pm); transform: rotate(45deg); }
 #pm .pm-stamp { font-weight: 500; color: var(--text-3); font-variant-numeric: tabular-nums; }
 #pm .pm-status { flex: 1 1 100%; order: 3; }
 #pm .pm-status:empty { display: none; }
@@ -220,16 +223,46 @@ input, select { font-size: 16px !important; } /* no zoom-in on iPhone */
 @keyframes pulse { 50% { opacity: .3; } }
 .gc-badge { border: 1px solid var(--line-2); border-radius: 999px; padding: 1px 8px; font-size: 11px; font-weight: 600; color: var(--text-2); }
 
-.gc-teams { display: grid; gap: 8px; }
-.gc-team { display: grid; grid-template-columns: 46px minmax(0, 1fr) auto; align-items: center; gap: 10px; font-size: 16px; color: var(--text-2); }
-.gc-abbr { font-size: 11px; font-weight: 700; letter-spacing: .03em; text-align: center; padding: 3px 0; border-radius: 6px; background: var(--bg-2); color: var(--text-3); }
-.gc-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* Two sources, two columns: Model (square, blue) and Polymarket (diamond,
+ * plum). Same names, marks and colors in the legend, buttons and price bar. */
+.src-mark { display: inline-block; flex: none; width: 8px; height: 8px; margin-right: 5px; }
+.src-mark-model { background: var(--model); border-radius: 2px; }
+.src-mark-pm { background: var(--pm); transform: rotate(45deg); }
+.gc-two { width: calc(100% + 12px); margin: 0 -6px; border-collapse: separate; border-spacing: 6px 0; table-layout: fixed; }
+.gc-two th, .gc-two td { padding: 0; font-weight: 500; text-align: left; vertical-align: middle; }
+.gc-two .gc-c-model, .gc-two .gc-c-pm { width: 74px; text-align: center; }
+.gc-two .gc-c-pm { width: 92px; }
+.gc-two thead th { padding: 7px 2px 3px; line-height: 1.25; }
+.gc-src { display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 750; }
+.gc-two thead small { display: block; font-size: 11px; font-weight: 500; color: var(--text-2); }
+.gc-c-model .gc-src { color: var(--model); }
+.gc-c-pm .gc-src { color: var(--pm); }
+.gc-two .gc-c-model { background: color-mix(in srgb, var(--model) 9%, var(--card)); border: solid color-mix(in srgb, var(--model) 38%, var(--card)); border-width: 0 1px; }
+.gc-two .gc-c-pm { background: color-mix(in srgb, var(--pm) 9%, var(--card)); border: solid color-mix(in srgb, var(--pm) 38%, var(--card)); border-width: 0 1px; }
+.gc-two thead .gc-c-model, .gc-two thead .gc-c-pm { border-top-width: 1px; border-radius: 10px 10px 0 0; }
+.gc-two tbody tr:last-child .gc-c-model, .gc-two tbody tr:last-child .gc-c-pm, .gc-two .gc-c-pm[rowspan] { border-bottom-width: 1px; border-radius: 0 0 10px 10px; }
+.gc-two .gc-team th { padding: 7px 2px 7px 0; }
+.gc-team + .gc-team th { border-top: 1px solid var(--line); }
+.gc-team + .gc-team .gc-c-model { border-top: 1px solid color-mix(in srgb, var(--model) 22%, var(--card)); }
+.gc-team + .gc-team .gc-c-pm { border-top: 1px solid color-mix(in srgb, var(--pm) 22%, var(--card)); }
+.gc-two .gc-team td { font-size: 20px; font-weight: 750; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.gc-team .gc-c-model { color: var(--model); }
+.gc-team .gc-c-pm { color: var(--pm); }
+.gc-none { font-size: 12.5px; font-weight: 600; letter-spacing: 0; color: var(--text-2); }
+.gc-id { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; }
+.gc-abbr { font-size: 11px; font-weight: 700; letter-spacing: .03em; padding: 1px 6px; border-radius: 6px; background: var(--bg-2); color: var(--text-2); }
+.gc-name { display: block; margin-top: 2px; font-size: 14.5px; line-height: 1.25; color: var(--text-2); overflow-wrap: anywhere; }
 .gc-at { color: var(--text-3); }
-.gc-prob { font-variant-numeric: tabular-nums; font-weight: 600; }
-.gc-team.gc-picked { color: var(--text); font-weight: 700; }
-.gc-team.gc-picked .gc-abbr { background: color-mix(in srgb, var(--accent) 16%, transparent); color: var(--accent); }
-.gc-team.gc-picked .gc-prob { color: var(--accent); }
-.gc-tag { font-size: 10px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); vertical-align: 2px; margin-left: 4px; }
+.gc-picked .gc-name { color: var(--text); font-weight: 700; }
+.gc-tag { font-size: 10px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); white-space: nowrap; }
+.gc-gap { margin: 0; font-size: 13.5px; color: var(--text-2); }
+.gc-key { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0; flex: 1 1 100%; font-size: 13px; color: var(--text-2); }
+.gc-key span:not(.src-mark) { display: inline-flex; align-items: center; flex-wrap: wrap; }
+.gc-key b { margin-right: 5px; }
+.gc-key-model b { color: var(--model); } .gc-key-pm b { color: var(--pm); }
+.gc-bet-h { display: flex; align-items: center; margin: 0; font-size: 12px; font-weight: 750; color: var(--pm); }
+.gc-meta b { color: var(--model); font-weight: 700; white-space: nowrap; }
+.gc-meta > span { white-space: nowrap; }
 .gc-meta { margin: -2px 0 0; color: var(--text-3); font-size: 13px; font-variant-numeric: tabular-nums; }
 
 .gc-pm { display: flex; flex-direction: column; gap: 10px; padding-top: 12px; border-top: 1px solid var(--line); flex: 1; }
@@ -271,9 +304,9 @@ input, select { font-size: 16px !important; } /* no zoom-in on iPhone */
 .gc-foot { text-align: center; color: var(--text-3); font-size: 13px; margin: 28px 0 0; line-height: 1.6; }
 
 .gc-outcomes { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.gc-outcomes .sk-b { height: 76px; }
+.gc-outcomes .sk-b { height: 64px; }
 .gc-out {
-  display: flex; flex-direction: column; align-items: stretch; gap: 3px; min-height: 76px; padding: 10px 12px;
+  display: flex; flex-direction: column; align-items: stretch; gap: 3px; min-height: 64px; padding: 10px 12px;
   text-align: left; border-radius: 12px; border: 1.5px solid var(--line-2); background: var(--card-2); color: var(--text); cursor: pointer;
   font: inherit; transition: border-color .12s, background-color .12s, transform .05s;
 }
@@ -282,13 +315,10 @@ input, select { font-size: 16px !important; } /* no zoom-in on iPhone */
 .gc-out:disabled { cursor: default; }
 .gc-out-top { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; }
 .gc-out-team { font-weight: 800; font-size: 15px; letter-spacing: .01em; }
-.gc-out-price { font-weight: 800; font-size: 22px; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.gc-out-price { color: var(--pm); font-weight: 800; font-size: 22px; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
 .gc-out-pay { font-size: 13px; color: var(--text-2); font-variant-numeric: tabular-nums; }
 .gc-out-pay b { color: var(--text); }
-.gc-out-edge { font-size: 12px; color: var(--text-3); font-variant-numeric: tabular-nums; }
-.gc-out-pick { border-color: color-mix(in srgb, var(--accent) 60%, var(--line-2)); background: color-mix(in srgb, var(--accent) 9%, var(--card-2)); }
-.gc-out-pick .gc-out-team { color: var(--accent); }
-.gc-out-none { display: flex; align-items: center; justify-content: center; min-height: 76px; border-radius: 12px; border: 1.5px dashed var(--line-2); color: var(--text-3); font-size: 13px; }
+.gc-out-none { display: flex; align-items: center; justify-content: center; min-height: 64px; border-radius: 12px; border: 1.5px dashed var(--line-2); color: var(--text-3); font-size: 13px; }
 .gc-fine b { color: var(--text-2); font-weight: 600; }
 
 /* ── Paused / off sports and reports ────────────────────────────────── */

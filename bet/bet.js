@@ -327,51 +327,98 @@
     return ((now == null ? Date.now() : now) - t) / 3600e3;
   }
 
-  function teamRow(t, side, picked) {
-    return '<div class="gc-team' + (picked ? " gc-picked" : "") + '">' +
-      '<span class="gc-abbr" aria-hidden="true">' + esc(t.abbr || "") + '</span>' +
-      '<span class="gc-name">' + (side === "home" ? '<span class="gc-at" aria-label="at">@ </span>' : "") + esc(t.name) +
-      (picked ? ' <span class="gc-tag">Pick</span>' : "") + '</span>' +
-      '<span class="gc-prob">' + fmtPct(t.win_prob || 0) + '</span></div>';
+  // The two sources on a card. Each has its own name, mark (square, diamond)
+  // and color everywhere on the page, so color is never the only difference.
+  var MARK = {
+    model: '<span class="src-mark src-mark-model" aria-hidden="true"></span>',
+    pm: '<span class="src-mark src-mark-pm" aria-hidden="true"></span>'
+  };
+
+  // Whole-number percent, as shown on the card (null = nothing to show).
+  function whole(x) { return x == null || !isFinite(x) ? null : Math.round(x * 100); }
+
+  // What the Polymarket column says for one team: its price to buy, written
+  // as a percent, or why there is none. It only ever reads the market, never
+  // the model's chance.
+  function pmCell(rs) {
+    var c = rs && rs.q ? rs.q.cost : null;
+    return c == null ? '<span class="gc-none">No sellers</span>' : fmtPct(c);
   }
 
-  // One Polymarket-style outcome button: team, price, what the default bet
-  // pays, and the model's chance with its gap to the price. The gap is plain
-  // text on purpose: gaps like it didn't pay on past games (cbb_predictor,
+  // The model's chance and Polymarket's price side by side, one row a team.
+  // The Model column only ever reads the picks file.
+  function compareHTML(v) {
+    var g = v.g, r = v.r, sides = r ? r.sides || {} : {};
+    // One note across both rows when the whole column has no price.
+    var note = v.loading ? '<span class="gc-none">Loading…</span>' :
+      r ? "" : '<span class="gc-none">' + (v.failed ? "Didn't load" : "No market") + '</span>';
+    function row(side) {
+      var t = g[side], picked = g.pick === side, rs = sides[side] || (r && picked ? r : null);
+      return '<tr class="gc-team' + (picked ? " gc-picked" : "") + '"><th scope="row">' +
+        '<span class="gc-id"><span class="gc-abbr">' + esc(t.abbr || "") + '</span>' +
+          (picked ? '<span class="gc-tag">Model pick</span>' : "") + '</span>' +
+        '<span class="gc-name">' + (side === "home" ? '<span class="gc-at" aria-label="at">@ </span>' : "") + esc(t.name) + '</span></th>' +
+        '<td class="gc-c-model">' + fmtPct(t.win_prob) + '</td>' +
+        (note ? (side === "away" ? '<td class="gc-c-pm" rowspan="2">' + note + '</td>' : "") :
+          '<td class="gc-c-pm">' + pmCell(rs) + '</td>') + '</tr>';
+    }
+    return '<table class="gc-two"><caption class="sr-only">Chance to win: the model and Polymarket US</caption><thead><tr>' +
+      '<td></td>' +
+      '<th scope="col" class="gc-c-model"><span class="gc-src">' + MARK.model + 'Model</span><small>win chance</small></th>' +
+      '<th scope="col" class="gc-c-pm"><span class="gc-src">' + MARK.pm + 'Polymarket</span><small>price as %</small></th>' +
+      '</tr></thead><tbody>' + row("away") + row("home") + '</tbody></table>';
+  }
+
+  // How far apart the two shown numbers are, in plain words: for the model's
+  // pick, or the other team when the pick has no sellers. Counted from the
+  // whole numbers on the card so it always adds up. It takes no side on
+  // purpose: gaps like it didn't pay on past games (cbb_predictor,
   // evaluation/RESULTS.md), so nothing here marks, ranks or filters by it.
-  function outcomeHTML(v, rs, live) {
+  function gapText(g, r) {
+    if (!r) return "";
+    var other = g.pick === "home" ? "away" : "home", sides = r.sides || {};
+    var rs = [sides[g.pick] || r, sides[other]].filter(function (x) { return x && x.q && x.q.cost != null; })[0];
+    if (!rs) return "";
+    var t = g[rs.side || g.pick], m = whole(t.win_prob), p = whole(rs.q.cost), name = t.abbr || t.name;
+    if (m == null) return "";
+    if (m === p) return "Model and Polymarket agree on " + name + ": both " + m + "%.";
+    var d = Math.abs(m - p);
+    return "On " + name + ", the model is " + d + " point" + (d === 1 ? "" : "s") + (m < p ? " below" : " above") + " Polymarket.";
+  }
+
+  // One Polymarket outcome button: team, price and what the default bet pays.
+  // Nothing from the model goes in here.
+  function outcomeHTML(v, rs) {
     var t = rs.team, cost = rs.q ? rs.q.cost : null;
     var est = cost == null ? null : estimate(v.amount, cost, rs.m.market);
-    var pts = live ? null : sideEdge(rs);
     // With betting on, a tradable side stays tappable before a key is
     // connected: the tap opens key entry first (paint()).
     var can = v.liveBetting && est && rs.q.tradable;
     var pay = est ? fmtAmt(v.amount) + ' pays <b>' + fmtMoney(est.payout) + '</b>' :
       cost == null ? "No sellers" : fmtAmt(v.amount) + " buys less than 1";
     var label = "Bet " + fmtAmt(v.amount) + " on " + t.name +
-      (cost == null ? ", no price" : " at " + Math.round(cost * 100) + " cents") +
-      (est ? ", pays " + fmtMoney(est.payout) : "") +
-      ". Model " + fmtPct(t.win_prob) + (pts == null ? "" : ", " + fmtEdge(pts) + " points against the price") +
-      (rs.side === v.g.pick ? ", model pick" : "") + (can ? "" : ". Not available now");
-    return '<button type="button" class="gc-out gc-out-' + rs.side + (rs.side === v.g.pick ? " gc-out-pick" : "") +
+      (cost == null ? ", no Polymarket price" : " at Polymarket's price of " + Math.round(cost * 100) + " cents") +
+      (est ? ", pays " + fmtMoney(est.payout) : "") + (can ? "" : ". Not available now");
+    return '<button type="button" class="gc-out gc-out-' + rs.side +
         '" data-side="' + rs.side + '"' + (can ? "" : " disabled") +
         ' aria-label="' + esc(label) + '">' +
       '<span class="gc-out-top"><span class="gc-out-team">' + esc(t.abbr || t.name) + '</span>' +
         '<span class="gc-out-price">' + fmtCents(cost) + '</span></span>' +
       '<span class="gc-out-pay">' + pay + '</span>' +
-      '<span class="gc-out-edge">Model ' + fmtPct(t.win_prob) +
-        (pts == null ? "" : ' · ' + fmtEdge(pts)) + '</span>' +
     '</button>';
   }
 
-  // One game card: the model's prediction, both teams' Polymarket US prices,
-  // what the default bet pays on each, and a Bet button for each side.
-  // v: {g, r (match or null), amount, liveBetting, hasKey, now, loading}
+  // One game card: the model's chance beside Polymarket US's price for each
+  // team, how far apart they are, the model's score forecast, and a Bet
+  // button for each side.
+  // v: {g, r (match or null), amount, liveBetting, hasKey, now, loading, failed}
   function cardHTML(v) {
     var g = v.g, r = v.r;
     var live = hasStarted(g, v.now);
     var ps = projScores(g);
     var fav = g.spread == null ? null : (g.spread >= 0 ? g.home : g.away);
+    // No gap once a game starts: the price is live, the model's chance isn't.
+    var gap = live || v.loading ? "" : gapText(g, r);
     var meta = [];
     if (fav) meta.push(esc(fav.abbr || fav.name) + " −" + Math.abs(g.spread).toFixed(1));
     if (ps) meta.push("Proj " + esc(g.away.abbr || "Away") + " " + ps.away + "–" + ps.home + " " + esc(g.home.abbr || "Home"));
@@ -382,17 +429,18 @@
         esc(whenET(g.start_time, v.now)) + '</span>' +
         (g.neutral_site ? '<span class="gc-badge">Neutral</span>' : "") +
       '</header>' +
-      '<div class="gc-teams">' + teamRow(g.away, "away", g.pick === "away") + teamRow(g.home, "home", g.pick === "home") + '</div>' +
-      (meta.length ? '<p class="gc-meta">' + meta.join('<span aria-hidden="true"> · </span>') + '</p>' : "") +
+      compareHTML(v) + (gap ? '<p class="gc-gap">' + esc(gap) + '</p>' : "") +
+      (meta.length ? '<p class="gc-meta"><b>' + MARK.model + 'Model forecast</b> ' + meta.map(function (m) { return "<span>" + m + "</span>"; }).join('<span aria-hidden="true"> · </span>') + '</p>' : "") +
       '<div class="gc-pm">';
     if (v.loading) return h + '<div class="gc-outcomes" aria-hidden="true"><div class="sk sk-b"></div><div class="sk sk-b"></div></div><p class="gc-dim">Loading Polymarket US prices…</p></div>';
-    if (!r) return h + '<p class="gc-dim gc-nomkt">No Polymarket US market for this game.</p></div>';
+    if (!r) return h + '<p class="gc-dim gc-nomkt">' + (v.failed ? "Polymarket US prices didn't load, so there's nothing to compare or bet on yet." : "No Polymarket US market for this game, so there's no second number or bet.") + '</p></div>';
 
     var sides = r.sides || {};
     sides[g.pick] = sides[g.pick] || r;
-    h += '<div class="gc-outcomes" role="group" aria-label="Bet on a team">' +
+    h += '<p class="gc-bet-h">' + MARK.pm + 'Bet at Polymarket\'s price</p>' +
+      '<div class="gc-outcomes" role="group" aria-label="Bet on a team">' +
       ["away", "home"].map(function (k) {
-        return sides[k] ? outcomeHTML(v, sides[k], live) : '<span class="gc-out gc-out-none">No price</span>';
+        return sides[k] ? outcomeHTML(v, sides[k]) : '<span class="gc-out gc-out-none">No price</span>';
       }).join("") + '</div>';
     var why = !v.liveBetting ? "Betting is off." : !v.hasKey ? "Tap a team to add your API key." : "";
     h += '<p class="gc-fine">' + (live ? '<span class="gc-note">Live in-game prices; the model\'s chance is from before the game.</span> ' : "") +
@@ -436,7 +484,7 @@
     var split = team && model && team.side !== model.side;
     var relied = a.relied_on || [];
     var h = '<details class="gc-dd gc-dd-agents"><summary>' +
-      '<span class="gc-dd-title">Agent team</span>' +
+      '<span class="gc-dd-title">Agent team says</span>' +
       '<span class="gc-dd-peek">' + (split ? '<span class="gc-split">Disagrees with model</span>' : "") +
         leanText(g, a.home_prob) + '</span></summary><div class="gc-dd-body">';
     h += '<div class="gc-verdict"><p class="gc-dd-label">Lead analyst' +
@@ -451,8 +499,8 @@
     var notes = [];
     if (split) notes.push("The agents and the model favour different teams.");
     if (a.huddled) notes.push("The specialists disagreed at first, so they compared notes before the lead decided.");
-    notes.push(a.applied ? "The win chances on this card blend the model with the agents." :
-      "The win chances on this card are the model's alone; the agents' view is shown here for reference.");
+    notes.push(a.applied ? "The Model column on this card blends the model with the agents." :
+      "The Model column on this card is the model's alone; the agents' view is shown here for reference.");
     h += '<p class="gc-dd-note">' + notes.join(" ") + '</p>';
     (a.notes || []).forEach(function (n) {
       var used = relied.indexOf(n.role) >= 0;
@@ -585,7 +633,7 @@
   function signingMessage(ts, method, path) { return String(ts) + method.toUpperCase() + path; }
 
   var api = {esc: esc, norm: norm, teamScore: teamScore, matchPick: matchPick, sideQuote: sideQuote,
-    sizeBet: sizeBet, estimate: estimate, projScores: projScores, cardHTML: cardHTML, whenET: whenET, hasStarted: hasStarted,
+    sizeBet: sizeBet, estimate: estimate, projScores: projScores, cardHTML: cardHTML, gapText: gapText, whenET: whenET, hasStarted: hasStarted,
     edgePts: edgePts, sideRow: sideRow, priceRow: priceRow, sideEdge: sideEdge, fmtEdge: fmtEdge, sortItems: sortItems, summaryText: summaryText, staleHours: staleHours,
     skeletonHTML: skeletonHTML, agentsHTML: agentsHTML, statsHTML: statsHTML, moreHTML: moreHTML, hasAgents: hasAgents, lean: lean, sampleGames: sampleGames, amountChoices: amountChoices, noGamesBar: noGamesBar, keyRow: keyRow, buildOrder: buildOrder, pkcs8FromSecret: pkcs8FromSecret, b64encode: b64encode,
     signingMessage: signingMessage, isSharedHost: function (h) { return SHARED_HOSTS.indexOf(h) >= 0; },
@@ -667,7 +715,7 @@
     var g = view.games[i], r = view.rows[i];
     var card = view.cards[i];
     var html = cardHTML({g: g, r: r, amount: defaultAmount(), liveBetting: !!config.live_betting,
-      hasKey: !!keys, now: Date.now(), loading: view.loading});
+      hasKey: !!keys, now: Date.now(), loading: view.loading, failed: view.failed});
     // Repaint only what changed, so a refresh doesn't move focus or flicker.
     if (view.html[i] === html) return;
     view.html[i] = html;
@@ -721,6 +769,7 @@
     } catch (e) {
       if (v !== view) return;
       v.loading = false;
+      v.failed = true;
       setStatus("Couldn't load Polymarket US prices (" + e.message + "). The model's picks are below; prices try again in 30 seconds.");
       v.games.forEach(function (_, i) { paint(i); });
       layout();
@@ -729,6 +778,7 @@
     if (v !== view) return;
     var first = v.loading;
     v.loading = false;
+    v.failed = false;
     v.rows = v.games.map(function (g) {
       var m = matchPick(g, events);
       if (!m) return null;
@@ -792,6 +842,10 @@
     var tools = el("div", "gc-tools");
     var summary = el("p", "gc-summary");
     tools.appendChild(summary);
+    var key = el("p", "gc-key");
+    key.innerHTML = '<span class="gc-key-model">' + MARK.model + '<b>Model</b> your model\'s chance</span> ' +
+      '<span class="gc-key-pm">' + MARK.pm + '<b>Polymarket</b> its price to buy now, 96¢ = 96%</span>';
+    tools.appendChild(key);
     wrap.appendChild(tools);
     if (sport.id === "cbb" && !games.some(hasAgents)) {
       var off = el("p", "gc-dim gc-agents-off");
@@ -818,7 +872,7 @@
     var foot = el("p", "gc-foot");
     foot.innerHTML = (picks.generated_at ? "Model picks from " + esc(whenET(picks.generated_at)) + " · " : "") +
       '<a href="' + esc(sport.page) + '" target="_blank" rel="noopener">Full ' + esc(sport.short || sport.name) + ' report ↗</a>' +
-      '<br>The number after the model\'s chance is its gap to the price, in points. In a test on past games, teams with gaps like these didn\'t win more often than the sportsbook line said. Estimates are before Polymarket US fees.';
+      '<br>Model and Polymarket are separate sources: neither number is worked out from the other. A Polymarket price is close to a chance but not the same thing, so the two teams can add to more than 100%. In a test on past games, teams the model rated above the price didn\'t win more often than the sportsbook line said. Estimates are before Polymarket US fees.';
     wrap.appendChild(foot);
     host.appendChild(wrap);
 
@@ -868,7 +922,7 @@
       '<form method="dialog" class="pm-sheet">' +
       '<h2>Bet on ' + esc(r.team.name) + ' to win?</h2>' +
       '<p>' + esc(r.g.away.name) + ' @ ' + esc(r.g.home.name) + '</p>' +
-      '<p class="pm-dim">Price ' + cents(r.q.cost) + ' · model gives ' + esc(r.team.name) + ' ' + pct(r.team.win_prob) + '</p>' +
+      '<p class="pm-dim">Polymarket price ' + cents(r.q.cost) + ' · model gives ' + esc(r.team.name) + ' ' + pct(r.team.win_prob) + '</p>' +
       '<div class="pm-chips" role="group" aria-label="Amount">' + chips + '</div>' +
       '<label>Amount (USD) <input name="amt" type="number" min="1" step="0.01" inputmode="decimal" value="' + esc(amount) + '"></label>' +
       '<p class="pm-sum"></p>' +
