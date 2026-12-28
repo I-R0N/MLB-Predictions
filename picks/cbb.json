@@ -1,621 +1,8 @@
 {
  "schema": "picks.v1",
  "sport": "cbb",
- "generated_at": "2026-12-28T02:07:04.460659+00:00",
+ "generated_at": "2026-12-28T21:19:34.449913+00:00",
  "games": [
-  {
-   "id": "401919767",
-   "start_time": "2026-12-28T17:00Z",
-   "neutral_site": false,
-   "home": {
-    "name": "Fairleigh Dickinson Knights",
-    "abbr": "FDU",
-    "win_prob": 0.978,
-    "stats": {
-     "record": "8-6",
-     "home_record": "5-0",
-     "road_record": "3-6",
-     "ppg": 72.8,
-     "opp_ppg": 76.4,
-     "fg_pct": 44.516,
-     "3p_pct": 33.824,
-     "ft_pct": 74.306,
-     "rpg": 33.7,
-     "topg": 12.8
-    }
-   },
-   "away": {
-    "name": "Manhattanville Valiants",
-    "abbr": "MNHV",
-    "win_prob": 0.022,
-    "stats": {
-     "ppg": 62.0,
-     "fg_pct": 34.426,
-     "3p_pct": 40.0,
-     "ft_pct": 66.667,
-     "rpg": 25.0,
-     "topg": 11.0
-    }
-   },
-   "pick": "home",
-   "pick_prob": 0.978,
-   "spread": 28.2,
-   "total": 161.0,
-   "score": {
-    "home": 94.6,
-    "away": 66.4
-   },
-   "agents": {
-    "home_prob": 0.6,
-    "confidence": "low",
-    "summary": "Fairleigh Dickinson's home edge rests on a perfect home record and home court, not on a strong team: it is rated 218th and has lost three games to top-50 opposition. Manhattanville is unrated with no games on the sheet, so the away side is largely unknown. The main risk is that the line is soft because of that unknown away side.",
-    "huddled": false,
-    "relied_on": [
-     "efficiency",
-     "form",
-     "situational",
-     "skeptic"
-    ],
-    "rating_home_prob": 0.5962,
-    "blend_home_prob": 0.8835,
-    "model_home_prob": 0.978,
-    "applied": false,
-    "notes": [
-     {
-      "role": "efficiency",
-      "home_prob": 0.6,
-      "confidence": "low",
-      "evidence": "Home team sits at rating -1.1 (rank 218) with a modest average margin of -3.6 and a 0-3 record against top-50 teams; away team is unrated with no games played, so the model's home edge rests on home court and a thin read of the away side. The line looks roughly right but the away side is unknown.",
-      "flag": "Away team has no rated games; treat the line as soft."
-     },
-     {
-      "role": "form",
-      "home_prob": 0.6,
-      "confidence": "low",
-      "evidence": "Home side is 5-0 at home but 2-3 in its last five with a -6.6 adjusted last five, well below its -1.1 season rating, so recent form points slightly down. Away side has no record to judge.",
-      "flag": "none"
-     },
-     {
-      "role": "situational",
-      "home_prob": 0.6,
-      "confidence": "medium",
-      "evidence": "Home side is 5-0 at home and 3-6 on the road, so the home court is real for them, but the away side has no games on the sheet and the home team has played only one game in the last week and six days' rest, which is neutral. The rating model's standard home-court value fits this setting, so the situation does not argue for moving off it.",
-      "flag": "none"
-     },
-     {
-      "role": "skeptic",
-      "home_prob": 0.6,
-      "confidence": "low",
-      "evidence": "Home side is 8-6 with a 0-3 mark against top-50 teams, a rating of -1.1 ranked 218th, and a losing average margin of -3.6. Their five-game adjusted margin of -6.6 is weak, and three of their six losses look close-game-driven only partly. Away side has no games on the sheet, so the rating rests on almost nothing and the away side is unknown. Home court is the main support for the favourite."
-     }
-    ]
-   }
-  },
-  {
-   "id": "401923267",
-   "start_time": "2026-12-28T18:00Z",
-   "neutral_site": false,
-   "home": {
-    "name": "Florida Atlantic Owls",
-    "abbr": "FAU",
-    "win_prob": 0.989,
-    "stats": {
-     "record": "7-6",
-     "home_record": "6-1",
-     "road_record": "1-2",
-     "ppg": 78.7,
-     "opp_ppg": 78.4,
-     "fg_pct": 44.015,
-     "3p_pct": 33.212,
-     "ft_pct": 75.585,
-     "rpg": 42.0,
-     "topg": 12.8
-    }
-   },
-   "away": {
-    "name": "St. Thomas (FL) Bobcats",
-    "abbr": "STFL",
-    "win_prob": 0.011,
-    "stats": {
-     "ppg": 74.0,
-     "fg_pct": 45.161,
-     "3p_pct": 41.667,
-     "ft_pct": 88.889,
-     "rpg": 30.0,
-     "topg": 14.0
-    }
-   },
-   "pick": "home",
-   "pick_prob": 0.989,
-   "spread": 32.3,
-   "total": 160.4,
-   "score": {
-    "home": 96.4,
-    "away": 64.0
-   },
-   "agents": {
-    "home_prob": 0.58,
-    "confidence": "medium",
-    "summary": "Florida Atlantic is a strong 6-1 at home, but it has slid to 1-4 in its last five and sits near average by rating. St. Thomas is unrated, so the matchup is largely unmeasured. The main risk is that the home side's losing run continues and the home court advantage fails to hold up.",
-    "huddled": false,
-    "relied_on": [
-     "form",
-     "efficiency",
-     "skeptic"
-    ],
-    "rating_home_prob": 0.6203,
-    "blend_home_prob": 0.8868,
-    "model_home_prob": 0.989,
-    "applied": false,
-    "notes": [
-     {
-      "role": "efficiency",
-      "home_prob": 0.6,
-      "confidence": "low",
-      "evidence": "Home team rating -0.4 (rank 203) with average margin +0.3 and a recent slide to 1-4 in last five; home record is strong at 6-1 but the away side is unrated.",
-      "flag": "Away side unrated; home form is declining."
-     },
-     {
-      "role": "form",
-      "home_prob": 0.6,
-      "confidence": "medium",
-      "evidence": "Home side is 1-4 in its last five with a -4.9 adjusted last five, clearly worse than its -0.4 season rating, and on a three-game losing streak. That is a real downward signal but built on five games. Home court is strong (6-1 at home).",
-      "flag": "none"
-     },
-     {
-      "role": "situational",
-      "home_prob": 0.62,
-      "confidence": "medium",
-      "evidence": "Home side is 6-1 at home, a strong home profile, and has six days' rest of eight with no games in the last week, while the away side is unrated. Nothing about the setting argues against the model's standard home value, so I agree with it.",
-      "flag": "none"
-     },
-     {
-      "role": "skeptic",
-      "home_prob": 0.6,
-      "confidence": "low",
-      "evidence": "Home side is 7-6 with a rating of -0.4 and a 1-4 recent stretch with adjusted margin -4.9, well below its season level. Home record is strong at 6-1 but the away side has no played games on the sheet, so the matchup is largely unmeasured."
-     }
-    ]
-   }
-  },
-  {
-   "id": "401927356",
-   "start_time": "2026-12-28T19:00Z",
-   "neutral_site": false,
-   "home": {
-    "name": "North Carolina Central Eagles",
-    "abbr": "NCCU",
-    "win_prob": 0.941,
-    "stats": {
-     "record": "3-12",
-     "home_record": "3-1",
-     "road_record": "0-11",
-     "ppg": 69.0,
-     "opp_ppg": 75.3,
-     "fg_pct": 44.244,
-     "3p_pct": 33.992,
-     "ft_pct": 66.265,
-     "rpg": 34.6,
-     "topg": 13.7
-    }
-   },
-   "away": {
-    "name": "Truett McConnell Bears",
-    "abbr": "TMCN",
-    "win_prob": 0.059,
-    "stats": {
-     "ppg": 64.0,
-     "fg_pct": 41.818,
-     "3p_pct": 25.0,
-     "ft_pct": 70.0,
-     "rpg": 29.0,
-     "topg": 13.0
-    }
-   },
-   "pick": "home",
-   "pick_prob": 0.941,
-   "spread": 22.0,
-   "total": 155.3,
-   "score": {
-    "home": 88.7,
-    "away": 66.6
-   },
-   "agents": {
-    "home_prob": 0.34,
-    "confidence": "medium",
-    "summary": "North Carolina Central is rated 342nd, has lost six straight, and is 0-5 in its last five with a deeply negative adjusted margin. Truett McConnell is unrated with no games, so its true strength is unknown. The main risk is that the home court and a small unknown-away-side upside give the home team a closer game than the rating suggests.",
-    "huddled": false,
-    "relied_on": [
-     "efficiency",
-     "form",
-     "situational",
-     "skeptic"
-    ],
-    "rating_home_prob": 0.3479,
-    "blend_home_prob": 0.7907,
-    "model_home_prob": 0.941,
-    "applied": false,
-    "notes": [
-     {
-      "role": "efficiency",
-      "home_prob": 0.33,
-      "confidence": "medium",
-      "evidence": "Home team is rated -8.4 (rank 342) with a 0-11 road-neutral split absent for them as home team, and is on a six-game losing streak; the away side is unrated with no games.",
-      "flag": "Home team on a long losing streak; away side unknown."
-     },
-     {
-      "role": "form",
-      "home_prob": 0.36,
-      "confidence": "medium",
-      "evidence": "Home side is 0-5 in its last five with a -23.5 adjusted last five, far worse than its -8.4 season rating, and it is 0-11 on the road. Away side has no form record. The rating already gives the home team the edge in this pairing, and the slump supports a slightly lower home probability, though form is noisy at this sample size.",
-      "flag": "none"
-     },
-     {
-      "role": "situational",
-      "home_prob": 0.36,
-      "confidence": "medium",
-      "evidence": "Home side is 0-11 on the road and 3-1 at home, so its home record is its only real strength, and the home court factor is roughly in line with the model's value. Home side has rested six days and played one game in the week, so there is no fatigue edge, and I see only a slight case for a bit more home value than the model's standard.",
-      "flag": "none"
-     },
-     {
-      "role": "skeptic",
-      "home_prob": 0.35,
-      "confidence": "medium",
-      "evidence": "Home side is 3-12, has lost six straight, is 0-11 on the road implied by its record, and its last five adjusted margin of -23.5 is far worse than its season rating of -8.4. Away side is unrated with no games, so the model's read of a home loss is reasonable but the away team's quality is unknown."
-     }
-    ]
-   }
-  },
-  {
-   "id": "401922289",
-   "start_time": "2026-12-28T19:00Z",
-   "neutral_site": false,
-   "home": {
-    "name": "South Carolina Upstate Spartans",
-    "abbr": "UPST",
-    "win_prob": 0.989,
-    "stats": {
-     "record": "5-10",
-     "home_record": "4-2",
-     "road_record": "1-8",
-     "ppg": 70.2,
-     "opp_ppg": 75.8,
-     "fg_pct": 43.113,
-     "3p_pct": 29.129,
-     "ft_pct": 66.906,
-     "rpg": 37.8,
-     "topg": 13.7
-    }
-   },
-   "away": {
-    "name": "Virginia Lynchburg Dragons",
-    "abbr": "VUL",
-    "win_prob": 0.011,
-    "stats": {
-     "ppg": 60.6,
-     "fg_pct": 33.459,
-     "3p_pct": 22.642,
-     "ft_pct": 66.832,
-     "rpg": 27.1,
-     "topg": 13.2
-    }
-   },
-   "pick": "home",
-   "pick_prob": 0.989,
-   "spread": 25.5,
-   "total": 168.2,
-   "score": {
-    "home": 96.8,
-    "away": 71.4
-   },
-   "agents": {
-    "home_prob": 0.93,
-    "confidence": "high",
-    "summary": "Virginia Lynchburg is 0-12 and ranked last-tier at 393rd, with a twelve-game losing streak and an average margin of -60.6. South Carolina Upstate is also weak at 5-10, but it sits far above the visitor on every measure. The main risk is only the home side's own poor form, which is not enough to threaten the pick.",
-    "huddled": false,
-    "relied_on": [
-     "efficiency",
-     "form",
-     "situational",
-     "skeptic"
-    ],
-    "rating_home_prob": 0.9379,
-    "blend_home_prob": 0.9743,
-    "model_home_prob": 0.989,
-    "applied": false,
-    "notes": [
-     {
-      "role": "efficiency",
-      "home_prob": 0.93,
-      "confidence": "high",
-      "evidence": "Away team Virginia Lynchburg is 0-12, rated -24.5 (rank 393) with an average margin of -60.6 and a 0-5 last five; home team is rated -8.9, a clear gap.",
-      "flag": "None beyond the large quality gap."
-     },
-     {
-      "role": "form",
-      "home_prob": 0.94,
-      "confidence": "high",
-      "evidence": "Away side is 0-12 with a -60.6 average margin and a -73.4 adjusted last five, and it is on a 12-game losing streak. Home side is also weak but is 2-3 recently and near its season level.",
-      "flag": "none"
-     },
-     {
-      "role": "situational",
-      "home_prob": 0.93,
-      "confidence": "medium",
-      "evidence": "Home side is 4-2 at home and 1-8 on the road, a modest home split, and the away side is 0-12 on the road with a twelve-game losing streak and ten days of rest. Nothing on the sheet makes the setting favour the away side, so the model's strong lean to the home team stands, though I trim slightly for the home side's own weak play.",
-      "flag": "none"
-     },
-     {
-      "role": "skeptic",
-      "home_prob": 0.94,
-      "confidence": "high",
-      "evidence": "Away side is 0-12, rated #393 of 397, with a five-game adjusted margin of -73.4 and a streak of twelve straight losses. Home side is only 5-10 but a rating of -8.9 still sits far above that. The mismatch is real and the favourite is safe."
-     }
-    ]
-   }
-  },
-  {
-   "id": "401922216",
-   "start_time": "2026-12-28T19:00Z",
-   "neutral_site": false,
-   "home": {
-    "name": "Florida Gulf Coast Eagles",
-    "abbr": "FGCU",
-    "win_prob": 0.988,
-    "stats": {
-     "record": "6-8",
-     "home_record": "4-2",
-     "road_record": "1-5",
-     "ppg": 80.6,
-     "opp_ppg": 74.6,
-     "fg_pct": 46.612,
-     "3p_pct": 34.94,
-     "ft_pct": 78.151,
-     "rpg": 35.9,
-     "topg": 10.8
-    }
-   },
-   "away": {
-    "name": "Florida Tech Panthers",
-    "abbr": "FIT",
-    "win_prob": 0.012,
-    "stats": {
-     "ppg": 59.4,
-     "fg_pct": 37.282,
-     "3p_pct": 28.713,
-     "ft_pct": 77.143,
-     "rpg": 29.6,
-     "topg": 11.4
-    }
-   },
-   "pick": "home",
-   "pick_prob": 0.988,
-   "spread": 31.5,
-   "total": 146.4,
-   "score": {
-    "home": 89.0,
-    "away": 57.4
-   },
-   "agents": {
-    "home_prob": 0.65,
-    "confidence": "medium",
-    "summary": "Florida Gulf Coast has a positive average margin of +6.1 and a 4-2 home record, although its rating is only +0.5 and its schedule strength is weak. Florida Tech is unrated with no games on the sheet, so the away side is unmeasured. The main risk is that the home team's 1-2 close-game record and modest recent form leave the margin thin.",
-    "huddled": false,
-    "relied_on": [
-     "efficiency",
-     "form",
-     "situational",
-     "skeptic"
-    ],
-    "rating_home_prob": 0.6475,
-    "blend_home_prob": 0.9035,
-    "model_home_prob": 0.988,
-    "applied": false,
-    "notes": [
-     {
-      "role": "efficiency",
-      "home_prob": 0.64,
-      "confidence": "medium",
-      "evidence": "Home team rated +0.5 (rank 187) with a positive average margin of +6.1 but a schedule strength of -1.9 that discounts it; away side unrated.",
-      "flag": "Away side unrated."
-     },
-     {
-      "role": "form",
-      "home_prob": 0.65,
-      "confidence": "medium",
-      "evidence": "Home side's last five adjusted margin of +2.4 is below its +6.1 season average margin but its season rating is only +0.5, so form is a bit better than the rating suggests. Away side has no record. Recent form supports the home team modestly; I agree with the rating model.",
-      "flag": "none"
-     },
-     {
-      "role": "situational",
-      "home_prob": 0.65,
-      "confidence": "medium",
-      "evidence": "Home side is 4-2 at home and seven days' rest with one game in the last week, and the away side is unrated with no games in the week. The setting matches the model's standard home value, so I agree.",
-      "flag": "none"
-     },
-     {
-      "role": "skeptic",
-      "home_prob": 0.65,
-      "confidence": "low",
-      "evidence": "Home side is 6-8 with a rating of +0.5 and a positive average margin of +6.1, but its last five adjusted margin is only +2.4 and it is 1-2 in close games. Away side has no games on the sheet, so the matchup is largely unmeasured."
-     }
-    ]
-   }
-  },
-  {
-   "id": "401920884",
-   "start_time": "2026-12-28T19:00Z",
-   "neutral_site": false,
-   "home": {
-    "name": "Jacksonville Dolphins",
-    "abbr": "JAX",
-    "win_prob": 0.987,
-    "stats": {
-     "record": "4-10",
-     "home_record": "4-3",
-     "road_record": "0-7",
-     "ppg": 75.7,
-     "opp_ppg": 78.9,
-     "fg_pct": 43.253,
-     "3p_pct": 32.143,
-     "ft_pct": 72.015,
-     "rpg": 34.6,
-     "topg": 10.8
-    }
-   },
-   "away": {
-    "name": "Fort Lauderdale Eagles",
-    "abbr": "UFTL",
-    "win_prob": 0.013,
-    "stats": {
-     "ppg": 59.0,
-     "fg_pct": 39.344,
-     "3p_pct": 37.5,
-     "ft_pct": 45.455,
-     "rpg": 26.0,
-     "topg": 22.0
-    }
-   },
-   "pick": "home",
-   "pick_prob": 0.987,
-   "spread": 28.5,
-   "total": 157.2,
-   "score": {
-    "home": 92.8,
-    "away": 64.4
-   },
-   "agents": {
-    "home_prob": 0.9,
-    "confidence": "medium",
-    "summary": "Jacksonville is rated -3.5 and is weak itself at 4-10, but Fort Lauderdale has only one game on the sheet, a 39-point loss. The rating model's large edge rests mostly on that single contest, so I trim the line. The main risk is that the away side is much better than one bad game shows.",
-    "huddled": false,
-    "relied_on": [
-     "efficiency",
-     "skeptic"
-    ],
-    "rating_home_prob": 0.935,
-    "blend_home_prob": 0.9652,
-    "model_home_prob": 0.987,
-    "applied": false,
-    "notes": [
-     {
-      "role": "efficiency",
-      "home_prob": 0.9,
-      "confidence": "medium",
-      "evidence": "Away team Fort Lauderdale has played just one game, a 39-point loss, so its quality is almost unknown; home team is rated -3.5 with a 2-8 last ten and 0-3 vs top 50.",
-      "flag": "Away team has one game; rating too thin."
-     },
-     {
-      "role": "form",
-      "home_prob": 0.93,
-      "confidence": "high",
-      "evidence": "Away side is 0-1 with a -39.0 margin in its only game and a -39.3 adjusted last five, a very small sample. Home side's last five is roughly neutral (+1.3 adjusted) against a -3.5 season rating, so no strong form edge.",
-      "flag": "none"
-     },
-     {
-      "role": "situational",
-      "home_prob": 0.93,
-      "confidence": "medium",
-      "evidence": "Home side is 4-3 at home and 0-7 on the road, while the away side has one game with forty-one days' rest, which is a rust edge at most. Nothing in the setting pushes against the model's strong home lean, so I agree with it.",
-      "flag": "none"
-     },
-     {
-      "role": "skeptic",
-      "home_prob": 0.93,
-      "confidence": "medium",
-      "evidence": "Away side is 0-1 with one game on the sheet, an average margin of -39.0, so the rating is based on a single contest. Home side is 4-10 with a rating of -3.5 and a 0-3 mark against top-50 teams, but it is still a sizable rated edge. The away rating rests on one game, which inflates confidence."
-     }
-    ]
-   }
-  },
-  {
-   "id": "401911269",
-   "start_time": "2026-12-28T19:00Z",
-   "neutral_site": false,
-   "home": {
-    "name": "St. Bonaventure Bonnies",
-    "abbr": "SBU",
-    "win_prob": 0.997,
-    "stats": {
-     "record": "9-4",
-     "home_record": "5-2",
-     "road_record": "1-1",
-     "ppg": 76.6,
-     "opp_ppg": 68.1,
-     "fg_pct": 48.425,
-     "3p_pct": 33.086,
-     "ft_pct": 62.593,
-     "rpg": 37.5,
-     "topg": 11.1
-    }
-   },
-   "away": {
-    "name": "Roberts Wesleyan Redhawks",
-    "abbr": "RWC",
-    "win_prob": 0.003,
-    "stats": {
-     "ppg": 50.0,
-     "fg_pct": 26.415,
-     "3p_pct": 20.0,
-     "ft_pct": 73.913,
-     "rpg": 27.0,
-     "topg": 22.0
-    }
-   },
-   "pick": "home",
-   "pick_prob": 0.997,
-   "spread": 35.7,
-   "total": 154.5,
-   "score": {
-    "home": 95.1,
-    "away": 59.4
-   },
-   "agents": {
-    "home_prob": 0.95,
-    "confidence": "medium",
-    "summary": "St. Bonaventure is 9-4 with a +8.5 average margin, a +4.6 rating, and a 7-3 last ten, so it is clearly the stronger side. Roberts Wesleyan has only one game, a 52-point loss, which is too thin to support a more extreme read. The main risk is that the away side is better than its single bad game, though the home side's advantage remains large.",
-    "huddled": false,
-    "relied_on": [
-     "efficiency",
-     "form",
-     "situational",
-     "skeptic"
-    ],
-    "rating_home_prob": 0.9663,
-    "blend_home_prob": 0.9852,
-    "model_home_prob": 0.997,
-    "applied": false,
-    "notes": [
-     {
-      "role": "efficiency",
-      "home_prob": 0.92,
-      "confidence": "medium",
-      "evidence": "Home team St. Bonaventure rated +4.6 (rank 122) with an average margin of +8.5 and a 7-3 last ten; away Roberts Wesleyan has one game, a 52-point loss.",
-      "flag": "Away side has one game."
-     },
-     {
-      "role": "form",
-      "home_prob": 0.95,
-      "confidence": "medium",
-      "evidence": "Home side has a 9-4 record and a +8.5 average margin, with a +4.6 rating, and a 7-3 last ten. Away side has played one game, a -52.0 margin, and its adjusted form is poor, though one game is too thin to read.",
-      "flag": "none"
-     },
-     {
-      "role": "situational",
-      "home_prob": 0.96,
-      "confidence": "medium",
-      "evidence": "Home side is 5-2 at home with nine days' rest and no games in the week, while the away side is 0-1 and has fifty-two days since its last game. The setting favours the home side modestly, with the away team's long layoff a small extra factor, so I trim a touch off the model's very high lean.",
-      "flag": "none"
-     },
-     {
-      "role": "skeptic",
-      "home_prob": 0.95,
-      "confidence": "medium",
-      "evidence": "Home side is 9-4 with a rating of +4.6 ranked 122nd and a +8.5 average margin, while the away side is 0-1 with a -52.0 margin in a single game. Home has a 3-3 close-game record, so the record is not purely inflated. The away evidence is one game, which is the main caution."
-     }
-    ]
-   }
-  },
   {
    "id": "401928393",
    "start_time": "2026-12-28T20:00Z",
@@ -2942,6 +2329,1088 @@
       "home_prob": 0.9,
       "confidence": "medium",
       "evidence": "UC Davis is 8-5 and rated -0.8 at #211, which is only average, while Pacific Union is 0-1 with a single game played and no rating. The away side's -55.0 average margin comes from one loss and tells us little beyond that it was a blowout, so the sample is very small. I would pull this down toward the low nineties."
+     }
+    ]
+   }
+  },
+  {
+   "id": "401924726",
+   "start_time": "2026-12-29T03:00Z",
+   "neutral_site": false,
+   "home": {
+    "name": "Washington Huskies",
+    "abbr": "WASH",
+    "win_prob": 0.824,
+    "stats": {
+     "record": "7-6",
+     "home_record": "6-1",
+     "road_record": "0-2",
+     "ppg": 77.4,
+     "opp_ppg": 72.2,
+     "fg_pct": 45.828,
+     "3p_pct": 34.358,
+     "ft_pct": 77.174,
+     "rpg": 34.7,
+     "topg": 11.5
+    }
+   },
+   "away": {
+    "name": "Cornell Big Red",
+    "abbr": "COR",
+    "win_prob": 0.176,
+    "stats": {
+     "record": "8-5",
+     "home_record": "6-0",
+     "road_record": "2-5",
+     "ppg": 82.5,
+     "opp_ppg": 74.0,
+     "fg_pct": 47.572,
+     "3p_pct": 37.442,
+     "ft_pct": 70.142,
+     "rpg": 39.2,
+     "topg": 14.0
+    }
+   },
+   "pick": "home",
+   "pick_prob": 0.824,
+   "spread": 10.4,
+   "total": 149.2,
+   "score": {
+    "home": 79.8,
+    "away": 69.4
+   },
+   "agents": {
+    "home_prob": 0.7,
+    "confidence": "medium",
+    "summary": "Washington's rating edge and home-court record should decide this, with Cornell's rating of +1.2 far below its raw average margin suggesting a soft schedule. The main risk is Washington's 1-4 recent slide, which may reflect real decline or close losses against strong opponents.",
+    "huddled": false,
+    "relied_on": [
+     "efficiency",
+     "form",
+     "situational",
+     "skeptic"
+    ],
+    "rating_home_prob": 0.7532,
+    "blend_home_prob": 0.793,
+    "model_home_prob": 0.824,
+    "applied": false,
+    "notes": [
+     {
+      "role": "efficiency",
+      "home_prob": 0.7,
+      "confidence": "medium",
+      "evidence": "Washington's rating is modest at +5.3 with a soft schedule, and its last five adjusted margin is slightly positive against a recent 1-4 slide. Cornell's rating is only +1.2 despite a +8.5 average margin, which suggests its margins came against weak opposition and it has not beaten top 50 teams.",
+      "flag": "Cornell's raw average margin is much better than its rating; the gap points to a soft schedule."
+     },
+     {
+      "role": "form",
+      "home_prob": 0.72,
+      "confidence": "medium",
+      "evidence": "Washington's last five adjusted for opponent is well above its season rating despite a 1-4 raw stretch, which suggests the losses came against strong opponents rather than a real decline. Cornell's last five adjusted is far below its raw 3-2 record and its season rating, so its form is weaker than the record shows. Washington has the better recent direction, though a few games is limited evidence and Cornell's 8-5 record is real.",
+      "flag": "Washington's raw slump looks like schedule noise; Cornell's 3-2 hides weak adjusted play."
+     },
+     {
+      "role": "situational",
+      "home_prob": 0.72,
+      "confidence": "medium",
+      "evidence": "Washington has played no games in the last week (rest nine days) while Cornell played once in the last seven days, a mild rest edge for the home side. Washington is 6-1 at home against a road record of 0-2 for Cornell being 2-5 away, which suggests a real home-court effect. Their home-road split is more extreme than the standard home value assumes, but Washington's recent form is poor (1-4 last five, adjusted +4.9 versus a season rating of +5.3 which is well below the rating rank implied by the schedule). Cornell's last five adjusted margin is only +0.4 against a stronger season average, so th",
+      "flag": "Rest and home split slightly favour Washington; recent form is a counterweight."
+     },
+     {
+      "role": "skeptic",
+      "home_prob": 0.7,
+      "confidence": "medium",
+      "evidence": "Washington is 1-4 in its last five with an adjusted last-five margin of +4.9, well below what the rating model implies, and has 0-4 vs top-50 teams; Cornell is 6-0 at home? no, Cornell is 2-5 on the road and 0-1 vs top 50 with a +1.2 rating, so the rating edge is modest and the home team's recent form is poor. Cornell's 8-5 record is built on a 3-2 recent run with a +0.4 adjusted last five, so neither side is clearly sound.",
+      "flag": "Check whether Washington's 1-4 slide reflects injuries or just close losses, since its 1-2 close-game record and 0-4 vs top 50 cut both ways."
+     }
+    ]
+   }
+  },
+  {
+   "id": "401918095",
+   "start_time": "2026-12-29T17:00Z",
+   "neutral_site": false,
+   "home": {
+    "name": "Clemson Tigers",
+    "abbr": "CLEM",
+    "win_prob": 0.183,
+    "stats": {
+     "record": "7-7",
+     "home_record": "6-2",
+     "road_record": "1-1",
+     "ppg": 70.0,
+     "opp_ppg": 67.6,
+     "fg_pct": 44.282,
+     "3p_pct": 34.242,
+     "ft_pct": 74.721,
+     "rpg": 32.0,
+     "topg": 12.1
+    }
+   },
+   "away": {
+    "name": "Virginia Cavaliers",
+    "abbr": "UVA",
+    "win_prob": 0.817,
+    "stats": {
+     "record": "12-1",
+     "home_record": "7-1",
+     "road_record": "1-0",
+     "ppg": 84.2,
+     "opp_ppg": 63.8,
+     "fg_pct": 47.643,
+     "3p_pct": 35.789,
+     "ft_pct": 73.745,
+     "rpg": 41.9,
+     "topg": 12.5
+    }
+   },
+   "pick": "away",
+   "pick_prob": 0.817,
+   "spread": -10.0,
+   "total": 146.6,
+   "score": {
+    "home": 68.3,
+    "away": 78.3
+   },
+   "agents": {
+    "home_prob": 0.19,
+    "confidence": "high",
+    "summary": "Virginia's rating of +18.4 and its 12-1 record, backed by a strong recent adjusted margin, make it the clear favorite on the road. Clemson's 0-4 record against top-50 teams and its rating of +4.4 leave little room for a home upset. The only risk is an unexpected Virginia slip, which the sheet gives no sign of.",
+    "huddled": false,
+    "relied_on": [
+     "efficiency",
+     "form",
+     "situational"
+    ],
+    "rating_home_prob": 0.1956,
+    "blend_home_prob": 0.1847,
+    "model_home_prob": 0.183,
+    "applied": false,
+    "notes": [
+     {
+      "role": "efficiency",
+      "home_prob": 0.18,
+      "confidence": "high",
+      "evidence": "Virginia is rated +18.4 with a 12-1 record, 3-1 against top 50 teams and a last five adjusted margin of +24.6. Clemson is rated +4.4 and has gone 0-4 against top 50 opponents.",
+      "flag": "None; the rating line looks right on team quality."
+     },
+     {
+      "role": "form",
+      "home_prob": 0.2,
+      "confidence": "high",
+      "evidence": "Virginia is playing far above its season rating: its last five adjusted for opponent is about +24.6 against a season rating of +18.4, and it is 9-1 in its last ten. Clemson is 4-6 in its last ten with an adjusted last five well below its rating-level margin. Both trends point the same way, and the five-game sample is consistent with the season numbers rather than noise.",
+      "flag": "Virginia's form supports the rating model; if anything it may be underrated."
+     },
+     {
+      "role": "situational",
+      "home_prob": 0.2,
+      "confidence": "high",
+      "evidence": "Virginia is 12-1 with a season rating of +18.4 and a last-five adjusted margin of +24.6, far above Clemson's +4.4 rating. Virginia has played one game in the last seven days less than Clemson, and Clemson has played once in the last week. Clemson's home record of 6-2 is good but not enough to offset the gap. Situational factors are neutral to slightly favour Virginia on rest.",
+      "flag": "No situational reason to move from the model; Virginia rest edge is minor."
+     },
+     {
+      "role": "skeptic",
+      "home_prob": 0.2,
+      "confidence": "high",
+      "evidence": "Virginia is 12-1 with a +18.4 rating (rank 8), a +24.6 adjusted last five, and 3-1 vs top 50; Clemson's rating is +4.4 with 0-4 vs top 50 and a 0-2 close-game record. The favourite is sound and the risk is low; Virginia's only road-neutral-home split looks fine at 1-0 away.",
+      "flag": "Confirm Virginia's one-day turnaround is not a concern; it has 0 games in the last 7 days, so fatigue risk is minimal."
+     }
+    ]
+   }
+  },
+  {
+   "id": "401925102",
+   "start_time": "2026-12-29T19:00Z",
+   "neutral_site": false,
+   "home": {
+    "name": "Houston Cougars",
+    "abbr": "HOU",
+    "win_prob": 0.995,
+    "stats": {
+     "record": "12-1",
+     "home_record": "6-0",
+     "ppg": 83.5,
+     "opp_ppg": 63.1,
+     "fg_pct": 49.806,
+     "3p_pct": 37.736,
+     "ft_pct": 78.451,
+     "rpg": 38.7,
+     "topg": 10.7
+    }
+   },
+   "away": {
+    "name": "Texas A&M-Corpus Christi Islanders",
+    "abbr": "AMCC",
+    "win_prob": 0.005,
+    "stats": {
+     "record": "7-6",
+     "home_record": "4-0",
+     "road_record": "3-6",
+     "ppg": 75.5,
+     "opp_ppg": 72.6,
+     "fg_pct": 46.615,
+     "3p_pct": 29.808,
+     "ft_pct": 67.442,
+     "rpg": 36.8,
+     "topg": 13.0
+    }
+   },
+   "pick": "home",
+   "pick_prob": 0.995,
+   "spread": 28.6,
+   "total": 144.0,
+   "score": {
+    "home": 86.3,
+    "away": 57.7
+   },
+   "agents": {
+    "home_prob": 0.96,
+    "confidence": "high",
+    "summary": "Houston's rating of +21.0 and its #2 rank against a Texas A&M-Corpus Christi side rated only +1.0 make this a lopsided mismatch. Both teams have had no games in the last seven days, so rest does not change the picture. The main risk is minimal given Houston's 12-1 record and strong recent adjusted margin.",
+    "huddled": false,
+    "relied_on": [
+     "efficiency",
+     "form",
+     "situational"
+    ],
+    "rating_home_prob": 0.9659,
+    "blend_home_prob": 0.9862,
+    "model_home_prob": 0.995,
+    "applied": false,
+    "notes": [
+     {
+      "role": "efficiency",
+      "home_prob": 0.95,
+      "confidence": "high",
+      "evidence": "Houston is rated +21.0 and ranked #2 with a +20.4 average margin, while Texas A&M-Corpus Christi is rated only +1.0 and ranked #178. Houston's last five adjusted margin is very strong.",
+      "flag": "None; the mismatch is well supported."
+     },
+     {
+      "role": "form",
+      "home_prob": 0.97,
+      "confidence": "high",
+      "evidence": "Houston is 9-1 in its last ten with an adjusted last five of +24.3, matching its season rating of +21.0. Texas A&M-Corpus Christi's adjusted last five is about +1.2, consistent with its modest season rating. Recent form does not change the large gap.",
+      "flag": "No form-based reason to move off the model."
+     },
+     {
+      "role": "situational",
+      "home_prob": 0.97,
+      "confidence": "high",
+      "evidence": "Houston is 12-1 at home with a rating of +21.0 and both teams have zero games in the last seven days, so rest is equal. Texas A&M-Corpus Christi is 3-6 on the road, a poor away profile, and its season rating is only +1.0. No situational factor argues against the model's lopsided figure.",
+      "flag": "Neutral situation; Houston is a clear favorite with no contextual concerns."
+     },
+     {
+      "role": "skeptic",
+      "home_prob": 0.96,
+      "confidence": "high",
+      "evidence": "Houston is 12-1 with a +21.0 rating and a +24.3 adjusted last five, against a Texas A&M-Corpus Christi side rated +1.0 at rank 178 with a 0-1 top-50 record; the mismatch is real and the pick is safe.",
+      "flag": "Houston's 0-0 close-game record means the 12-1 mark is not inflated by close wins, so no extra caution needed."
+     }
+    ]
+   }
+  },
+  {
+   "id": "401923451",
+   "start_time": "2026-12-29T19:00Z",
+   "neutral_site": false,
+   "home": {
+    "name": "UMass Lowell River Hawks",
+    "abbr": "UML",
+    "win_prob": 0.992,
+    "stats": {
+     "record": "8-7",
+     "home_record": "4-2",
+     "road_record": "3-4",
+     "ppg": 74.6,
+     "opp_ppg": 67.5,
+     "fg_pct": 43.715,
+     "3p_pct": 33.514,
+     "ft_pct": 66.987,
+     "rpg": 39.2,
+     "topg": 10.2
+    }
+   },
+   "away": {
+    "name": "Emerson Lions",
+    "abbr": "EMRS",
+    "win_prob": 0.008,
+    "stats": {
+     "ppg": 57.0,
+     "fg_pct": 39.286,
+     "3p_pct": 29.167,
+     "ft_pct": 60.0,
+     "rpg": 23.0,
+     "topg": 11.0
+    }
+   },
+   "pick": "home",
+   "pick_prob": 0.992,
+   "spread": 30.9,
+   "total": 150.0,
+   "score": {
+    "home": 90.5,
+    "away": 59.5
+   },
+   "agents": {
+    "home_prob": 0.9,
+    "confidence": "medium",
+    "summary": "UMass Lowell is the stronger side on the sheet, and the home team has played well in close games and at home. Emerson's rating is unavailable and its only game was a 28-point loss, so the true margin is very uncertain. The main risk is that the extreme model margin rests on one Emerson result.",
+    "huddled": false,
+    "relied_on": [
+     "skeptic",
+     "efficiency",
+     "situational"
+    ],
+    "rating_home_prob": 0.9742,
+    "blend_home_prob": 0.969,
+    "model_home_prob": 0.992,
+    "applied": false,
+    "notes": [
+     {
+      "role": "efficiency",
+      "home_prob": 0.96,
+      "confidence": "medium",
+      "evidence": "The gap in known quality is still large given the away side's single-game sample, so I stay high but a little below the model.",
+      "flag": "Emerson has only one game; its rating is not meaningful."
+     },
+     {
+      "role": "form",
+      "home_prob": 0.97,
+      "confidence": "medium",
+      "evidence": "Emerson has one game, a 28-point loss, and its form is based on that single result, so it carries almost no weight. UMass Lowell's adjusted last five is modest and its season rating is slightly negative, so it is not playing at a dominant level either.",
+      "flag": "Emerson's sample is one game; treat its form as uninformative and the margin as uncertain."
+     },
+     {
+      "role": "situational",
+      "home_prob": 0.96,
+      "confidence": "medium",
+      "evidence": "Emerson is 0-1 with only one game on the sheet and no rating, so the season context is thin. UMass Lowell has played no games in the last week and its home record is 4-2, while Emerson's sole game was a road loss by 28 points, with no road schedule to judge. Situation favours the home side, but the thin Emerson sample means the model's extreme value is hard to verify.",
+      "flag": "Emerson sample too small; situation favours Lowell but limited data on away side."
+     },
+     {
+      "role": "skeptic",
+      "home_prob": 0.96,
+      "confidence": "medium",
+      "evidence": "UMass Lowell is 8-7 with a -2.1 rating and a +2.2 adjusted last five, but Emerson is 0-1 with only one game on the sheet, so its rating is unranked and the -28.0 margin rests on a single outing; the model's +25.9 margin leans heavily on that thin sample.",
+      "flag": "Double-check the single Emerson game; with one result the away side's true strength is largely unknown, so keep the home edge somewhat below the model."
+     }
+    ]
+   }
+  },
+  {
+   "id": "401922295",
+   "start_time": "2026-12-29T19:00Z",
+   "neutral_site": false,
+   "home": {
+    "name": "UNC Asheville Bulldogs",
+    "abbr": "UNCA",
+    "win_prob": 0.964,
+    "stats": {
+     "record": "5-10",
+     "home_record": "3-3",
+     "road_record": "2-7",
+     "ppg": 76.1,
+     "opp_ppg": 79.7,
+     "fg_pct": 46.279,
+     "3p_pct": 36.58,
+     "ft_pct": 64.746,
+     "rpg": 33.9,
+     "topg": 15.2
+    }
+   },
+   "away": {
+    "name": "Spartanburg Methodist Pioneers",
+    "abbr": "SPTB",
+    "win_prob": 0.036,
+    "stats": {
+     "ppg": 47.0,
+     "fg_pct": 23.881,
+     "3p_pct": 23.077,
+     "ft_pct": 81.818,
+     "rpg": 24.0,
+     "topg": 10.0
+    }
+   },
+   "pick": "home",
+   "pick_prob": 0.964,
+   "spread": 25.3,
+   "total": 155.2,
+   "score": {
+    "home": 90.3,
+    "away": 64.9
+   },
+   "agents": {
+    "home_prob": 0.4,
+    "confidence": "low",
+    "summary": "UNC Asheville is rated -6.8 and is 2-7 on the road with a four-game losing streak, which leans toward the away side. Spartanburg Methodist has no rating or adjusted sample, so its quality cannot be checked. The main risk is that the away team could be much better or worse than the sheet suggests.",
+    "huddled": false,
+    "relied_on": [
+     "skeptic",
+     "efficiency",
+     "form"
+    ],
+    "rating_home_prob": 0.3993,
+    "blend_home_prob": 0.823,
+    "model_home_prob": 0.964,
+    "applied": false,
+    "notes": [
+     {
+      "role": "efficiency",
+      "home_prob": 0.42,
+      "confidence": "low",
+      "evidence": "UNC Asheville is rated -6.8 and is 2-7 on the road, with a four-game losing streak. Spartanburg Methodist has no rating and no adjusted sample, so its true quality is unknown.",
+      "flag": "Away team has no games on the sheet; treat the line as highly uncertain."
+     },
+     {
+      "role": "form",
+      "home_prob": 0.4,
+      "confidence": "medium",
+      "evidence": "UNC Asheville is 5-10 with a rating of -6.8 and an adjusted last five of -8.4, so it is playing poorly relative to any level. Spartanburg Methodist has no rated games, so its form cannot be judged.",
+      "flag": "Home form is poor; the away team is unknown from the sheet."
+     },
+     {
+      "role": "situational",
+      "home_prob": 0.4,
+      "confidence": "low",
+      "evidence": "Spartanburg Methodist has no games on the sheet beyond the current one, so there is no road or rest history to assess. UNC Asheville is 3-3 at home and 2-7 on the road, with a losing streak of four and no games in the last week, so rest is equal. The home court effect is modest for a 5-10 team, and the model's near-even result is consistent with the sheet.",
+      "flag": "Away team unrated and untested; situation adds little beyond the model."
+     },
+     {
+      "role": "skeptic",
+      "home_prob": 0.4,
+      "confidence": "low",
+      "evidence": "",
+      "flag": "Spartanburg has no rating basis; the lead should not treat this as a confident call in either direction."
+     }
+    ]
+   }
+  },
+  {
+   "id": "401920911",
+   "start_time": "2026-12-29T19:00Z",
+   "neutral_site": false,
+   "home": {
+    "name": "Delaware Blue Hens",
+    "abbr": "DEL",
+    "win_prob": 0.992,
+    "stats": {
+     "record": "8-5",
+     "home_record": "6-1",
+     "road_record": "2-4",
+     "ppg": 77.3,
+     "opp_ppg": 68.6,
+     "fg_pct": 48.1,
+     "3p_pct": 39.456,
+     "ft_pct": 68.889,
+     "rpg": 36.6,
+     "topg": 11.6
+    }
+   },
+   "away": {
+    "name": "Georgian Court Lions",
+    "abbr": "GCTU",
+    "win_prob": 0.008,
+    "stats": {
+     "ppg": 60.0,
+     "fg_pct": 32.031,
+     "3p_pct": 21.875,
+     "ft_pct": 54.545,
+     "rpg": 29.0,
+     "topg": 13.5
+    }
+   },
+   "pick": "home",
+   "pick_prob": 0.992,
+   "spread": 33.7,
+   "total": 154.6,
+   "score": {
+    "home": 94.1,
+    "away": 60.5
+   },
+   "agents": {
+    "home_prob": 0.74,
+    "confidence": "medium",
+    "summary": "Delaware's rating of +4.3, 6-1 home record and steady adjusted last five margin support a clear home edge. Georgian Court has no games on the sheet, so its strength cannot be measured. The main risk is that the home edge depends entirely on Delaware's form against an unknown opponent.",
+    "huddled": false,
+    "relied_on": [
+     "efficiency",
+     "form",
+     "skeptic"
+    ],
+    "rating_home_prob": 0.7577,
+    "blend_home_prob": 0.929,
+    "model_home_prob": 0.992,
+    "applied": false,
+    "notes": [
+     {
+      "role": "efficiency",
+      "home_prob": 0.72,
+      "confidence": "low",
+      "evidence": "Delaware is rated +4.3 with a +8.7 average margin and a strong last five adjusted margin, but its schedule is neutral. Georgian Court has no games on the sheet, so its quality is unknown.",
+      "flag": "Away team has no games on the sheet; estimate depends on the unknown opponent."
+     },
+     {
+      "role": "form",
+      "home_prob": 0.76,
+      "confidence": "medium",
+      "evidence": "Delaware's adjusted last five of +9.7 is in line with its season margin, and it is 7-3 in its last ten, so its form is steady and supports the model. Georgian Court has no rated games, so no form comparison is possible.",
+      "flag": "Delaware form agrees with the model; away side unrated."
+     },
+     {
+      "role": "situational",
+      "home_prob": 0.76,
+      "confidence": "medium",
+      "evidence": "Delaware is 6-1 at home and has played no games in the last week, while Georgian Court has no sample on the sheet. Delaware's recent form is strong at +9.7 adjusted over its last five, supporting the home edge. Setting is consistent with the model's standard home value and offers no reason to move far.",
+      "flag": "Home record supports model; away team has no history to check."
+     },
+     {
+      "role": "skeptic",
+      "home_prob": 0.74,
+      "confidence": "medium",
+      "evidence": "",
+      "flag": "Georgian Court has zero games on the sheet; treat the home edge as based only on Delaware's form."
+     }
+    ]
+   }
+  },
+  {
+   "id": "401920875",
+   "start_time": "2026-12-29T19:00Z",
+   "neutral_site": false,
+   "home": {
+    "name": "NJIT Highlanders",
+    "abbr": "NJIT",
+    "win_prob": 0.935,
+    "stats": {
+     "record": "3-12",
+     "home_record": "2-2",
+     "road_record": "1-10",
+     "ppg": 61.4,
+     "opp_ppg": 75.4,
+     "fg_pct": 35.221,
+     "3p_pct": 26.404,
+     "ft_pct": 70.205,
+     "rpg": 33.3,
+     "topg": 12.5
+    }
+   },
+   "away": {
+    "name": "Saint Elizabeth Eagles",
+    "abbr": "STE",
+    "win_prob": 0.065,
+    "stats": {
+     "ppg": 58.0,
+     "fg_pct": 33.962,
+     "3p_pct": 27.273,
+     "ft_pct": 66.667,
+     "rpg": 18.0,
+     "topg": 12.0
+    }
+   },
+   "pick": "home",
+   "pick_prob": 0.935,
+   "spread": 21.2,
+   "total": 158.7,
+   "score": {
+    "home": 90.0,
+    "away": 68.7
+   },
+   "agents": {
+    "home_prob": 0.28,
+    "confidence": "medium",
+    "summary": "NJIT's rating of -10.3, rank #358 and 1-10 road record point toward a Saint Elizabeth win. Saint Elizabeth has no rated games, so the lean rests on NJIT's poor season numbers. The main risk is that the unrated away side is much better than the sheet shows.",
+    "huddled": false,
+    "relied_on": [
+     "efficiency",
+     "form"
+    ],
+    "rating_home_prob": 0.2892,
+    "blend_home_prob": 0.7712,
+    "model_home_prob": 0.935,
+    "applied": false,
+    "notes": [
+     {
+      "role": "efficiency",
+      "home_prob": 0.3,
+      "confidence": "low",
+      "evidence": "NJIT is rated -10.3 and ranked #358 with a -14.0 average margin, and it is 1-10 on the road. Saint Elizabeth has no rating and no sample, so its quality cannot be checked.",
+      "flag": "Away team has no games on the sheet; the line rests mostly on NJIT's rating."
+     },
+     {
+      "role": "form",
+      "home_prob": 0.27,
+      "confidence": "medium",
+      "evidence": "NJIT is 3-12 with an adjusted last five of -10.0 and a rating of -10.3, so its poor form matches its season numbers. Saint Elizabeth has no rated games, so the comparison is weak. Form slightly supports the model's lean toward the away side.",
+      "flag": "NJIT form is consistently poor; away side unknown."
+     },
+     {
+      "role": "situational",
+      "home_prob": 0.29,
+      "confidence": "low",
+      "evidence": "NJIT is 1-10 on the road for its opponent's perspective and 2-2 at home with a 3-12 overall record, and has played one game in the last seven days versus zero for the away side. Saint Elizabeth has no sample on the sheet, so the away side's situation cannot be assessed. The home court factor is weak for NJIT given its poor home form.",
+      "flag": "Away team unrated; NJIT home edge is minimal."
+     },
+     {
+      "role": "skeptic",
+      "home_prob": 0.27,
+      "confidence": "low",
+      "evidence": "",
+      "flag": "Saint Elizabeth has no games on the sheet; the rating-based lean relies entirely on NJIT's poor record."
+     }
+    ]
+   }
+  },
+  {
+   "id": "401920361",
+   "start_time": "2026-12-29T19:00Z",
+   "neutral_site": false,
+   "home": {
+    "name": "Bryant Bulldogs",
+    "abbr": "BRY",
+    "win_prob": 0.538,
+    "stats": {
+     "record": "6-9",
+     "home_record": "5-2",
+     "road_record": "1-7",
+     "ppg": 67.7,
+     "opp_ppg": 71.6,
+     "fg_pct": 40.618,
+     "3p_pct": 29.31,
+     "ft_pct": 69.547,
+     "rpg": 35.3,
+     "topg": 11.9
+    }
+   },
+   "away": {
+    "name": "Harvard Crimson",
+    "abbr": "HARV",
+    "win_prob": 0.462,
+    "stats": {
+     "record": "3-10",
+     "home_record": "1-4",
+     "road_record": "2-6",
+     "ppg": 63.8,
+     "opp_ppg": 68.5,
+     "fg_pct": 42.683,
+     "3p_pct": 30.996,
+     "ft_pct": 70.122,
+     "rpg": 31.1,
+     "topg": 11.9
+    }
+   },
+   "pick": "home",
+   "pick_prob": 0.538,
+   "spread": 1.1,
+   "total": 138.8,
+   "score": {
+    "home": 69.9,
+    "away": 68.9
+   },
+   "agents": {
+    "home_prob": 0.6,
+    "confidence": "low",
+    "summary": "Bryant and Harvard have nearly identical ratings near -4, so the decision rests mainly on Bryant's 5-2 home record. Harvard is on a six-game losing streak and is 0-5 in its last five, which supports a modest home lean. The main risk is that Bryant's own recent form is also weak and the close-game records may be luck-driven.",
+    "huddled": false,
+    "relied_on": [
+     "efficiency",
+     "form",
+     "situational",
+     "skeptic"
+    ],
+    "rating_home_prob": 0.6358,
+    "blend_home_prob": 0.5535,
+    "model_home_prob": 0.538,
+    "applied": false,
+    "notes": [
+     {
+      "role": "efficiency",
+      "home_prob": 0.58,
+      "confidence": "low",
+      "evidence": "Both teams are rated almost identically, about -4, and ranked near #267 and #268. Bryant is 5-2 at home while Harvard is 1-4 away and on a six-game losing streak.",
+      "flag": "Ratings are nearly equal; the decision rests mainly on home court."
+     },
+     {
+      "role": "form",
+      "home_prob": 0.6,
+      "confidence": "low",
+      "evidence": "Both teams are weak and near identical in season rating. Bryant's last five is poor, but Harvard's is poorer, with a 0-5 record and adjusted margin of -8.0 against a rating of -4.0, and it is on a six-game losing streak. Harvard's form is the more concerning trend, so a modest home lean is justified, though the sample is small.",
+      "flag": "Harvard is in a real slump; a modest home edge is reasonable."
+     },
+     {
+      "role": "situational",
+      "home_prob": 0.64,
+      "confidence": "medium",
+      "evidence": "Bryant has a 5-2 home record while Harvard is 1-4 away and 2-6 on the road overall, a real split favouring the home side. Both teams played once in the last seven days and have equal rest. Harvard's 0-5 last five and Bryant's 1-4 both indicate weak form, but the home split is the most relevant situational factor.",
+      "flag": "Home split supports the model; both teams in poor form."
+     },
+     {
+      "role": "skeptic",
+      "home_prob": 0.6,
+      "confidence": "medium",
+      "evidence": "Bryant (6-9, -3.9 rating) and Harvard (3-10, -4.0 rating) are nearly identical in rating; Harvard's 0-5 recent slide and 1-9 last ten argue against it, but Bryant's own last five is 1-4 with -7.5 adjusted, so the home edge is real but small.",
+      "flag": "Harvard's 0-3 close-game record is not a sign of bad luck; the 3-2 Bryant close record may be luck-inflated, so do not push far from the model."
+     }
+    ]
+   }
+  },
+  {
+   "id": "401919855",
+   "start_time": "2026-12-29T19:00Z",
+   "neutral_site": false,
+   "home": {
+    "name": "Dartmouth Big Green",
+    "abbr": "DART",
+    "win_prob": 0.745,
+    "stats": {
+     "record": "7-6",
+     "home_record": "4-2",
+     "road_record": "3-4",
+     "ppg": 82.5,
+     "opp_ppg": 71.5,
+     "fg_pct": 46.173,
+     "3p_pct": 35.0,
+     "ft_pct": 73.016,
+     "rpg": 37.5,
+     "topg": 12.9
+    }
+   },
+   "away": {
+    "name": "Stonehill Skyhawks",
+    "abbr": "STO",
+    "win_prob": 0.255,
+    "stats": {
+     "record": "6-8",
+     "home_record": "5-1",
+     "road_record": "1-7",
+     "ppg": 69.5,
+     "opp_ppg": 69.6,
+     "fg_pct": 40.647,
+     "3p_pct": 32.782,
+     "ft_pct": 64.706,
+     "rpg": 37.9,
+     "topg": 12.4
+    }
+   },
+   "pick": "home",
+   "pick_prob": 0.745,
+   "spread": 7.3,
+   "total": 145.6,
+   "score": {
+    "home": 76.5,
+    "away": 69.1
+   },
+   "agents": {
+    "home_prob": 0.68,
+    "confidence": "medium",
+    "summary": "Dartmouth's rating of -1.3 is modestly better than Stonehill's -4.1, and its home record and rest advantage add to its edge. Recent adjusted form is almost even for both sides, and Dartmouth's +11.0 average margin is inflated by a soft schedule. The main risk is that home court is doing most of the work in a close matchup.",
+    "huddled": false,
+    "relied_on": [
+     "efficiency",
+     "form",
+     "situational",
+     "skeptic"
+    ],
+    "rating_home_prob": 0.7176,
+    "blend_home_prob": 0.7288,
+    "model_home_prob": 0.745,
+    "applied": false,
+    "notes": [
+     {
+      "role": "efficiency",
+      "home_prob": 0.68,
+      "confidence": "medium",
+      "evidence": "Dartmouth is rated -1.3 while Stonehill is rated -4.1, a modest edge. Dartmouth's +11.0 average margin is inflated by a -7.1 schedule strength, so its real quality is closer to its rating.",
+      "flag": "Dartmouth's average margin is much higher than its rating because of a soft schedule."
+     },
+     {
+      "role": "form",
+      "home_prob": 0.7,
+      "confidence": "medium",
+      "evidence": "Both teams have similar adjusted last-five margins (+4.8 for Dartmouth, +4.4 for Stonehill), and both are 5-5 in their last ten. Dartmouth's season rating is only slightly negative, so the form picture is about even and does not justify the model's large home lean without a home court boost.",
+      "flag": "Recent form is even; the home edge rests on home court more than form."
+     },
+     {
+      "role": "situational",
+      "home_prob": 0.7,
+      "confidence": "medium",
+      "evidence": "Dartmouth is 4-2 at home and has had nine days rest with no games in the last week, while Stonehill played once in the last seven days. Stonehill's road record of 1-7 is weak and suggests Dartmouth's home edge is real.",
+      "flag": "Rest and Stonehill's poor road record favour Dartmouth slightly."
+     },
+     {
+      "role": "skeptic",
+      "home_prob": 0.7,
+      "confidence": "medium",
+      "evidence": "Dartmouth is 7-6 with a -1.3 rating and a +4.8 adjusted last five, while Stonehill is 6-8 at -4.1 with a +4.4 adjusted last five; the Dartmouth average margin of +11.0 is inflated by a -7.1 schedule strength, so its record is softer than it looks.",
+      "flag": "Dartmouth's +11.0 average margin against a weak schedule is the one thing to double-check; the rating gap is small and home court is doing most of the work."
+     }
+    ]
+   }
+  },
+  {
+   "id": "401919046",
+   "start_time": "2026-12-29T19:00Z",
+   "neutral_site": false,
+   "home": {
+    "name": "Oklahoma State Cowboys",
+    "abbr": "OKST",
+    "win_prob": 0.97,
+    "stats": {
+     "record": "10-3",
+     "home_record": "8-0",
+     "road_record": "0-1",
+     "ppg": 88.1,
+     "opp_ppg": 70.2,
+     "fg_pct": 48.288,
+     "3p_pct": 35.92,
+     "ft_pct": 74.815,
+     "rpg": 39.5,
+     "topg": 12.2
+    }
+   },
+   "away": {
+    "name": "Houston Christian Huskies",
+    "abbr": "HCU",
+    "win_prob": 0.03,
+    "stats": {
+     "record": "9-4",
+     "home_record": "5-1",
+     "road_record": "3-3",
+     "ppg": 84.0,
+     "opp_ppg": 72.0,
+     "fg_pct": 50.951,
+     "3p_pct": 37.543,
+     "ft_pct": 72.653,
+     "rpg": 33.8,
+     "topg": 11.1
+    }
+   },
+   "pick": "home",
+   "pick_prob": 0.97,
+   "spread": 20.9,
+   "total": 150.8,
+   "score": {
+    "home": 85.8,
+    "away": 65.0
+   },
+   "agents": {
+    "home_prob": 0.9,
+    "confidence": "high",
+    "summary": "Oklahoma State is rated +16.5 with an 8-0 home record and a strong recent adjusted margin, against Houston Christian at +2.8 with flat adjusted play. Rest favors the home side, since Houston Christian played once in the last seven days. The main risk is the away side's 3-3 road record and its 2-2 neutral split, which leave some uncertainty.",
+    "huddled": false,
+    "relied_on": [
+     "efficiency",
+     "form",
+     "situational"
+    ],
+    "rating_home_prob": 0.9209,
+    "blend_home_prob": 0.9525,
+    "model_home_prob": 0.97,
+    "applied": false,
+    "notes": [
+     {
+      "role": "efficiency",
+      "home_prob": 0.88,
+      "confidence": "high",
+      "evidence": "Oklahoma State is rated +16.5 with a 10-3 record and a strong last five adjusted margin of +21.5. Houston Christian is rated +2.8 and its last five adjusted margin is essentially zero.",
+      "flag": "None; the rating gap is large and the line looks right."
+     },
+     {
+      "role": "form",
+      "home_prob": 0.9,
+      "confidence": "medium",
+      "evidence": "Oklahoma State is 8-0 at home and its last five adjusted margin of +21.5 matches its season rating of +16.5. Houston Christian's adjusted last five is about flat at -0.1, far below its season margin of +12.0 raw, so its recent play looks worse than its record. Form supports a strong home edge, slightly below the model given the uncertainty in the away team's trend.",
+      "flag": "Houston Christian's recent adjusted play has dropped off; supports the home side."
+     },
+     {
+      "role": "situational",
+      "home_prob": 0.92,
+      "confidence": "high",
+      "evidence": "Oklahoma State is 8-0 at home with a rating of +16.5 and has had nine days rest with no games in the last week, while Houston Christian played once in the last seven days. Houston Christian's road record of 3-3 is middling and its rating of +2.8 is far below the host. Situation supports the model's strong home edge with no reason to move.",
+      "flag": "Strong home record and rest advantage align with the model."
+     },
+     {
+      "role": "skeptic",
+      "home_prob": 0.9,
+      "confidence": "medium",
+      "evidence": "Oklahoma State is 10-3 with a +16.5 rating and a +21.5 adjusted last five, against Houston Christian at +2.8 with a 0-1 top-50 record and an adjusted last five of -0.1; the home side's 8-0 home record is strong, though its 2-2 neutral record leaves some uncertainty."
+     }
+    ]
+   }
+  },
+  {
+   "id": "401928847",
+   "start_time": "2026-12-29T20:00Z",
+   "neutral_site": false,
+   "home": {
+    "name": "Ohio Bobcats",
+    "abbr": "OHIO",
+    "win_prob": 0.996,
+    "stats": {
+     "record": "9-3",
+     "home_record": "4-1",
+     "road_record": "4-1",
+     "ppg": 83.5,
+     "opp_ppg": 74.3,
+     "fg_pct": 47.599,
+     "3p_pct": 35.338,
+     "ft_pct": 76.221,
+     "rpg": 37.8,
+     "topg": 11.9
+    }
+   },
+   "away": {
+    "name": "Bryant & Stratton (OH) Bobcats",
+    "abbr": "B&SO",
+    "win_prob": 0.004,
+    "stats": {
+     "ppg": 66.0,
+     "fg_pct": 38.235,
+     "3p_pct": 37.5,
+     "ft_pct": 50.0,
+     "rpg": 33.0,
+     "topg": 13.0
+    }
+   },
+   "pick": "home",
+   "pick_prob": 0.996,
+   "spread": 34.3,
+   "total": 160.7,
+   "score": {
+    "home": 97.5,
+    "away": 63.2
+   },
+   "agents": {
+    "home_prob": 0.92,
+    "confidence": "medium",
+    "summary": "Ohio's 9-3 record, +2.6 rating and strong opponent-adjusted five-game stretch are the real substance here, and the home court edge adds to them. The main risk is that Bryant & Stratton has only one game on the sheet, so its strength is unknown and the 26-point rating margin leans heavily on that single 96-point-allowed loss.",
+    "huddled": false,
+    "relied_on": [
+     "efficiency",
+     "form",
+     "situational",
+     "skeptic"
+    ],
+    "rating_home_prob": 0.9745,
+    "blend_home_prob": 0.977,
+    "model_home_prob": 0.996,
+    "applied": false,
+    "notes": [
+     {
+      "role": "efficiency",
+      "home_prob": 0.93,
+      "confidence": "medium",
+      "evidence": "Ohio has a modest but real rating of +2.6 (rank 151 of 397) built on a 9-3 record, with a 5-0 recent stretch adjusted to +13.2, so the team looks genuinely better than average. The away side is unrated with only one game on the sheet, so its true strength is unknown, though its one loss was a 30-point blowout and its schedule strength of -1.3 suggests a soft opposing slate.",
+      "flag": "Away team has only one game; its rating is essentially unknown, so the confidence should be limited."
+     },
+     {
+      "role": "form",
+      "home_prob": 0.93,
+      "confidence": "medium",
+      "evidence": "Ohio is 5-0 over its last five with a +13.2 opponent-adjusted margin, which is somewhat above its season rating of +2.6, so its recent form looks better than its season numbers, though five games against this schedule is a small sample and the season rating already reflects a 9-3 record. Bryant & Stratton is 0-1 with a -31.3 adjusted last five, but that rests on a single game and is consistent with an unrated team that has barely played. Form points the same way as the rating model and adds a little, but the recent-form signal is noisy, so I would only nudge the model down slightly rather than",
+      "flag": "Ohio form is real-looking but small-sample; Bryant & Stratton has one game only."
+     },
+     {
+      "role": "situational",
+      "home_prob": 0.93,
+      "confidence": "medium",
+      "evidence": "Ohio is at home with a 4-1 home record and a neutral-site record of 1-1, so the home-court assumption of about 3.9 points is reasonable and not unusual. Away side is 0-1 with its only game on the road, and it is on 32 days of rest against Ohio's 6, a rest gap that slightly favours the home side. Ohio has played one game in the last seven days versus none for the visitor, a minor edge.",
+      "flag": "Visitor's only data point is a 96-point allowed game; the rating is unreliable, so the lead should not lean hard on the 26-point margin."
+     },
+     {
+      "role": "skeptic",
+      "home_prob": 0.93,
+      "confidence": "medium",
+      "evidence": "Ohio is 9-3 with a rating near the top of the sheet's middle tier and a strong last five adjusted for opponent, while the away side is 0-1 with a 30-point average loss and no rated games. The rating model's near-certain edge is mostly driven by the away team's one-game sample, which is thin, but the gap in ratings and form is large. The home team's 2-1 close-game record is a small caveat, not a reason to pull far from the model.",
+      "flag": "Check whether the away team's single 96-point allowed loss reflects a real gap or a weak opponent, since the away side has no rating yet."
+     }
+    ]
+   }
+  },
+  {
+   "id": "401911068",
+   "start_time": "2026-12-29T20:30Z",
+   "neutral_site": false,
+   "home": {
+    "name": "Central Michigan Chippewas",
+    "abbr": "CMU",
+    "win_prob": 0.982,
+    "stats": {
+     "record": "4-8",
+     "home_record": "2-2",
+     "road_record": "2-6",
+     "ppg": 73.5,
+     "opp_ppg": 80.7,
+     "fg_pct": 42.57,
+     "3p_pct": 31.01,
+     "ft_pct": 71.364,
+     "rpg": 36.2,
+     "topg": 13.0
+    }
+   },
+   "away": {
+    "name": "Michigan Dearborn Wolves",
+    "abbr": "UMDB",
+    "win_prob": 0.018,
+    "stats": {
+     "ppg": 79.0,
+     "fg_pct": 49.091,
+     "3p_pct": 39.286,
+     "ft_pct": 82.353,
+     "rpg": 19.0,
+     "topg": 16.0
+    }
+   },
+   "pick": "home",
+   "pick_prob": 0.982,
+   "spread": 27.1,
+   "total": 161.2,
+   "score": {
+    "home": 94.1,
+    "away": 67.1
+   },
+   "agents": {
+    "home_prob": 0.82,
+    "confidence": "medium",
+    "summary": "Central Michigan is below average at -5.3 and has lost eight straight, with an 0-5 recent stretch that looks like a genuine slump, so the model's large home edge is overstated. The main risk is that Michigan Dearborn has only one game on the sheet, so its true level is unknown and could be better than the 24-point loss suggests.",
+    "huddled": false,
+    "relied_on": [
+     "efficiency",
+     "form",
+     "situational",
+     "skeptic"
+    ],
+    "rating_home_prob": 0.946,
+    "blend_home_prob": 0.9415,
+    "model_home_prob": 0.982,
+    "applied": false,
+    "notes": [
+     {
+      "role": "efficiency",
+      "home_prob": 0.9,
+      "confidence": "medium",
+      "evidence": "Central Michigan is rated below average at -5.3 (rank 294 of 397), is 4-8 on the season, and has lost five straight with a recent adjusted margin of -13.5 and an 0-2 mark against the top 50. Michigan Dearborn is unrated with one game and a 24-point loss against a schedule the sheet shows as hard (-5.2).",
+      "flag": "Home team is weak and on an eight-game skid; the away team's unrated status keeps some uncertainty in place."
+     },
+     {
+      "role": "form",
+      "home_prob": 0.8,
+      "confidence": "medium",
+      "evidence": "Central Michigan is 0-5 over its last five with a -13.5 adjusted margin and an L8 streak, well below its season rating of -5.3, so it is playing worse than its season numbers and that looks like a real slump rather than just a hard stretch, since its schedule strength is +1.6 and it has lost eight straight. Michigan Dearborn is 0-1 with a -29.2 adjusted last five, which is a single game and not informative.",
+      "flag": "Central Michigan slump is real-looking (L8, adjusted last five far below season rating); model may be overstating home edge."
+     },
+     {
+      "role": "situational",
+      "home_prob": 0.8,
+      "confidence": "medium",
+      "evidence": "Central Michigan is 2-2 at home and 2-6 on the road, a home record that is only modestly better than its overall 4-8 mark, so the home advantage is ordinary rather than strong. The home side is on a long losing streak (L8, 0-5 in last five) and has a rating of -5.3, while the visitor is 0-1 with a single game and no established rating. Rest is 7 days for the home side versus 53 for the visitor, which is not a meaningful edge in itself.",
+      "flag": "Visitor's rating is based on one game; the lead should weigh the home team's poor recent form and the thin away sample against the model's 20-point margin."
+     },
+     {
+      "role": "skeptic",
+      "home_prob": 0.8,
+      "confidence": "medium",
+      "evidence": "Central Michigan is 4-8 with an eight-game losing streak and a negative rating, so the home side is not strong. Michigan Dearborn is 0-1 with only one game played and a 24-point average loss, so the away side's form is essentially unknown. I would trim the model's edge meaningfully because the home team's collapse and the away team's untested status both add risk.",
+      "flag": "Double-check Central Michigan's current injury or roster situation, since an eight-game skid with a negative rating makes the model's home edge look overstated."
      }
     ]
    }

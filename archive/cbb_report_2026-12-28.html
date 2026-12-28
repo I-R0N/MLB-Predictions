@@ -1,0 +1,2374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CBB Predictions — December 28, 2026 at 9:19 PM UTC</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+       background: #0f172a; color: #e2e8f0; min-height: 100vh; }
+
+/* ── Header ── */
+.header { background: linear-gradient(135deg, #1e3a8a, #1e40af);
+          padding: 1.5rem 2rem; border-bottom: 3px solid #3b82f6; }
+.header h1 { font-size: 1.8rem; font-weight: 800; color: #fff; }
+.header h1 span { color: #93c5fd; }
+.header .subtitle { color: #bfdbfe; margin-top: 0.3rem; font-size: 0.85rem; }
+.sportnav { display: flex; gap: 6px; margin-top: 0.7rem; flex-wrap: wrap; }
+.sportnav a { border: 1px solid rgba(191,219,254,0.5); border-radius: 20px;
+  padding: 3px 14px; font-size: 0.75rem; color: #bfdbfe; text-decoration: none; }
+.sportnav a.on { border-color: #fff; color: #fff; background: rgba(255,255,255,0.15); }
+.model-bar { background: #1e293b; border-bottom: 1px solid #334155;
+             padding: 0.5rem 1.5rem; display: flex; gap: 2rem;
+             justify-content: center; flex-wrap: wrap;
+             font-size: 0.78rem; color: #94a3b8; }
+.model-bar strong { color: #60a5fa; }
+
+/* ── Layout ── */
+.container { max-width: 1000px; margin: 1.5rem auto; padding: 0 1rem; }
+.section-title { font-size: 1rem; font-weight: 700; color: #94a3b8;
+                 text-transform: uppercase; letter-spacing: .08em;
+                 margin: 1.5rem 0 0.75rem; border-bottom: 1px solid #334155;
+                 padding-bottom: 0.4rem; }
+.games-count { color: #64748b; font-size: 0.8rem; text-align: right; margin-bottom: 0.75rem; }
+
+/* ── Game cards ── */
+.game-card { background: #1e293b; border: 1px solid #334155; border-radius: 10px;
+             margin-bottom: 1rem; overflow: hidden; transition: border-color .2s; }
+.game-card:hover { border-color: #3b82f6; }
+.game-header { background: #0f172a; padding: 0.7rem 1.2rem;
+               border-bottom: 1px solid #334155;
+               display: flex; justify-content: space-between;
+               align-items: center; flex-wrap: wrap; gap: 0.4rem; }
+.game-time { color: #64748b; font-size: 0.75rem; display: flex; gap: 0.5rem; align-items: center; }
+.matchup { font-weight: 700; font-size: 1rem; color: #f1f5f9; }
+.at { color: #64748b; font-weight: 400; margin: 0 0.25rem; }
+.badge { font-size: 0.6rem; padding: .15rem .45rem; border-radius: 999px;
+         font-weight: 600; letter-spacing: .05em; text-transform: uppercase; }
+.badge.neutral { background: #7c3aed22; color: #a78bfa; border: 1px solid #7c3aed44; }
+.badge.odds { background: #0f766e22; color: #2dd4bf; border: 1px solid #0f766e44; }
+
+.predictions-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 0; }
+@media(max-width:640px){ .predictions-grid { grid-template-columns: 1fr 1fr; } }
+
+.pred-section { padding: 0.8rem 1rem; border-right: 1px solid #334155; }
+.pred-section:last-child { border-right: none; }
+@media(max-width:640px){
+  .pred-section:first-child { grid-column: span 2; }
+}
+.pred-label { font-size: 0.6rem; font-weight: 700; color: #64748b;
+              text-transform: uppercase; letter-spacing: .08em; margin-bottom: 0.5rem; }
+.team-row { display: flex; align-items: center; gap: 0.4rem; margin-bottom: 0.35rem; }
+.team-name { font-size: 0.72rem; font-weight: 600; width: 72px;
+             flex-shrink: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.team-name.home { color: #60a5fa; }
+.team-name.away { color: #f87171; }
+.prob-bar-outer { flex: 1; background: #0f172a; border-radius: 3px; height: 20px; overflow: hidden; }
+.prob-bar-fill { height: 100%; border-radius: 3px; display: flex; align-items: center; min-width: 24px; }
+.prob-label { font-size: 0.68rem; font-weight: 700; color: #fff; padding: 0 5px; white-space: nowrap; }
+.compact { text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.pred-value { font-size: 1.05rem; font-weight: 800; color: #f1f5f9; margin-top: 0.15rem; }
+.pred-sub { font-size: 0.68rem; color: #64748b; margin-top: 0.15rem; }
+.pred-score { display: flex; flex-direction: column; gap: 0.25rem; margin-top: 0.15rem; }
+.team-abbr { font-size: 0.72rem; color: #94a3b8; font-weight: 600; width: 28px; display: inline-block; }
+.score-val { font-size: 1rem; font-weight: 800; color: #f1f5f9; }
+.error-card { opacity: 0.6; }
+.team-take { padding: 0.6rem 1.2rem 0.8rem; border-top: 1px solid #334155; }
+.team-summary { font-size: 0.8rem; color: #cbd5e1; margin-top: 0.25rem; line-height: 1.35; }
+.error-msg { padding: 0.7rem 1.2rem; font-size: 0.8rem; color: #f87171; }
+.no-games { text-align: center; padding: 3rem 2rem; color: #64748b; }
+
+/* ── Sportsbook comparison table ── */
+.odds-section { margin-top: 2rem; }
+.odds-table-wrap { overflow-x: auto; }
+table.odds-table { width: 100%; border-collapse: collapse; font-size: 0.82rem;
+                   background: #1e293b; border-radius: 10px; overflow: hidden; }
+table.odds-table th { background: #0f4c75; color: #7dd3fc; padding: 0.6rem 0.8rem;
+                      text-align: left; font-size: 0.68rem; text-transform: uppercase;
+                      letter-spacing: .07em; white-space: nowrap; }
+table.odds-table td { padding: 0.55rem 0.8rem; border-bottom: 1px solid #334155;
+                      vertical-align: middle; white-space: nowrap; }
+table.odds-table tr:last-child td { border-bottom: none; }
+table.odds-table tr:hover td { background: #0f172a33; }
+.moneyline { font-family: monospace; font-size: 0.78rem; color: #e2e8f0; }
+.book-pct  { color: #c084fc; font-weight: 600; }
+.model-pct { color: #60a5fa; font-weight: 600; }
+.edge-pos  { color: #34d399; font-weight: 700; }
+.edge-neg  { color: #f87171; font-weight: 700; }
+.edge-neutral { color: #94a3b8; }
+.sig-edge  { background: #05966910; }
+.bk-label  { font-size: 0.65rem; color: #64748b; }
+.tag-edge { display: inline-block; padding: .1rem .4rem; border-radius: 4px;
+            font-size: 0.65rem; font-weight: 700; letter-spacing: .04em;
+            text-transform: uppercase; }
+.tag-edge.pos { background: #05966930; color: #34d399; }
+.tag-edge.neg { background: #dc262630; color: #f87171; }
+
+/* ── Footer ── */
+.footer { text-align: center; color: #334155; font-size: 0.7rem; padding: 1.5rem; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>🏀 NCAA <span>Basketball Predictions</span></h1>
+  <div class="subtitle">Generated December 28, 2026 at 9:19 PM UTC &nbsp;·&nbsp; Next 24 hours</div>
+  <div class="sportnav"><a href="index.html">All sports</a><a id="nav-mlb" href="mlb.html">MLB</a><a id="nav-nfl" href="nfl.html">NFL</a><a id="nav-nba" href="nba.html">NBA</a><a class="on" href="#">CBB</a></div>
+</div>
+
+<div class="model-bar">
+  <span>Win chances: <strong>Team ratings from 2,761 games this season</strong></span><span>Totals: <strong>Network trained 2026-12-24</strong></span>
+  
+</div>
+
+<div class="container">
+  <div class="games-count">43 of 44 games with model predictions</div>
+  
+        <div class="game-card">
+          <div class="game-header">
+            <div class="game-time">Mon 3:00 PM ET  </div>
+            <div class="matchup">Truett McConnell Bears <span class="at">@</span> North Carolina Central Eagles</div>
+          </div>
+          <div class="predictions-grid">
+            <div class="pred-section">
+              <div class="pred-label">Win Probability</div>
+              <div class="team-row">
+                <span class="team-name away">Truett McCon</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:2%; background:#6b7280;">
+        <span class="prob-label">2%</span>
+      </div>
+    </div>
+              </div>
+              <div class="team-row">
+                <span class="team-name home">North Caroli</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:97%; background:#2563eb;">
+        <span class="prob-label">97%</span>
+      </div>
+    </div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Spread</div>
+              <div class="pred-value" style="font-size:.9rem"><strong>North Caro</strong> -30.7</div>
+              <div class="pred-sub">by 30.7 pts</div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Proj. Score</div>
+              <div class="pred-score">
+                <div><span class="team-abbr">TMCN</span>
+                     <span class="score-val">62</span></div>
+                <div><span class="team-abbr">NCCU</span>
+                     <span class="score-val">93</span></div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">O/U Total</div>
+              <div class="pred-value">155.8</div>
+              <div class="pred-sub">combined pts</div>
+            </div>
+          </div>
+        </div>
+        <div class="game-card">
+          <div class="game-header">
+            <div class="game-time">Mon 3:00 PM ET  </div>
+            <div class="matchup">Florida Tech Panthers <span class="at">@</span> Florida Gulf Coast Eagles</div>
+          </div>
+          <div class="predictions-grid">
+            <div class="pred-section">
+              <div class="pred-label">Win Probability</div>
+              <div class="team-row">
+                <span class="team-name away">Florida Tech</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:2%; background:#6b7280;">
+        <span class="prob-label">2%</span>
+      </div>
+    </div>
+              </div>
+              <div class="team-row">
+                <span class="team-name home">Florida Gulf</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:97%; background:#2563eb;">
+        <span class="prob-label">97%</span>
+      </div>
+    </div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Spread</div>
+              <div class="pred-value" style="font-size:.9rem"><strong>Florida Gu</strong> -26.2</div>
+              <div class="pred-sub">by 26.2 pts</div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Proj. Score</div>
+              <div class="pred-score">
+                <div><span class="team-abbr">FIT</span>
+                     <span class="score-val">60</span></div>
+                <div><span class="team-abbr">FGCU</span>
+                     <span class="score-val">86</span></div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">O/U Total</div>
+              <div class="pred-value">146.4</div>
+              <div class="pred-sub">combined pts</div>
+            </div>
+          </div>
+        </div>
+        <div class="game-card">
+          <div class="game-header">
+            <div class="game-time">Mon 3:00 PM ET  </div>
+            <div class="matchup">Fort Lauderdale Eagles <span class="at">@</span> Jacksonville Dolphins</div>
+          </div>
+          <div class="predictions-grid">
+            <div class="pred-section">
+              <div class="pred-label">Win Probability</div>
+              <div class="team-row">
+                <span class="team-name away">Fort Lauderd</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:0%; background:#6b7280;">
+        <span class="prob-label">0%</span>
+      </div>
+    </div>
+              </div>
+              <div class="team-row">
+                <span class="team-name home">Jacksonville</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:99%; background:#2563eb;">
+        <span class="prob-label">99%</span>
+      </div>
+    </div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Spread</div>
+              <div class="pred-value" style="font-size:.9rem"><strong>Jacksonvil</strong> -36.3</div>
+              <div class="pred-sub">by 36.3 pts</div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Proj. Score</div>
+              <div class="pred-score">
+                <div><span class="team-abbr">UFTL</span>
+                     <span class="score-val">60</span></div>
+                <div><span class="team-abbr">JAX</span>
+                     <span class="score-val">97</span></div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">O/U Total</div>
+              <div class="pred-value">157.2</div>
+              <div class="pred-sub">combined pts</div>
+            </div>
+          </div>
+        </div>
+        <div class="game-card">
+          <div class="game-header">
+            <div class="game-time">Mon 3:00 PM ET  </div>
+            <div class="matchup">Roberts Wesleyan Redhawks <span class="at">@</span> St. Bonaventure Bonnies</div>
+          </div>
+          <div class="predictions-grid">
+            <div class="pred-section">
+              <div class="pred-label">Win Probability</div>
+              <div class="team-row">
+                <span class="team-name away">Roberts Wesl</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:0%; background:#6b7280;">
+        <span class="prob-label">0%</span>
+      </div>
+    </div>
+              </div>
+              <div class="team-row">
+                <span class="team-name home">St. Bonavent</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:100%; background:#2563eb;">
+        <span class="prob-label">100%</span>
+      </div>
+    </div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Spread</div>
+              <div class="pred-value" style="font-size:.9rem"><strong>St. Bonave</strong> -48.7</div>
+              <div class="pred-sub">by 48.7 pts</div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Proj. Score</div>
+              <div class="pred-score">
+                <div><span class="team-abbr">RWC</span>
+                     <span class="score-val">53</span></div>
+                <div><span class="team-abbr">SBU</span>
+                     <span class="score-val">101</span></div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">O/U Total</div>
+              <div class="pred-value">154.1</div>
+              <div class="pred-sub">combined pts</div>
+            </div>
+          </div>
+        </div>
+        <div class="game-card">
+          <div class="game-header">
+            <div class="game-time">Mon 3:00 PM ET  </div>
+            <div class="matchup">Virginia Lynchburg Dragons <span class="at">@</span> South Carolina Upstate Spartans</div>
+          </div>
+          <div class="predictions-grid">
+            <div class="pred-section">
+              <div class="pred-label">Win Probability</div>
+              <div class="team-row">
+                <span class="team-name away">Virginia Lyn</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:0%; background:#6b7280;">
+        <span class="prob-label">0%</span>
+      </div>
+    </div>
+              </div>
+              <div class="team-row">
+                <span class="team-name home">South Caroli</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:99%; background:#2563eb;">
+        <span class="prob-label">99%</span>
+      </div>
+    </div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Spread</div>
+              <div class="pred-value" style="font-size:.9rem"><strong>South Caro</strong> -46.3</div>
+              <div class="pred-sub">by 46.3 pts</div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Proj. Score</div>
+              <div class="pred-score">
+                <div><span class="team-abbr">VUL</span>
+                     <span class="score-val">61</span></div>
+                <div><span class="team-abbr">UPST</span>
+                     <span class="score-val">107</span></div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">O/U Total</div>
+              <div class="pred-value">168.2</div>
+              <div class="pred-sub">combined pts</div>
+            </div>
+          </div>
+        </div>
+        <div class="game-card">
+          <div class="game-header">
+            <div class="game-time">Mon 4:00 PM ET  </div>
+            <div class="matchup">College of Biblical Studies Ambassadors <span class="at">@</span> Grambling Tigers</div>
+          </div>
+          <div class="predictions-grid">
+            <div class="pred-section">
+              <div class="pred-label">Win Probability</div>
+              <div class="team-row">
+                <span class="team-name away">College of B</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:2%; background:#6b7280;">
+        <span class="prob-label">2%</span>
+      </div>
+    </div>
+              </div>
+              <div class="team-row">
+                <span class="team-name home">Grambling Ti</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:97%; background:#2563eb;">
+        <span class="prob-label">97%</span>
+      </div>
+    </div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Spread</div>
+              <div class="pred-value" style="font-size:.9rem"><strong>Grambling </strong> -21.8</div>
+              <div class="pred-sub">by 21.8 pts</div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Proj. Score</div>
+              <div class="pred-score">
+                <div><span class="team-abbr">CBS</span>
+                     <span class="score-val">70</span></div>
+                <div><span class="team-abbr">GRAM</span>
+                     <span class="score-val">92</span></div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">O/U Total</div>
+              <div class="pred-value">162.5</div>
+              <div class="pred-sub">combined pts</div>
+            </div>
+          </div>
+          <div class="team-take">
+            <div class="pred-label">Agent team: Grambling Tigers 89% (medium confidence)</div>
+            <div class="team-summary">Grambling is a modest but clearly better side, rated -2.7 with an average margin near even, while College of Biblical Studies is 0-6 and ranked 366th. The away side&#x27;s form is poor against its own rating, which supports a lopsided line. The main risk is that the home side&#x27;s ordinary 7-6 form and 0-3 record against top-50 teams leave it less dominant than the rating implies.</div>
+          </div>
+        </div>
+        <div class="game-card">
+          <div class="game-header">
+            <div class="game-time">Mon 4:00 PM ET  </div>
+            <div class="matchup">Southern New Orleans Knights <span class="at">@</span> Southern Jaguars</div>
+          </div>
+          <div class="predictions-grid">
+            <div class="pred-section">
+              <div class="pred-label">Win Probability</div>
+              <div class="team-row">
+                <span class="team-name away">Southern New</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:3%; background:#6b7280;">
+        <span class="prob-label">3%</span>
+      </div>
+    </div>
+              </div>
+              <div class="team-row">
+                <span class="team-name home">Southern Jag</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:96%; background:#2563eb;">
+        <span class="prob-label">96%</span>
+      </div>
+    </div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Spread</div>
+              <div class="pred-value" style="font-size:.9rem"><strong>Southern J</strong> -21.9</div>
+              <div class="pred-sub">by 21.9 pts</div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Proj. Score</div>
+              <div class="pred-score">
+                <div><span class="team-abbr">SUNO</span>
+                     <span class="score-val">68</span></div>
+                <div><span class="team-abbr">SOU</span>
+                     <span class="score-val">90</span></div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">O/U Total</div>
+              <div class="pred-value">157.8</div>
+              <div class="pred-sub">combined pts</div>
+            </div>
+          </div>
+          <div class="team-take">
+            <div class="pred-label">Agent team: Southern Jaguars 82% (low confidence)</div>
+            <div class="team-summary">Southern is 2-11 and rated 278th, with an average margin of -16.3 and an 0-5 record against top-50 teams, so it is poor but still ahead of an away side with two games and a -16.5 margin. The main risk is that both teams are weak and the home court advantage is the main thing separating them.</div>
+          </div>
+        </div>
+        <div class="game-card">
+          <div class="game-header">
+            <div class="game-time">Mon 4:00 PM ET  </div>
+            <div class="matchup">Morris Hornets <span class="at">@</span> Winthrop Eagles</div>
+          </div>
+          <div class="predictions-grid">
+            <div class="pred-section">
+              <div class="pred-label">Win Probability</div>
+              <div class="team-row">
+                <span class="team-name away">Morris Horne</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:0%; background:#6b7280;">
+        <span class="prob-label">0%</span>
+      </div>
+    </div>
+              </div>
+              <div class="team-row">
+                <span class="team-name home">Winthrop Eag</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:99%; background:#2563eb;">
+        <span class="prob-label">99%</span>
+      </div>
+    </div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Spread</div>
+              <div class="pred-value" style="font-size:.9rem"><strong>Winthrop E</strong> -32.0</div>
+              <div class="pred-sub">by 32.0 pts</div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Proj. Score</div>
+              <div class="pred-score">
+                <div><span class="team-abbr">MRRS</span>
+                     <span class="score-val">69</span></div>
+                <div><span class="team-abbr">WIN</span>
+                     <span class="score-val">101</span></div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">O/U Total</div>
+              <div class="pred-value">170.1</div>
+              <div class="pred-sub">combined pts</div>
+            </div>
+          </div>
+          <div class="team-take">
+            <div class="pred-label">Agent team: Winthrop Eagles 92% (medium confidence)</div>
+            <div class="team-summary">Winthrop is rated -4.4 and is only 4-11, so it is not strong, but Morris is unrated with one 39-point loss on the sheet. The rating model&#x27;s very high line rests mostly on that single game, so I trim it. The main risk is that the home side&#x27;s close-game losses and modest form leave the favourite less safe than the model implies.</div>
+          </div>
+        </div>
+        <div class="game-card">
+          <div class="game-header">
+            <div class="game-time">Mon 6:00 PM ET  </div>
+            <div class="matchup">Columbia (SC) Fighting Koalas <span class="at">@</span> UNC Wilmington Seahawks</div>
+          </div>
+          <div class="predictions-grid">
+            <div class="pred-section">
+              <div class="pred-label">Win Probability</div>
+              <div class="team-row">
+                <span class="team-name away">Columbia (SC</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:0%; background:#6b7280;">
+        <span class="prob-label">0%</span>
+      </div>
+    </div>
+              </div>
+              <div class="team-row">
+                <span class="team-name home">UNC Wilmingt</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:99%; background:#2563eb;">
+        <span class="prob-label">99%</span>
+      </div>
+    </div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Spread</div>
+              <div class="pred-value" style="font-size:.9rem"><strong>UNC Wilmin</strong> -41.7</div>
+              <div class="pred-sub">by 41.7 pts</div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Proj. Score</div>
+              <div class="pred-score">
+                <div><span class="team-abbr">CCSC</span>
+                     <span class="score-val">51</span></div>
+                <div><span class="team-abbr">UNCW</span>
+                     <span class="score-val">92</span></div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">O/U Total</div>
+              <div class="pred-value">143.3</div>
+              <div class="pred-sub">combined pts</div>
+            </div>
+          </div>
+          <div class="team-take">
+            <div class="pred-label">Agent team: UNC Wilmington Seahawks 95% (medium confidence)</div>
+            <div class="team-summary">UNC Wilmington&#x27;s 12-1 record, +7.0 rating and 5-0 last five with a +12.7 opponent-adjusted margin make it the clear side against a Columbia (SC) team with one game on the sheet, a 35-point loss. The main risk is that the away side&#x27;s rating is essentially unknown, so the size of the blowout is uncertain even if the direction is clear.</div>
+          </div>
+        </div>
+        <div class="game-card">
+          <div class="game-header">
+            <div class="game-time">Mon 6:00 PM ET  </div>
+            <div class="matchup">Lynchburg Hornets <span class="at">@</span> Longwood Lancers</div>
+          </div>
+          <div class="predictions-grid">
+            <div class="pred-section">
+              <div class="pred-label">Win Probability</div>
+              <div class="team-row">
+                <span class="team-name away">Lynchburg Ho</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:1%; background:#6b7280;">
+        <span class="prob-label">1%</span>
+      </div>
+    </div>
+              </div>
+              <div class="team-row">
+                <span class="team-name home">Longwood Lan</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:98%; background:#2563eb;">
+        <span class="prob-label">98%</span>
+      </div>
+    </div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Spread</div>
+              <div class="pred-value" style="font-size:.9rem"><strong>Longwood L</strong> -29.4</div>
+              <div class="pred-sub">by 29.4 pts</div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Proj. Score</div>
+              <div class="pred-score">
+                <div><span class="team-abbr">LYBG</span>
+                     <span class="score-val">63</span></div>
+                <div><span class="team-abbr">LONG</span>
+                     <span class="score-val">92</span></div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">O/U Total</div>
+              <div class="pred-value">155.5</div>
+              <div class="pred-sub">combined pts</div>
+            </div>
+          </div>
+          <div class="team-take">
+            <div class="pred-label">Agent team: Longwood Lancers 58% (low confidence)</div>
+            <div class="team-summary">Longwood is a mediocre home side at 8-7 with a -1.4 rating, and its 7-0 home record is offset by a 1-7 road mark and a 2-3 last five. Lynchburg has no games on the sheet, so the lean toward the home team rests almost entirely on home-court split and could easily flip.</div>
+          </div>
+        </div>
+        <div class="game-card">
+          <div class="game-header">
+            <div class="game-time">Mon 6:00 PM ET  </div>
+            <div class="matchup">Evergreen State Geoducks <span class="at">@</span> Portland Pilots</div>
+          </div>
+          <div class="predictions-grid">
+            <div class="pred-section">
+              <div class="pred-label">Win Probability</div>
+              <div class="team-row">
+                <span class="team-name away">Evergreen St</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:1%; background:#6b7280;">
+        <span class="prob-label">1%</span>
+      </div>
+    </div>
+              </div>
+              <div class="team-row">
+                <span class="team-name home">Portland Pil</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:98%; background:#2563eb;">
+        <span class="prob-label">98%</span>
+      </div>
+    </div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Spread</div>
+              <div class="pred-value" style="font-size:.9rem"><strong>Portland P</strong> -28.4</div>
+              <div class="pred-sub">by 28.4 pts</div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Proj. Score</div>
+              <div class="pred-score">
+                <div><span class="team-abbr">ESC</span>
+                     <span class="score-val">62</span></div>
+                <div><span class="team-abbr">PORT</span>
+                     <span class="score-val">90</span></div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">O/U Total</div>
+              <div class="pred-value">151.7</div>
+              <div class="pred-sub">combined pts</div>
+            </div>
+          </div>
+          <div class="team-take">
+            <div class="pred-label">Agent team: Portland Pilots 87% (medium confidence)</div>
+            <div class="team-summary">Portland is a rated but mediocre home team at 7-8 with a -2.2 rating and a 2-3 home record, while Evergreen State&#x27;s only evidence is one 54-point loss. The rating model&#x27;s 18-point gap is likely too large given the home side&#x27;s weak home form, so the lean is toward Portland but pulled back substantially.</div>
+          </div>
+        </div>
+        <div class="game-card">
+          <div class="game-header">
+            <div class="game-time">Mon 6:00 PM ET  </div>
+            <div class="matchup">Charleston Southern Buccaneers <span class="at">@</span> Old Dominion Monarchs</div>
+          </div>
+          <div class="predictions-grid">
+            <div class="pred-section">
+              <div class="pred-label">Win Probability</div>
+              <div class="team-row">
+                <span class="team-name away">Charleston S</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:15%; background:#6b7280;">
+        <span class="prob-label">15%</span>
+      </div>
+    </div>
+              </div>
+              <div class="team-row">
+                <span class="team-name home">Old Dominion</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:84%; background:#2563eb;">
+        <span class="prob-label">84%</span>
+      </div>
+    </div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Spread</div>
+              <div class="pred-value" style="font-size:.9rem"><strong>Old Domini</strong> -11.3</div>
+              <div class="pred-sub">by 11.3 pts</div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Proj. Score</div>
+              <div class="pred-score">
+                <div><span class="team-abbr">CHSO</span>
+                     <span class="score-val">67</span></div>
+                <div><span class="team-abbr">ODU</span>
+                     <span class="score-val">79</span></div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">O/U Total</div>
+              <div class="pred-value">145.9</div>
+              <div class="pred-sub">combined pts</div>
+            </div>
+          </div>
+          <div class="team-take">
+            <div class="pred-label">Agent team: Old Dominion Monarchs 82% (high confidence)</div>
+            <div class="team-summary">Old Dominion&#x27;s rating of +5.1 and 7-0 home record set against Charleston Southern&#x27;s -3.3 rating and 1-7 road mark make a real rating gap, and the adjusted last-five numbers agree. The main risk is Charleston Southern&#x27;s strong raw last five and Old Dominion&#x27;s 0-2 record against top-50 teams.</div>
+          </div>
+        </div>
+        <div class="game-card">
+          <div class="game-header">
+            <div class="game-time">Mon 8:00 PM ET  </div>
+            <div class="matchup">Jackson State Tigers <span class="at">@</span> Ole Miss Rebels</div>
+          </div>
+          <div class="predictions-grid">
+            <div class="pred-section">
+              <div class="pred-label">Win Probability</div>
+              <div class="team-row">
+                <span class="team-name away">Jackson Stat</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:0%; background:#6b7280;">
+        <span class="prob-label">0%</span>
+      </div>
+    </div>
+              </div>
+              <div class="team-row">
+                <span class="team-name home">Ole Miss Reb</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:99%; background:#2563eb;">
+        <span class="prob-label">99%</span>
+      </div>
+    </div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Spread</div>
+              <div class="pred-value" style="font-size:.9rem"><strong>Ole Miss R</strong> -32.0</div>
+              <div class="pred-sub">by 32.0 pts</div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Proj. Score</div>
+              <div class="pred-score">
+                <div><span class="team-abbr">JKST</span>
+                     <span class="score-val">59</span></div>
+                <div><span class="team-abbr">MISS</span>
+                     <span class="score-val">91</span></div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">O/U Total</div>
+              <div class="pred-value">149.3</div>
+              <div class="pred-sub">combined pts</div>
+            </div>
+          </div>
+          <div class="team-take">
+            <div class="pred-label">Agent team: Ole Miss Rebels 97% (high confidence)</div>
+            <div class="team-summary">Ole Miss is rated seventh at +19.2 with a 12-1 record and a 5-0 last five, against a Jackson State side at 2-11 with an 0-5 record against the top 50. The quality gap is large and well sampled on both sides, and the risk review found little to dispute.</div>
+          </div>
+        </div>
+        <div class="game-card">
+          <div class="game-header">
+            <div class="game-time">Mon 8:00 PM ET  </div>
+            <div class="matchup">Gardner-Webb Runnin' Bulldogs <span class="at">@</span> Kentucky Wildcats</div>
+          </div>
+          <div class="predictions-grid">
+            <div class="pred-section">
+              <div class="pred-label">Win Probability</div>
+              <div class="team-row">
+                <span class="team-name away">Gardner-Webb</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:0%; background:#6b7280;">
+        <span class="prob-label">0%</span>
+      </div>
+    </div>
+              </div>
+              <div class="team-row">
+                <span class="team-name home">Kentucky Wil</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:99%; background:#2563eb;">
+        <span class="prob-label">99%</span>
+      </div>
+    </div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Spread</div>
+              <div class="pred-value" style="font-size:.9rem"><strong>Kentucky W</strong> -29.3</div>
+              <div class="pred-sub">by 29.3 pts</div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Proj. Score</div>
+              <div class="pred-score">
+                <div><span class="team-abbr">GWEB</span>
+                     <span class="score-val">60</span></div>
+                <div><span class="team-abbr">UK</span>
+                     <span class="score-val">89</span></div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">O/U Total</div>
+              <div class="pred-value">149.3</div>
+              <div class="pred-sub">combined pts</div>
+            </div>
+          </div>
+          <div class="team-take">
+            <div class="pred-label">Agent team: Kentucky Wildcats 94% (high confidence)</div>
+            <div class="team-summary">Kentucky is rated 39th at +12.3 with a 5-0 last five and an adjusted last-five margin of +22.7, while Gardner-Webb is 4-10 with a 0-7 road record. The main caution is Kentucky&#x27;s 2-3 record against top-50 opponents, which suggests it is less dominant than its margin implies.</div>
+          </div>
+        </div>
+        <div class="game-card">
+          <div class="game-header">
+            <div class="game-time">Mon 8:00 PM ET  </div>
+            <div class="matchup">Mobile Rams <span class="at">@</span> South Alabama Jaguars</div>
+          </div>
+          <div class="predictions-grid">
+            <div class="pred-section">
+              <div class="pred-label">Win Probability</div>
+              <div class="team-row">
+                <span class="team-name away">Mobile Rams</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:2%; background:#6b7280;">
+        <span class="prob-label">2%</span>
+      </div>
+    </div>
+              </div>
+              <div class="team-row">
+                <span class="team-name home">South Alabam</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:98%; background:#2563eb;">
+        <span class="prob-label">98%</span>
+      </div>
+    </div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Spread</div>
+              <div class="pred-value" style="font-size:.9rem"><strong>South Alab</strong> -28.9</div>
+              <div class="pred-sub">by 28.9 pts</div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Proj. Score</div>
+              <div class="pred-score">
+                <div><span class="team-abbr">MOBL</span>
+                     <span class="score-val">59</span></div>
+                <div><span class="team-abbr">USA</span>
+                     <span class="score-val">88</span></div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">O/U Total</div>
+              <div class="pred-value">146.2</div>
+              <div class="pred-sub">combined pts</div>
+            </div>
+          </div>
+          <div class="team-take">
+            <div class="pred-label">Agent team: South Alabama Jaguars 50% (low confidence)</div>
+            <div class="team-summary">South Alabama is a rated 7-7 side at -3.5 that is in a slump with a 2-3 last five and a -10.5 adjusted margin, while Mobile has no games on the sheet at all. The slump argues slightly against the home team, but the unmeasured away side leaves this close to a coin flip.</div>
+          </div>
+        </div>
+        <div class="game-card">
+          <div class="game-header">
+            <div class="game-time">Mon 8:00 PM ET  </div>
+            <div class="matchup">Notre Dame (MD) Gators <span class="at">@</span> James Madison Dukes</div>
+          </div>
+          <div class="predictions-grid">
+            <div class="pred-section">
+              <div class="pred-label">Win Probability</div>
+              <div class="team-row">
+                <span class="team-name away">Notre Dame (</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:0%; background:#6b7280;">
+        <span class="prob-label">0%</span>
+      </div>
+    </div>
+              </div>
+              <div class="team-row">
+                <span class="team-name home">James Madiso</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:99%; background:#2563eb;">
+        <span class="prob-label">99%</span>
+      </div>
+    </div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Spread</div>
+              <div class="pred-value" style="font-size:.9rem"><strong>James Madi</strong> -36.1</div>
+              <div class="pred-sub">by 36.1 pts</div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Proj. Score</div>
+              <div class="pred-score">
+                <div><span class="team-abbr">NDMD</span>
+                     <span class="score-val">63</span></div>
+                <div><span class="team-abbr">JMU</span>
+                     <span class="score-val">99</span></div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">O/U Total</div>
+              <div class="pred-value">161.5</div>
+              <div class="pred-sub">combined pts</div>
+            </div>
+          </div>
+          <div class="team-take">
+            <div class="pred-label">Agent team: James Madison Dukes 94% (medium confidence)</div>
+            <div class="team-summary">James Madison is 10-4 with a +6.1 rating and a 4-1 last five, while Notre Dame (MD) has two games on the sheet, both large losses, and no rating. The lean toward the home team is clear, but two games is too small a sample to trust the size of the blowout the model implies.</div>
+          </div>
+        </div>
+        <div class="game-card">
+          <div class="game-header">
+            <div class="game-time">Mon 8:00 PM ET  </div>
+            <div class="matchup">Columbia International Rams <span class="at">@</span> Presbyterian Blue Hose</div>
+          </div>
+          <div class="predictions-grid">
+            <div class="pred-section">
+              <div class="pred-label">Win Probability</div>
+              <div class="team-row">
+                <span class="team-name away">Columbia Int</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:0%; background:#6b7280;">
+        <span class="prob-label">0%</span>
+      </div>
+    </div>
+              </div>
+              <div class="team-row">
+                <span class="team-name home">Presbyterian</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:99%; background:#2563eb;">
+        <span class="prob-label">99%</span>
+      </div>
+    </div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Spread</div>
+              <div class="pred-value" style="font-size:.9rem"><strong>Presbyteri</strong> -30.4</div>
+              <div class="pred-sub">by 30.4 pts</div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Proj. Score</div>
+              <div class="pred-score">
+                <div><span class="team-abbr">CIU</span>
+                     <span class="score-val">57</span></div>
+                <div><span class="team-abbr">PRES</span>
+                     <span class="score-val">87</span></div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">O/U Total</div>
+              <div class="pred-value">144.3</div>
+              <div class="pred-sub">combined pts</div>
+            </div>
+          </div>
+          <div class="team-take">
+            <div class="pred-label">Agent team: Presbyterian Blue Hose 90% (medium confidence)</div>
+            <div class="team-summary">Presbyterian is a modest home side at 6-8 with a -2.1 rating, though its 5-1 home record and +4.6 adjusted last five support it at home. Columbia International has a single 37-point loss and no rating, so the home lean is clear but the model&#x27;s near-certainty depends on the unrated away side really being poor.</div>
+          </div>
+        </div>
+        <div class="game-card">
+          <div class="game-header">
+            <div class="game-time">Mon 8:00 PM ET  </div>
+            <div class="matchup">Pfeiffer Falcons <span class="at">@</span> High Point Panthers</div>
+          </div>
+          <div class="predictions-grid">
+            <div class="pred-section">
+              <div class="pred-label">Win Probability</div>
+              <div class="team-row">
+                <span class="team-name away">Pfeiffer Fal</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:0%; background:#6b7280;">
+        <span class="prob-label">0%</span>
+      </div>
+    </div>
+              </div>
+              <div class="team-row">
+                <span class="team-name home">High Point P</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:100%; background:#2563eb;">
+        <span class="prob-label">100%</span>
+      </div>
+    </div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Spread</div>
+              <div class="pred-value" style="font-size:.9rem"><strong>High Point</strong> -44.6</div>
+              <div class="pred-sub">by 44.6 pts</div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Proj. Score</div>
+              <div class="pred-score">
+                <div><span class="team-abbr">PFEI</span>
+                     <span class="score-val">61</span></div>
+                <div><span class="team-abbr">HPU</span>
+                     <span class="score-val">106</span></div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">O/U Total</div>
+              <div class="pred-value">166.7</div>
+              <div class="pred-sub">combined pts</div>
+            </div>
+          </div>
+          <div class="team-take">
+            <div class="pred-label">Agent team: High Point Panthers 96% (medium confidence)</div>
+            <div class="team-summary">High Point is 14-1 with a +11.1 rating, a 10-0 home record and a 4-1 last five, while Pfeiffer has one game on the sheet, a 56-point loss, and no rating. The home side is strongly favoured, but the size of the margin rests on a single away game that could be an outlier.</div>
+          </div>
+        </div>
+        <div class="game-card">
+          <div class="game-header">
+            <div class="game-time">Mon 8:30 PM ET  </div>
+            <div class="matchup">Mississippi Valley State Delta Devils <span class="at">@</span> Texas Tech Red Raiders</div>
+          </div>
+          <div class="predictions-grid">
+            <div class="pred-section">
+              <div class="pred-label">Win Probability</div>
+              <div class="team-row">
+                <span class="team-name away">Mississippi </span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:0%; background:#6b7280;">
+        <span class="prob-label">0%</span>
+      </div>
+    </div>
+              </div>
+              <div class="team-row">
+                <span class="team-name home">Texas Tech R</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:99%; background:#2563eb;">
+        <span class="prob-label">99%</span>
+      </div>
+    </div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Spread</div>
+              <div class="pred-value" style="font-size:.9rem"><strong>Texas Tech</strong> -31.4</div>
+              <div class="pred-sub">by 31.4 pts</div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Proj. Score</div>
+              <div class="pred-score">
+                <div><span class="team-abbr">MVSU</span>
+                     <span class="score-val">54</span></div>
+                <div><span class="team-abbr">TTU</span>
+                     <span class="score-val">85</span></div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">O/U Total</div>
+              <div class="pred-value">138.4</div>
+              <div class="pred-sub">combined pts</div>
+            </div>
+          </div>
+          <div class="team-take">
+            <div class="pred-label">Agent team: Texas Tech Red Raiders 96% (high confidence)</div>
+            <div class="team-summary">Texas Tech&#x27;s rating of +13.0 and strong adjusted last five against a winless Mississippi Valley State side (0-12, rating -7.0) make the home side a heavy favourite. The main risk is only the small sample of Texas Tech&#x27;s recent five games, though the season numbers point the same way.</div>
+          </div>
+        </div>
+        <div class="game-card">
+          <div class="game-header">
+            <div class="game-time">Mon 8:30 PM ET  </div>
+            <div class="matchup">Bethel (TN) Wildcats <span class="at">@</span> Western Kentucky Hilltoppers</div>
+          </div>
+          <div class="predictions-grid">
+            <div class="pred-section">
+              <div class="pred-label">Win Probability</div>
+              <div class="team-row">
+                <span class="team-name away">Bethel (TN) </span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:0%; background:#6b7280;">
+        <span class="prob-label">0%</span>
+      </div>
+    </div>
+              </div>
+              <div class="team-row">
+                <span class="team-name home">Western Kent</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:99%; background:#2563eb;">
+        <span class="prob-label">99%</span>
+      </div>
+    </div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Spread</div>
+              <div class="pred-value" style="font-size:.9rem"><strong>Western Ke</strong> -39.0</div>
+              <div class="pred-sub">by 39.0 pts</div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Proj. Score</div>
+              <div class="pred-score">
+                <div><span class="team-abbr">BTTN</span>
+                     <span class="score-val">58</span></div>
+                <div><span class="team-abbr">WKU</span>
+                     <span class="score-val">97</span></div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">O/U Total</div>
+              <div class="pred-value">154.4</div>
+              <div class="pred-sub">combined pts</div>
+            </div>
+          </div>
+          <div class="team-take">
+            <div class="pred-label">Agent team: Western Kentucky Hilltoppers 84% (medium confidence)</div>
+            <div class="team-summary">Western Kentucky is rated +9.2 with a 6-0 home record and a 4-1 last five, which supports a home win. The key risk is that Bethel has no rating or record on the sheet, so the away side is largely unknown and the favourite&#x27;s 1-2 close-game record hints it may be less dominant than it looks.</div>
+          </div>
+        </div>
+        <div class="game-card">
+          <div class="game-header">
+            <div class="game-time">Mon 8:30 PM ET  </div>
+            <div class="matchup">Stetson Hatters <span class="at">@</span> Central Arkansas Bears</div>
+          </div>
+          <div class="predictions-grid">
+            <div class="pred-section">
+              <div class="pred-label">Win Probability</div>
+              <div class="team-row">
+                <span class="team-name away">Stetson Hatt</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:10%; background:#6b7280;">
+        <span class="prob-label">10%</span>
+      </div>
+    </div>
+              </div>
+              <div class="team-row">
+                <span class="team-name home">Central Arka</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:89%; background:#2563eb;">
+        <span class="prob-label">89%</span>
+      </div>
+    </div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Spread</div>
+              <div class="pred-value" style="font-size:.9rem"><strong>Central Ar</strong> -14.1</div>
+              <div class="pred-sub">by 14.1 pts</div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Proj. Score</div>
+              <div class="pred-score">
+                <div><span class="team-abbr">STET</span>
+                     <span class="score-val">66</span></div>
+                <div><span class="team-abbr">CARK</span>
+                     <span class="score-val">80</span></div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">O/U Total</div>
+              <div class="pred-value">147.0</div>
+              <div class="pred-sub">combined pts</div>
+            </div>
+          </div>
+          <div class="team-take">
+            <div class="pred-label">Agent team: Central Arkansas Bears 88% (medium confidence)</div>
+            <div class="team-summary">Central Arkansas is rated +5.6 with a 5-0 last five and a 6-0 home record, against a Stetson side that is 0-9 on the road with a -5.6 rating. The main risk is that the hot five-game run came against a schedule of near-zero strength and the home side has no top-50 wins.</div>
+          </div>
+        </div>
+        <div class="game-card">
+          <div class="game-header">
+            <div class="game-time">Mon 8:30 PM ET  </div>
+            <div class="matchup">Campbell Fighting Camels <span class="at">@</span> Mississippi State Bulldogs</div>
+          </div>
+          <div class="predictions-grid">
+            <div class="pred-section">
+              <div class="pred-label">Win Probability</div>
+              <div class="team-row">
+                <span class="team-name away">Campbell Fig</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:11%; background:#6b7280;">
+        <span class="prob-label">11%</span>
+      </div>
+    </div>
+              </div>
+              <div class="team-row">
+                <span class="team-name home">Mississippi </span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:88%; background:#2563eb;">
+        <span class="prob-label">88%</span>
+      </div>
+    </div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Spread</div>
+              <div class="pred-value" style="font-size:.9rem"><strong>Mississipp</strong> -13.6</div>
+              <div class="pred-sub">by 13.6 pts</div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Proj. Score</div>
+              <div class="pred-score">
+                <div><span class="team-abbr">CAM</span>
+                     <span class="score-val">66</span></div>
+                <div><span class="team-abbr">MSST</span>
+                     <span class="score-val">80</span></div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">O/U Total</div>
+              <div class="pred-value">146.0</div>
+              <div class="pred-sub">combined pts</div>
+            </div>
+          </div>
+          <div class="team-take">
+            <div class="pred-label">Agent team: Mississippi State Bulldogs 85% (medium confidence)</div>
+            <div class="team-summary">Mississippi State&#x27;s rating of +11.2 and strong adjusted last five outweigh Campbell&#x27;s +2.1 rating and 4-7 road record. The risk is that Campbell has been close in several games and the home side is 0-1 against the top 50, so the margin is less certain than the rating suggests.</div>
+          </div>
+        </div>
+        <div class="game-card">
+          <div class="game-header">
+            <div class="game-time">Mon 9:00 PM ET  </div>
+            <div class="matchup">Washington State Cougars <span class="at">@</span> LSU Tigers</div>
+          </div>
+          <div class="predictions-grid">
+            <div class="pred-section">
+              <div class="pred-label">Win Probability</div>
+              <div class="team-row">
+                <span class="team-name away">Washington S</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:3%; background:#6b7280;">
+        <span class="prob-label">3%</span>
+      </div>
+    </div>
+              </div>
+              <div class="team-row">
+                <span class="team-name home">LSU Tigers</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:96%; background:#2563eb;">
+        <span class="prob-label">96%</span>
+      </div>
+    </div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Spread</div>
+              <div class="pred-value" style="font-size:.9rem"><strong>LSU Tigers</strong> -20.2</div>
+              <div class="pred-sub">by 20.2 pts</div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Proj. Score</div>
+              <div class="pred-score">
+                <div><span class="team-abbr">WSU</span>
+                     <span class="score-val">66</span></div>
+                <div><span class="team-abbr">LSU</span>
+                     <span class="score-val">86</span></div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">O/U Total</div>
+              <div class="pred-value">151.3</div>
+              <div class="pred-sub">combined pts</div>
+            </div>
+          </div>
+          <div class="team-take">
+            <div class="pred-label">Agent team: LSU Tigers 93% (high confidence)</div>
+            <div class="team-summary">LSU is 13-0 with a rating of +17.4 and a strong adjusted last five, while Washington State is 6-9 and 0-5 on the road. The main risk is that LSU&#x27;s unbeaten run includes three close wins, so some regression is possible, but the rating gap remains large.</div>
+          </div>
+        </div>
+        <div class="game-card">
+          <div class="game-header">
+            <div class="game-time">Mon 9:00 PM ET  </div>
+            <div class="matchup">Benedictine Mesa Redhawks <span class="at">@</span> Northern Arizona Lumberjacks</div>
+          </div>
+          <div class="predictions-grid">
+            <div class="pred-section">
+              <div class="pred-label">Win Probability</div>
+              <div class="team-row">
+                <span class="team-name away">Benedictine </span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:2%; background:#6b7280;">
+        <span class="prob-label">2%</span>
+      </div>
+    </div>
+              </div>
+              <div class="team-row">
+                <span class="team-name home">Northern Ari</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:98%; background:#2563eb;">
+        <span class="prob-label">98%</span>
+      </div>
+    </div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Spread</div>
+              <div class="pred-value" style="font-size:.9rem"><strong>Northern A</strong> -29.1</div>
+              <div class="pred-sub">by 29.1 pts</div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Proj. Score</div>
+              <div class="pred-score">
+                <div><span class="team-abbr">BENU</span>
+                     <span class="score-val">66</span></div>
+                <div><span class="team-abbr">NAU</span>
+                     <span class="score-val">95</span></div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">O/U Total</div>
+              <div class="pred-value">160.9</div>
+              <div class="pred-sub">combined pts</div>
+            </div>
+          </div>
+          <div class="team-take">
+            <div class="pred-label">Agent team: Northern Arizona Lumberjacks 63% (low confidence)</div>
+            <div class="team-summary">Northern Arizona is only rated +0.3 with a 5-8 record, so the home edge is real but modest. Benedictine Mesa is unranked with too few games to rate, which leaves the away side largely unknown and keeps the pick close to a lean rather than a strong call.</div>
+          </div>
+        </div>
+        <div class="game-card">
+          <div class="game-header">
+            <div class="game-time">Mon 9:00 PM ET  </div>
+            <div class="matchup">Brescia Bearcats <span class="at">@</span> Southern Indiana Screaming Eagles</div>
+          </div>
+          <div class="predictions-grid">
+            <div class="pred-section">
+              <div class="pred-label">Win Probability</div>
+              <div class="team-row">
+                <span class="team-name away">Brescia Bear</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:2%; background:#6b7280;">
+        <span class="prob-label">2%</span>
+      </div>
+    </div>
+              </div>
+              <div class="team-row">
+                <span class="team-name home">Southern Ind</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:98%; background:#2563eb;">
+        <span class="prob-label">98%</span>
+      </div>
+    </div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Spread</div>
+              <div class="pred-value" style="font-size:.9rem"><strong>Southern I</strong> -24.6</div>
+              <div class="pred-sub">by 24.6 pts</div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Proj. Score</div>
+              <div class="pred-score">
+                <div><span class="team-abbr">BRES</span>
+                     <span class="score-val">63</span></div>
+                <div><span class="team-abbr">USI</span>
+                     <span class="score-val">88</span></div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">O/U Total</div>
+              <div class="pred-value">151.3</div>
+              <div class="pred-sub">combined pts</div>
+            </div>
+          </div>
+          <div class="team-take">
+            <div class="pred-label">Agent team: Southern Indiana Screaming Eagles 92% (medium confidence)</div>
+            <div class="team-summary">Brescia is rated -22.7 with a -42.3 average margin and a 0-3 record, against a Southern Indiana side that is an ordinary team at -5.2. The main risk is the tiny three-game sample for Brescia and the home side&#x27;s modest rating, which keeps the probability short of extreme.</div>
+          </div>
+        </div>
+        <div class="game-card">
+          <div class="game-header">
+            <div class="game-time">Mon 9:00 PM ET  </div>
+            <div class="matchup">West Florida Argonauts <span class="at">@</span> Tarleton State Texans</div>
+          </div>
+          <div class="predictions-grid">
+            <div class="pred-section">
+              <div class="pred-label">Win Probability</div>
+              <div class="team-row">
+                <span class="team-name away">West Florida</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:23%; background:#6b7280;">
+        <span class="prob-label">23%</span>
+      </div>
+    </div>
+              </div>
+              <div class="team-row">
+                <span class="team-name home">Tarleton Sta</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:77%; background:#2563eb;">
+        <span class="prob-label">77%</span>
+      </div>
+    </div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Spread</div>
+              <div class="pred-value" style="font-size:.9rem"><strong>Tarleton S</strong> -8.2</div>
+              <div class="pred-sub">by 8.2 pts</div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Proj. Score</div>
+              <div class="pred-score">
+                <div><span class="team-abbr">UWF</span>
+                     <span class="score-val">69</span></div>
+                <div><span class="team-abbr">TAR</span>
+                     <span class="score-val">77</span></div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">O/U Total</div>
+              <div class="pred-value">146.1</div>
+              <div class="pred-sub">combined pts</div>
+            </div>
+          </div>
+          <div class="team-take">
+            <div class="pred-label">Agent team: Tarleton State Texans 74% (medium confidence)</div>
+            <div class="team-summary">Tarleton State is rated -0.4 and has a weak adjusted last five, while West Florida&#x27;s +7.5 average margin is inflated by a very weak schedule (-6.6). The main risk is that West Florida&#x27;s recent adjusted form is not poor and the rating edge is less secure than the model suggests, so the home side is only a moderate favourite.</div>
+          </div>
+        </div>
+        <div class="game-card">
+          <div class="game-header">
+            <div class="game-time">Mon 9:00 PM ET  </div>
+            <div class="matchup">UT Southern Firehawks <span class="at">@</span> Austin Peay Governors</div>
+          </div>
+          <div class="predictions-grid">
+            <div class="pred-section">
+              <div class="pred-label">Win Probability</div>
+              <div class="team-row">
+                <span class="team-name away">UT Southern </span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:1%; background:#6b7280;">
+        <span class="prob-label">1%</span>
+      </div>
+    </div>
+              </div>
+              <div class="team-row">
+                <span class="team-name home">Austin Peay </span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:98%; background:#2563eb;">
+        <span class="prob-label">98%</span>
+      </div>
+    </div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Spread</div>
+              <div class="pred-value" style="font-size:.9rem"><strong>Austin Pea</strong> -26.6</div>
+              <div class="pred-sub">by 26.6 pts</div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Proj. Score</div>
+              <div class="pred-score">
+                <div><span class="team-abbr">UTSO</span>
+                     <span class="score-val">59</span></div>
+                <div><span class="team-abbr">APSU</span>
+                     <span class="score-val">86</span></div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">O/U Total</div>
+              <div class="pred-value">145.4</div>
+              <div class="pred-sub">combined pts</div>
+            </div>
+          </div>
+          <div class="team-take">
+            <div class="pred-label">Agent team: Austin Peay Governors 88% (medium confidence)</div>
+            <div class="team-summary">Austin Peay is a modest home side at 5-8 with a rating of -5.4, yet UT Southern has only one game on the sheet, a 48-point loss, so its strength is unknown. The main risk is that the home team is weak too and the away side&#x27;s rating cannot be judged from a single sample.</div>
+          </div>
+        </div>
+        <div class="game-card">
+          <div class="game-header">
+            <div class="game-time">Mon 9:00 PM ET  </div>
+            <div class="matchup">UL Monroe Warhawks <span class="at">@</span> Oklahoma Sooners</div>
+          </div>
+          <div class="predictions-grid">
+            <div class="pred-section">
+              <div class="pred-label">Win Probability</div>
+              <div class="team-row">
+                <span class="team-name away">UL Monroe Wa</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:2%; background:#6b7280;">
+        <span class="prob-label">2%</span>
+      </div>
+    </div>
+              </div>
+              <div class="team-row">
+                <span class="team-name home">Oklahoma Soo</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:97%; background:#2563eb;">
+        <span class="prob-label">97%</span>
+      </div>
+    </div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Spread</div>
+              <div class="pred-value" style="font-size:.9rem"><strong>Oklahoma S</strong> -22.3</div>
+              <div class="pred-sub">by 22.3 pts</div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Proj. Score</div>
+              <div class="pred-score">
+                <div><span class="team-abbr">ULM</span>
+                     <span class="score-val">61</span></div>
+                <div><span class="team-abbr">OU</span>
+                     <span class="score-val">84</span></div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">O/U Total</div>
+              <div class="pred-value">144.7</div>
+              <div class="pred-sub">combined pts</div>
+            </div>
+          </div>
+          <div class="team-take">
+            <div class="pred-label">Agent team: Oklahoma Sooners 89% (medium confidence)</div>
+            <div class="team-summary">Oklahoma is rated +6.8 with a strong +17.0 adjusted last five and a stronger schedule, against UL Monroe at -6.0 and 0-5 against the top 50. The risk is that Oklahoma is only 1-2 against the top 50 and has three close losses, so the favourite is good but not overwhelming.</div>
+          </div>
+        </div>
+        <div class="game-card">
+          <div class="game-header">
+            <div class="game-time">Mon 10:00 PM ET  </div>
+            <div class="matchup">Incarnate Word Cardinals <span class="at">@</span> Arizona Wildcats</div>
+          </div>
+          <div class="predictions-grid">
+            <div class="pred-section">
+              <div class="pred-label">Win Probability</div>
+              <div class="team-row">
+                <span class="team-name away">Incarnate Wo</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:0%; background:#6b7280;">
+        <span class="prob-label">0%</span>
+      </div>
+    </div>
+              </div>
+              <div class="team-row">
+                <span class="team-name home">Arizona Wild</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:99%; background:#2563eb;">
+        <span class="prob-label">99%</span>
+      </div>
+    </div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Spread</div>
+              <div class="pred-value" style="font-size:.9rem"><strong>Arizona Wi</strong> -36.3</div>
+              <div class="pred-sub">by 36.3 pts</div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Proj. Score</div>
+              <div class="pred-score">
+                <div><span class="team-abbr">UIW</span>
+                     <span class="score-val">57</span></div>
+                <div><span class="team-abbr">ARIZ</span>
+                     <span class="score-val">94</span></div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">O/U Total</div>
+              <div class="pred-value">151.1</div>
+              <div class="pred-sub">combined pts</div>
+            </div>
+          </div>
+          <div class="team-take">
+            <div class="pred-label">Agent team: Arizona Wildcats 97% (high confidence)</div>
+            <div class="team-summary">Arizona&#x27;s rating, record, and recent form all sit far above Incarnate Word, which is 0-10 on the road and ranked near the bottom of the field, so the rating gap decides this game. The main risk is Arizona&#x27;s 0-1 record in close games, but one close loss does not offset a gap this wide.</div>
+          </div>
+        </div>
+        <div class="game-card">
+          <div class="game-header">
+            <div class="game-time">Mon 10:00 PM ET  </div>
+            <div class="matchup">Northwest Indian RedHawks <span class="at">@</span> Idaho State Bengals</div>
+          </div>
+          <div class="predictions-grid">
+            <div class="pred-section">
+              <div class="pred-label">Win Probability</div>
+              <div class="team-row">
+                <span class="team-name away">Northwest In</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:3%; background:#6b7280;">
+        <span class="prob-label">3%</span>
+      </div>
+    </div>
+              </div>
+              <div class="team-row">
+                <span class="team-name home">Idaho State </span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:97%; background:#2563eb;">
+        <span class="prob-label">97%</span>
+      </div>
+    </div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Spread</div>
+              <div class="pred-value" style="font-size:.9rem"><strong>Idaho Stat</strong> -22.6</div>
+              <div class="pred-sub">by 22.6 pts</div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Proj. Score</div>
+              <div class="pred-score">
+                <div><span class="team-abbr">NWIC</span>
+                     <span class="score-val">68</span></div>
+                <div><span class="team-abbr">IDST</span>
+                     <span class="score-val">91</span></div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">O/U Total</div>
+              <div class="pred-value">158.7</div>
+              <div class="pred-sub">combined pts</div>
+            </div>
+          </div>
+          <div class="team-take">
+            <div class="pred-label">Agent team: Idaho State Bengals 87% (medium confidence)</div>
+            <div class="team-summary">Idaho State is weak at 4-9 but clearly better than Northwest Indian, which has played only three games and lost each by huge margins. The main risk is that the visitor&#x27;s rating rests on a very small sample and may be overstated, though even a large correction would leave the home side favored.</div>
+          </div>
+        </div>
+        <div class="game-card">
+          <div class="game-header">
+            <div class="game-time">Mon 10:00 PM ET  </div>
+            <div class="matchup">Pacific Union Pioneers <span class="at">@</span> UC Davis Aggies</div>
+          </div>
+          <div class="predictions-grid">
+            <div class="pred-section">
+              <div class="pred-label">Win Probability</div>
+              <div class="team-row">
+                <span class="team-name away">Pacific Unio</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:1%; background:#6b7280;">
+        <span class="prob-label">1%</span>
+      </div>
+    </div>
+              </div>
+              <div class="team-row">
+                <span class="team-name home">UC Davis Agg</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:98%; background:#2563eb;">
+        <span class="prob-label">98%</span>
+      </div>
+    </div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Spread</div>
+              <div class="pred-value" style="font-size:.9rem"><strong>UC Davis A</strong> -29.2</div>
+              <div class="pred-sub">by 29.2 pts</div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Proj. Score</div>
+              <div class="pred-score">
+                <div><span class="team-abbr">PUC</span>
+                     <span class="score-val">57</span></div>
+                <div><span class="team-abbr">UCD</span>
+                     <span class="score-val">86</span></div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">O/U Total</div>
+              <div class="pred-value">143.7</div>
+              <div class="pred-sub">combined pts</div>
+            </div>
+          </div>
+          <div class="team-take">
+            <div class="pred-label">Agent team: UC Davis Aggies 91% (medium confidence)</div>
+            <div class="team-summary">UC Davis is an average home side that should beat a Pacific Union team with only one game on the sheet and no rating. The main risk is that the visitor&#x27;s level is essentially unknown, so the model&#x27;s large edge leans on a very thin sample and the number is pulled toward the middle.</div>
+          </div>
+        </div>
+        <div class="game-card">
+          <div class="game-header">
+            <div class="game-time">Mon 11:00 PM ET  </div>
+            <div class="matchup">Cornell Big Red <span class="at">@</span> Washington Huskies</div>
+          </div>
+          <div class="predictions-grid">
+            <div class="pred-section">
+              <div class="pred-label">Win Probability</div>
+              <div class="team-row">
+                <span class="team-name away">Cornell Big </span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:17%; background:#6b7280;">
+        <span class="prob-label">17%</span>
+      </div>
+    </div>
+              </div>
+              <div class="team-row">
+                <span class="team-name home">Washington H</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:82%; background:#2563eb;">
+        <span class="prob-label">82%</span>
+      </div>
+    </div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Spread</div>
+              <div class="pred-value" style="font-size:.9rem"><strong>Washington</strong> -10.4</div>
+              <div class="pred-sub">by 10.4 pts</div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Proj. Score</div>
+              <div class="pred-score">
+                <div><span class="team-abbr">COR</span>
+                     <span class="score-val">69</span></div>
+                <div><span class="team-abbr">WASH</span>
+                     <span class="score-val">80</span></div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">O/U Total</div>
+              <div class="pred-value">149.2</div>
+              <div class="pred-sub">combined pts</div>
+            </div>
+          </div>
+          <div class="team-take">
+            <div class="pred-label">Agent team: Washington Huskies 70% (medium confidence)</div>
+            <div class="team-summary">Washington&#x27;s rating edge and home-court record should decide this, with Cornell&#x27;s rating of +1.2 far below its raw average margin suggesting a soft schedule. The main risk is Washington&#x27;s 1-4 recent slide, which may reflect real decline or close losses against strong opponents.</div>
+          </div>
+        </div>
+        <div class="game-card">
+          <div class="game-header">
+            <div class="game-time">Tue 1:00 PM ET  </div>
+            <div class="matchup">Virginia Cavaliers <span class="at">@</span> Clemson Tigers</div>
+          </div>
+          <div class="predictions-grid">
+            <div class="pred-section">
+              <div class="pred-label">Win Probability</div>
+              <div class="team-row">
+                <span class="team-name away">Virginia Cav</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:81%; background:#dc2626;">
+        <span class="prob-label">81%</span>
+      </div>
+    </div>
+              </div>
+              <div class="team-row">
+                <span class="team-name home">Clemson Tige</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:18%; background:#6b7280;">
+        <span class="prob-label">18%</span>
+      </div>
+    </div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Spread</div>
+              <div class="pred-value" style="font-size:.9rem"><strong>Virginia C</strong> -10.0</div>
+              <div class="pred-sub">by 10.0 pts</div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Proj. Score</div>
+              <div class="pred-score">
+                <div><span class="team-abbr">UVA</span>
+                     <span class="score-val">78</span></div>
+                <div><span class="team-abbr">CLEM</span>
+                     <span class="score-val">68</span></div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">O/U Total</div>
+              <div class="pred-value">146.6</div>
+              <div class="pred-sub">combined pts</div>
+            </div>
+          </div>
+          <div class="team-take">
+            <div class="pred-label">Agent team: Virginia Cavaliers 81% (high confidence)</div>
+            <div class="team-summary">Virginia&#x27;s rating of +18.4 and its 12-1 record, backed by a strong recent adjusted margin, make it the clear favorite on the road. Clemson&#x27;s 0-4 record against top-50 teams and its rating of +4.4 leave little room for a home upset. The only risk is an unexpected Virginia slip, which the sheet gives no sign of.</div>
+          </div>
+        </div>
+        <div class="game-card">
+          <div class="game-header">
+            <div class="game-time">Tue 3:00 PM ET  </div>
+            <div class="matchup">Texas A&M-Corpus Christi Islanders <span class="at">@</span> Houston Cougars</div>
+          </div>
+          <div class="predictions-grid">
+            <div class="pred-section">
+              <div class="pred-label">Win Probability</div>
+              <div class="team-row">
+                <span class="team-name away">Texas A&M-Co</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:0%; background:#6b7280;">
+        <span class="prob-label">0%</span>
+      </div>
+    </div>
+              </div>
+              <div class="team-row">
+                <span class="team-name home">Houston Coug</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:99%; background:#2563eb;">
+        <span class="prob-label">99%</span>
+      </div>
+    </div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Spread</div>
+              <div class="pred-value" style="font-size:.9rem"><strong>Houston Co</strong> -28.6</div>
+              <div class="pred-sub">by 28.6 pts</div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Proj. Score</div>
+              <div class="pred-score">
+                <div><span class="team-abbr">AMCC</span>
+                     <span class="score-val">58</span></div>
+                <div><span class="team-abbr">HOU</span>
+                     <span class="score-val">86</span></div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">O/U Total</div>
+              <div class="pred-value">144.0</div>
+              <div class="pred-sub">combined pts</div>
+            </div>
+          </div>
+          <div class="team-take">
+            <div class="pred-label">Agent team: Houston Cougars 96% (high confidence)</div>
+            <div class="team-summary">Houston&#x27;s rating of +21.0 and its #2 rank against a Texas A&amp;M-Corpus Christi side rated only +1.0 make this a lopsided mismatch. Both teams have had no games in the last seven days, so rest does not change the picture. The main risk is minimal given Houston&#x27;s 12-1 record and strong recent adjusted margin.</div>
+          </div>
+        </div>
+        <div class="game-card">
+          <div class="game-header">
+            <div class="game-time">Tue 3:00 PM ET  </div>
+            <div class="matchup">Emerson Lions <span class="at">@</span> UMass Lowell River Hawks</div>
+          </div>
+          <div class="predictions-grid">
+            <div class="pred-section">
+              <div class="pred-label">Win Probability</div>
+              <div class="team-row">
+                <span class="team-name away">Emerson Lion</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:0%; background:#6b7280;">
+        <span class="prob-label">0%</span>
+      </div>
+    </div>
+              </div>
+              <div class="team-row">
+                <span class="team-name home">UMass Lowell</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:99%; background:#2563eb;">
+        <span class="prob-label">99%</span>
+      </div>
+    </div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Spread</div>
+              <div class="pred-value" style="font-size:.9rem"><strong>UMass Lowe</strong> -30.9</div>
+              <div class="pred-sub">by 30.9 pts</div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Proj. Score</div>
+              <div class="pred-score">
+                <div><span class="team-abbr">EMRS</span>
+                     <span class="score-val">60</span></div>
+                <div><span class="team-abbr">UML</span>
+                     <span class="score-val">90</span></div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">O/U Total</div>
+              <div class="pred-value">150.0</div>
+              <div class="pred-sub">combined pts</div>
+            </div>
+          </div>
+          <div class="team-take">
+            <div class="pred-label">Agent team: UMass Lowell River Hawks 90% (medium confidence)</div>
+            <div class="team-summary">UMass Lowell is the stronger side on the sheet, and the home team has played well in close games and at home. Emerson&#x27;s rating is unavailable and its only game was a 28-point loss, so the true margin is very uncertain. The main risk is that the extreme model margin rests on one Emerson result.</div>
+          </div>
+        </div>
+        <div class="game-card">
+          <div class="game-header">
+            <div class="game-time">Tue 3:00 PM ET  </div>
+            <div class="matchup">Spartanburg Methodist Pioneers <span class="at">@</span> UNC Asheville Bulldogs</div>
+          </div>
+          <div class="predictions-grid">
+            <div class="pred-section">
+              <div class="pred-label">Win Probability</div>
+              <div class="team-row">
+                <span class="team-name away">Spartanburg </span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:3%; background:#6b7280;">
+        <span class="prob-label">3%</span>
+      </div>
+    </div>
+              </div>
+              <div class="team-row">
+                <span class="team-name home">UNC Ashevill</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:96%; background:#2563eb;">
+        <span class="prob-label">96%</span>
+      </div>
+    </div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Spread</div>
+              <div class="pred-value" style="font-size:.9rem"><strong>UNC Ashevi</strong> -25.3</div>
+              <div class="pred-sub">by 25.3 pts</div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Proj. Score</div>
+              <div class="pred-score">
+                <div><span class="team-abbr">SPTB</span>
+                     <span class="score-val">65</span></div>
+                <div><span class="team-abbr">UNCA</span>
+                     <span class="score-val">90</span></div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">O/U Total</div>
+              <div class="pred-value">155.2</div>
+              <div class="pred-sub">combined pts</div>
+            </div>
+          </div>
+          <div class="team-take">
+            <div class="pred-label">Agent team: Spartanburg Methodist Pioneers 60% (low confidence)</div>
+            <div class="team-summary">UNC Asheville is rated -6.8 and is 2-7 on the road with a four-game losing streak, which leans toward the away side. Spartanburg Methodist has no rating or adjusted sample, so its quality cannot be checked. The main risk is that the away team could be much better or worse than the sheet suggests.</div>
+          </div>
+        </div>
+        <div class="game-card">
+          <div class="game-header">
+            <div class="game-time">Tue 3:00 PM ET  </div>
+            <div class="matchup">Georgian Court Lions <span class="at">@</span> Delaware Blue Hens</div>
+          </div>
+          <div class="predictions-grid">
+            <div class="pred-section">
+              <div class="pred-label">Win Probability</div>
+              <div class="team-row">
+                <span class="team-name away">Georgian Cou</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:0%; background:#6b7280;">
+        <span class="prob-label">0%</span>
+      </div>
+    </div>
+              </div>
+              <div class="team-row">
+                <span class="team-name home">Delaware Blu</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:99%; background:#2563eb;">
+        <span class="prob-label">99%</span>
+      </div>
+    </div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Spread</div>
+              <div class="pred-value" style="font-size:.9rem"><strong>Delaware B</strong> -33.7</div>
+              <div class="pred-sub">by 33.7 pts</div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Proj. Score</div>
+              <div class="pred-score">
+                <div><span class="team-abbr">GCTU</span>
+                     <span class="score-val">60</span></div>
+                <div><span class="team-abbr">DEL</span>
+                     <span class="score-val">94</span></div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">O/U Total</div>
+              <div class="pred-value">154.6</div>
+              <div class="pred-sub">combined pts</div>
+            </div>
+          </div>
+          <div class="team-take">
+            <div class="pred-label">Agent team: Delaware Blue Hens 74% (medium confidence)</div>
+            <div class="team-summary">Delaware&#x27;s rating of +4.3, 6-1 home record and steady adjusted last five margin support a clear home edge. Georgian Court has no games on the sheet, so its strength cannot be measured. The main risk is that the home edge depends entirely on Delaware&#x27;s form against an unknown opponent.</div>
+          </div>
+        </div>
+        <div class="game-card">
+          <div class="game-header">
+            <div class="game-time">Tue 3:00 PM ET  </div>
+            <div class="matchup">Saint Elizabeth Eagles <span class="at">@</span> NJIT Highlanders</div>
+          </div>
+          <div class="predictions-grid">
+            <div class="pred-section">
+              <div class="pred-label">Win Probability</div>
+              <div class="team-row">
+                <span class="team-name away">Saint Elizab</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:6%; background:#6b7280;">
+        <span class="prob-label">6%</span>
+      </div>
+    </div>
+              </div>
+              <div class="team-row">
+                <span class="team-name home">NJIT Highlan</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:93%; background:#2563eb;">
+        <span class="prob-label">93%</span>
+      </div>
+    </div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Spread</div>
+              <div class="pred-value" style="font-size:.9rem"><strong>NJIT Highl</strong> -21.2</div>
+              <div class="pred-sub">by 21.2 pts</div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Proj. Score</div>
+              <div class="pred-score">
+                <div><span class="team-abbr">STE</span>
+                     <span class="score-val">69</span></div>
+                <div><span class="team-abbr">NJIT</span>
+                     <span class="score-val">90</span></div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">O/U Total</div>
+              <div class="pred-value">158.7</div>
+              <div class="pred-sub">combined pts</div>
+            </div>
+          </div>
+          <div class="team-take">
+            <div class="pred-label">Agent team: Saint Elizabeth Eagles 72% (medium confidence)</div>
+            <div class="team-summary">NJIT&#x27;s rating of -10.3, rank #358 and 1-10 road record point toward a Saint Elizabeth win. Saint Elizabeth has no rated games, so the lean rests on NJIT&#x27;s poor season numbers. The main risk is that the unrated away side is much better than the sheet shows.</div>
+          </div>
+        </div>
+        <div class="game-card">
+          <div class="game-header">
+            <div class="game-time">Tue 3:00 PM ET  </div>
+            <div class="matchup">Harvard Crimson <span class="at">@</span> Bryant Bulldogs</div>
+          </div>
+          <div class="predictions-grid">
+            <div class="pred-section">
+              <div class="pred-label">Win Probability</div>
+              <div class="team-row">
+                <span class="team-name away">Harvard Crim</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:46%; background:#6b7280;">
+        <span class="prob-label">46%</span>
+      </div>
+    </div>
+              </div>
+              <div class="team-row">
+                <span class="team-name home">Bryant Bulld</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:53%; background:#2563eb;">
+        <span class="prob-label">53%</span>
+      </div>
+    </div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Spread</div>
+              <div class="pred-value" style="font-size:.9rem"><strong>Bryant Bul</strong> -1.1</div>
+              <div class="pred-sub">by 1.1 pts</div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Proj. Score</div>
+              <div class="pred-score">
+                <div><span class="team-abbr">HARV</span>
+                     <span class="score-val">69</span></div>
+                <div><span class="team-abbr">BRY</span>
+                     <span class="score-val">70</span></div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">O/U Total</div>
+              <div class="pred-value">138.8</div>
+              <div class="pred-sub">combined pts</div>
+            </div>
+          </div>
+          <div class="team-take">
+            <div class="pred-label">Agent team: Bryant Bulldogs 60% (low confidence)</div>
+            <div class="team-summary">Bryant and Harvard have nearly identical ratings near -4, so the decision rests mainly on Bryant&#x27;s 5-2 home record. Harvard is on a six-game losing streak and is 0-5 in its last five, which supports a modest home lean. The main risk is that Bryant&#x27;s own recent form is also weak and the close-game records may be luck-driven.</div>
+          </div>
+        </div>
+        <div class="game-card">
+          <div class="game-header">
+            <div class="game-time">Tue 3:00 PM ET  </div>
+            <div class="matchup">Stonehill Skyhawks <span class="at">@</span> Dartmouth Big Green</div>
+          </div>
+          <div class="predictions-grid">
+            <div class="pred-section">
+              <div class="pred-label">Win Probability</div>
+              <div class="team-row">
+                <span class="team-name away">Stonehill Sk</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:25%; background:#6b7280;">
+        <span class="prob-label">25%</span>
+      </div>
+    </div>
+              </div>
+              <div class="team-row">
+                <span class="team-name home">Dartmouth Bi</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:74%; background:#2563eb;">
+        <span class="prob-label">74%</span>
+      </div>
+    </div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Spread</div>
+              <div class="pred-value" style="font-size:.9rem"><strong>Dartmouth </strong> -7.3</div>
+              <div class="pred-sub">by 7.3 pts</div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Proj. Score</div>
+              <div class="pred-score">
+                <div><span class="team-abbr">STO</span>
+                     <span class="score-val">69</span></div>
+                <div><span class="team-abbr">DART</span>
+                     <span class="score-val">76</span></div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">O/U Total</div>
+              <div class="pred-value">145.6</div>
+              <div class="pred-sub">combined pts</div>
+            </div>
+          </div>
+          <div class="team-take">
+            <div class="pred-label">Agent team: Dartmouth Big Green 68% (medium confidence)</div>
+            <div class="team-summary">Dartmouth&#x27;s rating of -1.3 is modestly better than Stonehill&#x27;s -4.1, and its home record and rest advantage add to its edge. Recent adjusted form is almost even for both sides, and Dartmouth&#x27;s +11.0 average margin is inflated by a soft schedule. The main risk is that home court is doing most of the work in a close matchup.</div>
+          </div>
+        </div>
+        <div class="game-card">
+          <div class="game-header">
+            <div class="game-time">Tue 3:00 PM ET  </div>
+            <div class="matchup">Houston Christian Huskies <span class="at">@</span> Oklahoma State Cowboys</div>
+          </div>
+          <div class="predictions-grid">
+            <div class="pred-section">
+              <div class="pred-label">Win Probability</div>
+              <div class="team-row">
+                <span class="team-name away">Houston Chri</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:3%; background:#6b7280;">
+        <span class="prob-label">3%</span>
+      </div>
+    </div>
+              </div>
+              <div class="team-row">
+                <span class="team-name home">Oklahoma Sta</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:97%; background:#2563eb;">
+        <span class="prob-label">97%</span>
+      </div>
+    </div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Spread</div>
+              <div class="pred-value" style="font-size:.9rem"><strong>Oklahoma S</strong> -20.9</div>
+              <div class="pred-sub">by 20.9 pts</div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Proj. Score</div>
+              <div class="pred-score">
+                <div><span class="team-abbr">HCU</span>
+                     <span class="score-val">65</span></div>
+                <div><span class="team-abbr">OKST</span>
+                     <span class="score-val">86</span></div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">O/U Total</div>
+              <div class="pred-value">150.8</div>
+              <div class="pred-sub">combined pts</div>
+            </div>
+          </div>
+          <div class="team-take">
+            <div class="pred-label">Agent team: Oklahoma State Cowboys 90% (high confidence)</div>
+            <div class="team-summary">Oklahoma State is rated +16.5 with an 8-0 home record and a strong recent adjusted margin, against Houston Christian at +2.8 with flat adjusted play. Rest favors the home side, since Houston Christian played once in the last seven days. The main risk is the away side&#x27;s 3-3 road record and its 2-2 neutral split, which leave some uncertainty.</div>
+          </div>
+        </div>
+        <div class="game-card">
+          <div class="game-header">
+            <div class="game-time">Tue 4:00 PM ET  </div>
+            <div class="matchup">Bryant & Stratton (OH) Bobcats <span class="at">@</span> Ohio Bobcats</div>
+          </div>
+          <div class="predictions-grid">
+            <div class="pred-section">
+              <div class="pred-label">Win Probability</div>
+              <div class="team-row">
+                <span class="team-name away">Bryant & Str</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:0%; background:#6b7280;">
+        <span class="prob-label">0%</span>
+      </div>
+    </div>
+              </div>
+              <div class="team-row">
+                <span class="team-name home">Ohio Bobcats</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:99%; background:#2563eb;">
+        <span class="prob-label">99%</span>
+      </div>
+    </div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Spread</div>
+              <div class="pred-value" style="font-size:.9rem"><strong>Ohio Bobca</strong> -34.3</div>
+              <div class="pred-sub">by 34.3 pts</div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Proj. Score</div>
+              <div class="pred-score">
+                <div><span class="team-abbr">B&SO</span>
+                     <span class="score-val">63</span></div>
+                <div><span class="team-abbr">OHIO</span>
+                     <span class="score-val">98</span></div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">O/U Total</div>
+              <div class="pred-value">160.7</div>
+              <div class="pred-sub">combined pts</div>
+            </div>
+          </div>
+          <div class="team-take">
+            <div class="pred-label">Agent team: Ohio Bobcats 92% (medium confidence)</div>
+            <div class="team-summary">Ohio&#x27;s 9-3 record, +2.6 rating and strong opponent-adjusted five-game stretch are the real substance here, and the home court edge adds to them. The main risk is that Bryant &amp; Stratton has only one game on the sheet, so its strength is unknown and the 26-point rating margin leans heavily on that single 96-point-allowed loss.</div>
+          </div>
+        </div>
+        <div class="game-card">
+          <div class="game-header">
+            <div class="game-time">Tue 4:30 PM ET  </div>
+            <div class="matchup">Michigan Dearborn Wolves <span class="at">@</span> Central Michigan Chippewas</div>
+          </div>
+          <div class="predictions-grid">
+            <div class="pred-section">
+              <div class="pred-label">Win Probability</div>
+              <div class="team-row">
+                <span class="team-name away">Michigan Dea</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:1%; background:#6b7280;">
+        <span class="prob-label">1%</span>
+      </div>
+    </div>
+              </div>
+              <div class="team-row">
+                <span class="team-name home">Central Mich</span>
+                
+    <div class="prob-bar-outer">
+      <div class="prob-bar-fill" style="width:98%; background:#2563eb;">
+        <span class="prob-label">98%</span>
+      </div>
+    </div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Spread</div>
+              <div class="pred-value" style="font-size:.9rem"><strong>Central Mi</strong> -27.1</div>
+              <div class="pred-sub">by 27.1 pts</div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">Proj. Score</div>
+              <div class="pred-score">
+                <div><span class="team-abbr">UMDB</span>
+                     <span class="score-val">67</span></div>
+                <div><span class="team-abbr">CMU</span>
+                     <span class="score-val">94</span></div>
+              </div>
+            </div>
+            <div class="pred-section compact">
+              <div class="pred-label">O/U Total</div>
+              <div class="pred-value">161.2</div>
+              <div class="pred-sub">combined pts</div>
+            </div>
+          </div>
+          <div class="team-take">
+            <div class="pred-label">Agent team: Central Michigan Chippewas 82% (medium confidence)</div>
+            <div class="team-summary">Central Michigan is below average at -5.3 and has lost eight straight, with an 0-5 recent stretch that looks like a genuine slump, so the model&#x27;s large home edge is overstated. The main risk is that Michigan Dearborn has only one game on the sheet, so its true level is unknown and could be better than the 24-point loss suggests.</div>
+          </div>
+        </div><div class="section-title" style="margin-top:1rem">No prediction data available</div>
+            <div class="game-card error-card">
+              <div class="game-header">
+                <div class="game-time">Mon 7:00 PM ET</div>
+                <div class="matchup">Johns Hopkins Blue Jays @ Towson Tigers</div>
+              </div>
+              <div class="error-msg">⚠ Prediction unavailable: No data for away team 118</div>
+            </div>
+  
+</div>
+
+<div class="footer">
+  CBB Predictor · Team ratings and PyTorch neural network · Odds via The Odds API ·
+  For informational purposes only · Not financial or betting advice
+</div>
+
+<script>
+(function () {
+  if (location.pathname !== '/cbb') return;
+  var p = new URLSearchParams(location.search);
+  var t = p.get('token') || localStorage.getItem('mlb_ctl_token');
+  if (!t) return;
+  var enc = encodeURIComponent(t);
+  var routes = {'nav-mlb': '/report', 'nav-nfl': '/nfl', 'nav-nba': '/nba'};
+  for (var id in routes) {
+    var a = document.getElementById(id);
+    if (a) a.href = routes[id] + '?token=' + enc;
+  }
+})();
+</script>
+</body>
+</html>
