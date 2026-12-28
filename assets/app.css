@@ -241,18 +241,21 @@ input, select { font-size: 16px !important; } /* no zoom-in on iPhone */
 .gc-two .gc-c-pm { background: color-mix(in srgb, var(--pm) 9%, var(--card)); border: solid color-mix(in srgb, var(--pm) 38%, var(--card)); border-width: 0 1px; }
 .gc-two thead .gc-c-model, .gc-two thead .gc-c-pm { border-top-width: 1px; border-radius: 10px 10px 0 0; }
 .gc-two tbody tr:last-child .gc-c-model, .gc-two tbody tr:last-child .gc-c-pm, .gc-two .gc-c-pm[rowspan] { border-bottom-width: 1px; border-radius: 0 0 10px 10px; }
-.gc-team th { padding: 6px 8px 6px 0 !important; }
-.gc-team td { font-size: 20px; font-weight: 750 !important; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.gc-two .gc-team th { padding: 7px 2px 7px 0; }
+.gc-team + .gc-team th { border-top: 1px solid var(--line); }
+.gc-team + .gc-team .gc-c-model { border-top: 1px solid color-mix(in srgb, var(--model) 22%, var(--card)); }
+.gc-team + .gc-team .gc-c-pm { border-top: 1px solid color-mix(in srgb, var(--pm) 22%, var(--card)); }
+.gc-two .gc-team td { font-size: 20px; font-weight: 750; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
 .gc-team .gc-c-model { color: var(--model); }
 .gc-team .gc-c-pm { color: var(--pm); }
 .gc-none { font-size: 12.5px; font-weight: 600; letter-spacing: 0; color: var(--text-2); }
-.gc-id { display: flex; align-items: center; gap: 6px; }
+.gc-id { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; }
 .gc-abbr { font-size: 11px; font-weight: 700; letter-spacing: .03em; padding: 1px 6px; border-radius: 6px; background: var(--bg-2); color: var(--text-2); }
 .gc-name { display: block; margin-top: 2px; font-size: 14.5px; line-height: 1.25; color: var(--text-2); overflow-wrap: anywhere; }
 .gc-at { color: var(--text-3); }
 .gc-picked .gc-name { color: var(--text); font-weight: 700; }
 .gc-tag { font-size: 10px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); white-space: nowrap; }
-.gc-gap { margin: 0; font-size: 13.5px; font-weight: 600; color: var(--text); }
+.gc-gap { margin: 0; font-size: 13.5px; color: var(--text-2); }
 .gc-key { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0; flex: 1 1 100%; font-size: 13px; color: var(--text-2); }
 .gc-key span:not(.src-mark) { display: inline-flex; align-items: center; flex-wrap: wrap; }
 .gc-key b { margin-right: 5px; }
