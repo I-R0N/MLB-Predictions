@@ -33,11 +33,35 @@ test('games are always in order of start time', () => {
   assert.deepEqual(B.sortItems([a, b, c]), [c, a, b]);
 });
 
-test('summary counts upcoming and priced games and names no bet', () => {
-  const items = [{g: G('x'), priced: true}, {g: G('x'), priced: true}, {g: G('x')}, {g: G('x'), started: true, priced: true}];
-  assert.equal(B.summaryText(items), '3 upcoming games · 2 priced');
-  assert.equal(B.summaryText(items, true), '3 upcoming games · loading prices…');
-  assert.equal(B.summaryText([{g: G('x')}]), '1 upcoming game · no Polymarket US prices yet');
+const I = (started, market, edge) => ({g: G('x'), started, market, edge});
+
+test('summary counts games with a market and the edges among them', () => {
+  const items = [I(false, true, true), I(false, true, false), I(false, false, false), I(true, true, false), I(true, false, false)];
+  assert.equal(B.summaryText(items, 'ok'), '2 upcoming games with a market · 1 with an edge');
+  assert.equal(B.summaryText([I(false, true, false)], 'ok'), '1 upcoming game with a market · none with an edge');
+  assert.equal(B.summaryText([I(false, false, false)], 'ok'), '0 upcoming games with a market');
+  assert.equal(B.summaryText(items, 'stale'), "2 upcoming games with a market · prices didn't refresh");
+  assert.equal(B.summaryText(items, 'loading'), '3 upcoming games · loading prices…');
+  assert.equal(B.summaryText(items, 'failed'), "3 upcoming games · prices didn't load, so every game is listed");
+});
+
+test('games left out are counted, and never before prices have loaded', () => {
+  const items = [I(false, true), I(false, false), I(false, false), I(true, false), I(true, true)];
+  assert.equal(B.leftOutText(items, 'ok'), '3 games left out with no Polymarket US market, 1 of them in progress.');
+  assert.equal(B.leftOutText(items, 'stale'), B.leftOutText(items, 'ok'));
+  assert.equal(B.leftOutText([I(false, false), I(false, true)], 'ok'), '1 game left out with no Polymarket US market.');
+  assert.equal(B.leftOutText([I(true, false)], 'ok'), '1 game left out with no Polymarket US market, already in progress.');
+  assert.equal(B.leftOutText([I(false, true)], 'ok'), '');
+  assert.equal(B.leftOutText(items, 'loading'), '');
+  assert.equal(B.leftOutText(items, 'failed'), '');
+});
+
+test('an empty list says why, and only claims no markets once prices have loaded', () => {
+  assert.match(B.emptyText([I(false, false), I(true, true)], 'ok'), /^No upcoming game has a Polymarket US market right now/);
+  assert.equal(B.emptyText([I(false, false)], 'loading'), '');
+  assert.equal(B.emptyText([I(false, false)], 'failed'), '');
+  assert.equal(B.emptyText([I(false, true)], 'ok'), '');
+  assert.match(B.emptyText([I(true, true)], 'ok'), /^Every game in these picks has started/);
 });
 
 test('stale picks age in hours', () => {
@@ -59,10 +83,9 @@ test('each team shows the model and Polymarket in their own labeled column', () 
   const h = B.cardHTML({g, r: dog, amount: 2, liveBetting: false, hasKey: false, now: NOW});
   assert.match(h, /gc-c-model"><span class="gc-src">[^]*?Model<\/span><small>win chance/);
   assert.match(h, /gc-c-pm"><span class="gc-src">[^]*?Polymarket<\/span><small>price as %/);
-  assert.match(h, /Siena Saints<\/span><\/th><td class="gc-c-model">31%<\/td><td class="gc-c-pm">20%/);
+  assert.match(h, /Siena Saints<\/span><span class="gc-edge.*?<\/span><\/th><td class="gc-c-model">31%<\/td><td class="gc-c-pm">20%/);
   assert.match(h, /Colgate Raiders<\/span><\/th><td class="gc-c-model">69%<\/td><td class="gc-c-pm">82%/);
-  assert.match(h, /On COLG, the model is 13 points below Polymarket\./);
-  assert.doesNotMatch(h, /value|gc-edge|gc-t-|best/i);
+  assert.match(h, /The model rates SIE 11 points above Polymarket&#39;s price\./);
   assert.match(h, /aria-label="Bet \$2 on Siena Saints at Polymarket&#39;s price of 20 cents, pays \$10\.00\. Not available now"/);
   assert.match(h, /Tomorrow · 12:00 PM ET/);
   assert.match(h, /COLG −5\.6/);
@@ -71,10 +94,56 @@ test('each team shows the model and Polymarket in their own labeled column', () 
   assert.match(h, /gc-picked"[^]*?<span class="gc-tag">Model pick<[^]*?Colgate Raiders/);
 });
 
-test('nothing on the page can mark, rank or filter games by the gap', () => {
-  const fs = require('node:fs'), path = require('node:path'), read = (f) => fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
-  assert.doesNotMatch(read('bet/bet.js'), /value pick|best edge|valueOnly|VALUE_PTS|edgeTone/i);
-  assert.doesNotMatch(read('assets/app.css'), /\.gc-(edge|value|out-value|chip-value|t-pos)/);
+const V = (g, bid, ask, x = {}) => Object.assign({g, r: row(g, bid, ask), amount: 2, liveBetting: true, hasKey: true, now: NOW}, x);
+
+test('an edge is marked on the team the model rates 5+ points above its price', () => {
+  const t = '2026-12-20T17:00Z', g = G(t);         // model: COLG 69%, SIE 31%
+  const big = V(g, 0.80, 0.82);                    // SIE 20c: +11
+  assert.equal(B.cardEdge(big, 'home'), null);
+  assert.deepEqual([B.cardEdge(big, 'away').pts, B.cardEdge(big, 'away').big], [11, true]);
+  assert.equal(B.bestCardEdge(big).side, 'away');
+  const h = B.cardHTML(big);
+  assert.match(h, /Siena Saints<\/span><span class="gc-edge gc-edge-big">[^]*?Edge \+11<\/span><\/th>/);
+  assert.equal((h.match(/class="gc-edge/g) || []).length, 1);
+  const small = V(g, 0.62, 0.64);                  // COLG 64c: +5, the smallest marked
+  assert.deepEqual([B.bestCardEdge(small).side, B.bestCardEdge(small).pts, B.bestCardEdge(small).big], ['home', 5, false]);
+  assert.match(B.cardHTML(small), /Colgate Raiders<\/span><span class="gc-edge">[^]*?Edge \+5</);
+  assert.match(B.cardHTML(small), /The model rates COLG 5 points above/);
+});
+
+test('a gap under 5 points is not marked, and keeps the plain line', () => {
+  const v = V(G('2026-12-20T17:00Z'), 0.63, 0.65);  // COLG +4, SIE -6
+  assert.equal(B.bestCardEdge(v), null);
+  assert.doesNotMatch(B.cardHTML(v), /gc-edge|gc-gap-edge/);
+  assert.match(B.cardHTML(v), /On COLG, the model is 4 points above Polymarket\./);
+});
+
+test('no edge without a seller, on a side that cannot be bought, after tip-off, or on old prices', () => {
+  const t = '2026-12-20T17:00Z', g = G(t);
+  assert.equal(B.bestCardEdge(V(g, 0.40, null)), null);              // COLG has no seller, SIE costs 60c
+  assert.equal(B.bestCardEdge(V(g, 0.40, 0.45)).pts, 24);
+  const shut = V(g, 0.40, 0.45); shut.r.sides.home.q.tradable = false;
+  assert.equal(B.bestCardEdge(shut), null);
+  const live = V(G('2026-12-20T01:00Z'), 0.40, 0.45);
+  assert.equal(B.bestCardEdge(live), null);
+  assert.doesNotMatch(B.cardHTML(live), /gc-edge/);
+  assert.equal(B.bestCardEdge(V(g, 0.40, 0.45, {failed: true})), null);
+  assert.equal(B.bestCardEdge(V(g, 0.40, 0.45, {loading: true})), null);
+  assert.equal(B.bestCardEdge({g, r: null, now: NOW}), null);
+});
+
+test('the marked points always equal the difference of the two shown numbers', () => {
+  for (let p = 0.02; p < 0.99; p += 0.0137) for (let ask = 0.02; ask < 0.99; ask += 0.031) {
+    const v = V(G('2026-12-20T17:00Z', 'home', p), Math.max(0.01, ask - 0.01), ask), e = B.cardEdge(v, 'home');
+    const shown = Math.round(p * 100) - Math.round(ask * 100);
+    assert.equal(e ? e.pts : null, shown >= 5 ? shown : null, p + ' vs ' + ask);
+  }
+});
+
+test('the page keeps the past-games caution next to the edge legend, and no sort or filter by edge', () => {
+  const src = require('node:fs').readFileSync(require('node:path').join(__dirname, '../bet/bet.js'), 'utf8');
+  assert.match(src, /gc-key-edge[^]{0,300}didn\\'t beat the sportsbook line/);
+  assert.doesNotMatch(src, /best edge|valueOnly|value pick/i);
 });
 
 test('card for a started game: Live, no gaps, a note about live prices', () => {
