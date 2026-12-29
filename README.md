@@ -36,12 +36,26 @@ For a sport with a picks file (`picks/<id>.json`, written by that sport's
 model run) and a `polymarket_league` in `sports.json`, the page shows one
 card per game instead of the report frame: the model's win probabilities,
 spread, projected score and total, the Polymarket US price for the picked
-team, the gap between the two, what the default bet (`bet_amount_usd`) would cost and pay
+team, how far apart the two are, what the default bet (`bet_amount_usd`) would cost and pay
 at that price (before fees), and the Bet button. Prices come from
 Polymarket US's public market data and refresh every 30 seconds while the
 page is open. The full report stays one tap away at the bottom. The layout
 is built for phones first: one column, the whole page scrolls, large tap
 targets; two columns on wider screens.
+
+Only games with a Polymarket US market are listed, upcoming or in progress; a
+line at the top counts the ones left out, and the full report lists them all.
+A market with a seller on just one side still counts. Until prices load
+nobody knows which games those are, so placeholders show first, and every game
+is listed if prices are slow or fail.
+
+A market edge is highlighted in green on the team's own row: the model's
+chance is at least 5 points above Polymarket US's price to buy that team
+(`EDGE_MIN` in `bet/bet.js`), with a stronger mark from 10 points
+(`EDGE_BIG`). No edge shows on a side with no seller, once the game has
+started, or when the last price refresh failed. It is a comparison, not a
+forecast: on past games, gaps of 5 or more points didn't beat the sportsbook
+line, and the page says so beside the legend. Nothing sorts or filters by it.
 
 A pick is matched to its market by both teams' names. Where the two sites spell
 a school differently ("Florida State" and "FSU"), it takes the other team's full

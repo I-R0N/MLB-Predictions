@@ -228,6 +228,7 @@ input, select { font-size: 16px !important; } /* no zoom-in on iPhone */
 .src-mark { display: inline-block; flex: none; width: 8px; height: 8px; margin-right: 5px; }
 .src-mark-model { background: var(--model); border-radius: 2px; }
 .src-mark-pm { background: var(--pm); transform: rotate(45deg); }
+.src-mark-edge { width: 10px; height: 9px; background: currentColor; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
 .gc-two { width: calc(100% + 12px); margin: 0 -6px; border-collapse: separate; border-spacing: 6px 0; table-layout: fixed; }
 .gc-two th, .gc-two td { padding: 0; font-weight: 500; text-align: left; vertical-align: middle; }
 .gc-two .gc-c-model, .gc-two .gc-c-pm { width: 74px; text-align: center; }
@@ -256,6 +257,16 @@ input, select { font-size: 16px !important; } /* no zoom-in on iPhone */
 .gc-picked .gc-name { color: var(--text); font-weight: 700; }
 .gc-tag { font-size: 10px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); white-space: nowrap; }
 .gc-gap { margin: 0; font-size: 13.5px; color: var(--text-2); }
+/* Market edge: green, with an arrow and the points in words. 5 to 9 points is
+ * an outline; 10 or more is filled, with a heavier card border. */
+.gc-has-edge { border-color: color-mix(in srgb, var(--pos) 55%, var(--line)); }
+.gc-has-edge-big { border-color: var(--pos); box-shadow: 0 0 0 1px var(--pos), var(--shadow); }
+.gc-edge { display: inline-flex; align-items: center; margin-top: 5px; padding: 2px 8px; border: 1px solid var(--pos); border-radius: 999px; color: var(--pos); background: var(--pos-bg); font-size: 12.5px; line-height: 1.35; font-weight: 750; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.gc-edge-big { background: var(--pos); color: var(--card); font-size: 14px; font-weight: 800; }
+.gc-gap-edge { color: var(--pos); font-weight: 650; }
+.gc-key-edge b { color: var(--pos); } .gc-key-edge .src-mark { color: var(--pos); }
+.gc-key small { flex: 1 1 100%; font-size: 13px; }
+.gc-left { margin: -4px 0 0; flex: 1 1 100%; font-size: 13px; color: var(--text-3); }
 .gc-key { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0; flex: 1 1 100%; font-size: 13px; color: var(--text-2); }
 .gc-key span:not(.src-mark) { display: inline-flex; align-items: center; flex-wrap: wrap; }
 .gc-key b { margin-right: 5px; }

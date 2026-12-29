@@ -4,7 +4,8 @@
  * What this does
  *   - Reads the model's picks for the open sport from picks/<sport>.json.
  *   - Reads public Polymarket US market data (no key needed) and shows the
- *     price of each pick beside the model's probability.
+ *     price of each team beside the model's probability, highlighting a team
+ *     the model rates well above its price. Games with no market are left out.
  *   - With betting turned on in sports.json AND API keys entered on this
  *     device, each pick gets a Bet button. A bet takes two taps: Bet opens a
  *     summary, Place bet sends one limit order. Nothing is ever sent without
@@ -294,11 +295,35 @@
     return r;
   }
 
-  // Model chance for that team minus its price, in points (null = no price).
+  // Model chance for that team minus its price to buy, in points (null = no
+  // price). Counted from the whole numbers on the card, so it always adds up.
   function sideEdge(rs) {
-    var cost = rs && rs.q ? rs.q.cost : null, p = rs && rs.team ? rs.team.win_prob : null;
-    if (cost == null || p == null) return null;
-    return Math.round((p - cost) * 100);
+    var cost = whole(rs && rs.q ? rs.q.cost : null), p = whole(rs && rs.team ? rs.team.win_prob : null);
+    return cost == null || p == null ? null : p - cost;
+  }
+
+  // The market edges a card highlights: the model's chance is at least
+  // EDGE_MIN points above what Polymarket US charges for that team now.
+  // Smaller gaps are noise and stay plain; from EDGE_BIG the mark is stronger.
+  // It says how the two numbers differ, not that the bet wins: on past games
+  // gaps of 5+ points didn't beat the sportsbook line (cbb_predictor,
+  // evaluation/RESULTS.md), and the page says so beside the legend.
+  var EDGE_MIN = 5, EDGE_BIG = 10;
+
+  // The edge on one side of a card, or null. None without a seller, once the
+  // game has started (the model's chance is from before it), or while the
+  // prices shown aren't current. v: as for cardHTML.
+  function cardEdge(v, side) {
+    var rs = v.r && v.r.sides ? v.r.sides[side] : null;
+    if (!rs || !rs.q || !rs.q.tradable || !(rs.q.cost > 0) || v.loading || v.failed || hasStarted(v.g, v.now)) return null;
+    var pts = sideEdge(rs);
+    return pts != null && pts >= EDGE_MIN ? {side: side, team: v.g[side], pts: pts, big: pts >= EDGE_BIG} : null;
+  }
+
+  // The larger edge of a card's two sides, or null.
+  function bestCardEdge(v) {
+    return ["away", "home"].map(function (k) { return cardEdge(v, k); }).filter(Boolean)
+      .sort(function (a, b) { return b.pts - a.pts; })[0] || null;
   }
 
   function fmtEdge(pts) {
@@ -312,12 +337,37 @@
     return items.slice().sort(function (a, b) { return t(a) - t(b); });
   }
 
-  // One line for the top of the list.
-  function summaryText(items, loading) {
+  // The three lines about the list as a whole. items: [{started, market,
+  // edge}], market = a Polymarket US market was found for the game, edge = the
+  // card highlights one. state: "loading", "failed" (prices never loaded, so
+  // every game is listed), "ok" (only games with a market are listed) or "stale"
+  // (the same, but the last refresh failed, so no edges are marked).
+  function plural(n, one) { return n + " " + one + (n === 1 ? "" : "s"); }
+
+  function summaryText(items, state) {
     var up = items.filter(function (x) { return !x.started; });
-    var priced = up.filter(function (x) { return x.priced; }).length;
-    return up.length + " upcoming game" + (up.length === 1 ? "" : "s") +
-      (loading ? " · loading prices…" : priced ? " · " + priced + " priced" : " · no Polymarket US prices yet");
+    if (state === "loading") return plural(up.length, "upcoming game") + " · loading prices…";
+    if (state === "failed") return plural(up.length, "upcoming game") + " · prices didn't load, so every game is listed";
+    var m = up.filter(function (x) { return x.market; }), e = m.filter(function (x) { return x.edge; }).length;
+    return plural(m.length, "upcoming game") + " with a market" +
+      (state === "stale" ? " · prices didn't refresh" : m.length ? " · " + (e || "none") + " with an edge" : "");
+  }
+
+  // How many games the list leaves out, so a missing one isn't a mystery.
+  function leftOutText(items, state) {
+    if (state !== "ok" && state !== "stale") return "";
+    var out = items.filter(function (x) { return !x.market; }), on = out.filter(function (x) { return x.started; }).length;
+    if (!out.length) return "";
+    return plural(out.length, "game") + " left out with no Polymarket US market" +
+      (on ? on === out.length ? ", already in progress" : ", " + on + " of them in progress" : "") + ".";
+  }
+
+  // In place of the upcoming list when it has nothing to show.
+  function emptyText(items, state) {
+    var up = items.filter(function (x) { return !x.started; });
+    if (!up.length) return "Every game in these picks has started. New picks come with the next model run.";
+    if (state === "loading" || state === "failed" || up.some(function (x) { return x.market; })) return "";
+    return "No upcoming game has a Polymarket US market right now. This list checks again every 30 seconds.";
   }
 
   // Picks older than this many hours get a warning.
@@ -329,7 +379,9 @@
 
   // The two sources on a card. Each has its own name, mark (square, diamond)
   // and color everywhere on the page, so color is never the only difference.
+  // The edge mark is a third: a green up arrow, always with the word or points.
   var MARK = {
+    edge: '<span class="src-mark src-mark-edge" aria-hidden="true"></span>',
     model: '<span class="src-mark src-mark-model" aria-hidden="true"></span>',
     pm: '<span class="src-mark src-mark-pm" aria-hidden="true"></span>'
   };
@@ -354,10 +406,12 @@
       r ? "" : '<span class="gc-none">' + (v.failed ? "Didn't load" : "No market") + '</span>';
     function row(side) {
       var t = g[side], picked = g.pick === side, rs = sides[side] || (r && picked ? r : null);
+      var e = cardEdge(v, side);
       return '<tr class="gc-team' + (picked ? " gc-picked" : "") + '"><th scope="row">' +
         '<span class="gc-id"><span class="gc-abbr">' + esc(t.abbr || "") + '</span>' +
           (picked ? '<span class="gc-tag">Model pick</span>' : "") + '</span>' +
-        '<span class="gc-name">' + (side === "home" ? '<span class="gc-at" aria-label="at">@ </span>' : "") + esc(t.name) + '</span></th>' +
+        '<span class="gc-name">' + (side === "home" ? '<span class="gc-at" aria-label="at">@ </span>' : "") + esc(t.name) + '</span>' +
+        (e ? '<span class="gc-edge' + (e.big ? " gc-edge-big" : "") + '">' + MARK.edge + 'Edge ' + fmtEdge(e.pts) + '</span>' : "") + '</th>' +
         '<td class="gc-c-model">' + fmtPct(t.win_prob) + '</td>' +
         (note ? (side === "away" ? '<td class="gc-c-pm" rowspan="2">' + note + '</td>' : "") :
           '<td class="gc-c-pm">' + pmCell(rs) + '</td>') + '</tr>';
@@ -369,11 +423,14 @@
       '</tr></thead><tbody>' + row("away") + row("home") + '</tbody></table>';
   }
 
-  // How far apart the two shown numbers are, in plain words: for the model's
-  // pick, or the other team when the pick has no sellers. Counted from the
-  // whole numbers on the card so it always adds up. It takes no side on
-  // purpose: gaps like it didn't pay on past games (cbb_predictor,
-  // evaluation/RESULTS.md), so nothing here marks, ranks or filters by it.
+  // A highlighted edge in words: which team, how much, and against what.
+  function edgeText(e) {
+    return "The model rates " + (e.team.abbr || e.team.name) + " " + e.pts + " points above Polymarket's price.";
+  }
+
+  // With no edge to highlight: how far apart the two shown numbers are, in
+  // plain words, for the model's pick, or the other team when the pick has no
+  // sellers. Counted from the whole numbers on the card so it always adds up.
   function gapText(g, r) {
     if (!r) return "";
     var other = g.pick === "home" ? "away" : "home", sides = r.sides || {};
@@ -409,8 +466,8 @@
   }
 
   // One game card: the model's chance beside Polymarket US's price for each
-  // team, how far apart they are, the model's score forecast, and a Bet
-  // button for each side.
+  // team, the edge if there is one (or how far apart they are), the model's
+  // score forecast, and a Bet button for each side.
   // v: {g, r (match or null), amount, liveBetting, hasKey, now, loading, failed}
   function cardHTML(v) {
     var g = v.g, r = v.r;
@@ -419,6 +476,7 @@
     var fav = g.spread == null ? null : (g.spread >= 0 ? g.home : g.away);
     // No gap once a game starts: the price is live, the model's chance isn't.
     var gap = live || v.loading ? "" : gapText(g, r);
+    var edge = bestCardEdge(v);
     var meta = [];
     if (fav) meta.push(esc(fav.abbr || fav.name) + " −" + Math.abs(g.spread).toFixed(1));
     if (ps) meta.push("Proj " + esc(g.away.abbr || "Away") + " " + ps.away + "–" + ps.home + " " + esc(g.home.abbr || "Home"));
@@ -429,7 +487,7 @@
         esc(whenET(g.start_time, v.now)) + '</span>' +
         (g.neutral_site ? '<span class="gc-badge">Neutral</span>' : "") +
       '</header>' +
-      compareHTML(v) + (gap ? '<p class="gc-gap">' + esc(gap) + '</p>' : "") +
+      compareHTML(v) + (edge ? '<p class="gc-gap gc-gap-edge">' + esc(edgeText(edge)) + '</p>' : gap ? '<p class="gc-gap">' + esc(gap) + '</p>' : "") +
       (meta.length ? '<p class="gc-meta"><b>' + MARK.model + 'Model forecast</b> ' + meta.map(function (m) { return "<span>" + m + "</span>"; }).join('<span aria-hidden="true"> · </span>') + '</p>' : "") +
       '<div class="gc-pm">';
     if (v.loading) return h + '<div class="gc-outcomes" aria-hidden="true"><div class="sk sk-b"></div><div class="sk sk-b"></div></div><p class="gc-dim">Loading Polymarket US prices…</p></div>';
@@ -633,8 +691,8 @@
   function signingMessage(ts, method, path) { return String(ts) + method.toUpperCase() + path; }
 
   var api = {esc: esc, norm: norm, teamScore: teamScore, matchPick: matchPick, sideQuote: sideQuote,
-    sizeBet: sizeBet, estimate: estimate, projScores: projScores, cardHTML: cardHTML, gapText: gapText, whenET: whenET, hasStarted: hasStarted,
-    edgePts: edgePts, sideRow: sideRow, priceRow: priceRow, sideEdge: sideEdge, fmtEdge: fmtEdge, sortItems: sortItems, summaryText: summaryText, staleHours: staleHours,
+    sizeBet: sizeBet, estimate: estimate, projScores: projScores, cardHTML: cardHTML, gapText: gapText, cardEdge: cardEdge, bestCardEdge: bestCardEdge, whenET: whenET, hasStarted: hasStarted,
+    edgePts: edgePts, sideRow: sideRow, priceRow: priceRow, sideEdge: sideEdge, fmtEdge: fmtEdge, sortItems: sortItems, summaryText: summaryText, leftOutText: leftOutText, emptyText: emptyText, staleHours: staleHours,
     skeletonHTML: skeletonHTML, agentsHTML: agentsHTML, statsHTML: statsHTML, moreHTML: moreHTML, hasAgents: hasAgents, lean: lean, sampleGames: sampleGames, amountChoices: amountChoices, noGamesBar: noGamesBar, keyRow: keyRow, buildOrder: buildOrder, pkcs8FromSecret: pkcs8FromSecret, b64encode: b64encode,
     signingMessage: signingMessage, isSharedHost: function (h) { return SHARED_HOSTS.indexOf(h) >= 0; },
     canRemember: function (h) { return REMEMBER_HOSTS.indexOf(String(h || "").toLowerCase()) >= 0; }};
@@ -706,16 +764,22 @@
   // cards replace that sport's report frame. Prices refresh every 30 s while
   // the page is open and visible.
   var REFRESH_MS = 30000;
+  var SLOW_MS = 5000;   // how long placeholders wait for prices
   var STALE_HOURS = 18;
   var view = null;   // {sport, el, games, rows, cards, html, loading, timer, ...}
 
   function defaultAmount() { return amountChoices(config)[0]; }
 
+  // What card i is drawn from right now.
+  function cardView(i) {
+    return {g: view.games[i], r: view.rows[i], amount: defaultAmount(), liveBetting: !!config.live_betting,
+      hasKey: !!keys, now: Date.now(), loading: view.loading, failed: view.failed};
+  }
+
   function paint(i) {
     var g = view.games[i], r = view.rows[i];
     var card = view.cards[i];
-    var html = cardHTML({g: g, r: r, amount: defaultAmount(), liveBetting: !!config.live_betting,
-      hasKey: !!keys, now: Date.now(), loading: view.loading, failed: view.failed});
+    var v = cardView(i), html = cardHTML(v), edge = bestCardEdge(v);
     // Repaint only what changed, so a refresh doesn't move focus or flicker.
     if (view.html[i] === html) return;
     view.html[i] = html;
@@ -727,6 +791,8 @@
       main = card.querySelector(".gc-main");
     }
     main.innerHTML = html;
+    card.classList.toggle("gc-has-edge", !!edge);
+    card.classList.toggle("gc-has-edge-big", !!(edge && edge.big));
     card.setAttribute("aria-label", g.away.name + " at " + g.home.name);
     main.querySelectorAll(".gc-out[data-side]").forEach(function (b) {
       var rs = r && r.sides ? r.sides[b.dataset.side] : null;
@@ -740,25 +806,33 @@
   function items() {
     var now = Date.now();
     return view.games.map(function (g, i) {
-      var r = view.rows[i], sides = r && r.sides ? r.sides : {};
-      return {g: g, i: i, started: hasStarted(g, now),
-        priced: ["away", "home"].some(function (k) { return sides[k] && sideEdge(sides[k]) != null; })};
+      return {g: g, i: i, started: hasStarted(g, now), market: !!view.rows[i] || !!g.sample, edge: !!bestCardEdge(cardView(i))};
     });
   }
 
   // Put each card in its section, by start time. Moving the same nodes keeps
-  // their state.
+  // their state. Once prices have loaded, a game with no market is left out;
+  // until then nobody knows which those are, so placeholders stand in for the
+  // first seconds, and every game is listed if prices are slow or fail.
   function layout() {
     var v = view, all = items();
-    var up = sortItems(all.filter(function (x) { return !x.started; }));
-    var on = sortItems(all.filter(function (x) { return x.started; }));
+    var state = v.loaded ? (v.failed ? "stale" : "ok") : v.loading ? "loading" : "failed";
+    var wait = state === "loading" && !v.slow;
+    var shown = sortItems(all.filter(function (x) { return !v.loaded || x.market; }));
+    var up = shown.filter(function (x) { return !x.started; });
+    var on = shown.filter(function (x) { return x.started; });
+    all.forEach(function (x) { if (shown.indexOf(x) < 0) v.cards[x.i].remove(); });
     up.forEach(function (x) { v.upList.appendChild(v.cards[x.i]); });
     on.forEach(function (x) { v.liveList.appendChild(v.cards[x.i]); });
-    v.liveBox.hidden = !on.length;
+    v.skel.hidden = !wait;
+    v.upList.hidden = wait;
+    v.liveBox.hidden = wait || !on.length;
     v.liveCount.textContent = on.length;
-    v.empty.hidden = up.length > 0;
-    v.empty.textContent = "Every game in these picks has started. New picks come with the next model run.";
-    v.summary.textContent = summaryText(all, v.loading);
+    v.empty.textContent = emptyText(all, state);
+    v.empty.hidden = wait || !v.empty.textContent;
+    v.summary.textContent = summaryText(all, state);
+    v.leftText.textContent = leftOutText(all, state);
+    v.left.hidden = !v.leftText.textContent;
   }
 
   async function loadPrices(manual) {
@@ -770,15 +844,16 @@
       if (v !== view) return;
       v.loading = false;
       v.failed = true;
-      setStatus("Couldn't load Polymarket US prices (" + e.message + "). The model's picks are below; prices try again in 30 seconds.");
+      setStatus("Couldn't load Polymarket US prices (" + e.message + "). " + (v.loaded ? "The prices below are the last ones that loaded, with no edges marked" : "The model's picks are below") + "; prices try again in 30 seconds.");
       v.games.forEach(function (_, i) { paint(i); });
       layout();
       return;
     }
     if (v !== view) return;
-    var first = v.loading;
+    var first = v.loading || v.failed;   // also after a failure, to clear its message
     v.loading = false;
     v.failed = false;
+    v.loaded = true;
     v.rows = v.games.map(function (g) {
       var m = matchPick(g, events);
       if (!m) return null;
@@ -789,7 +864,7 @@
     var matched = v.rows.filter(Boolean).length;
     setStamp("Prices " + new Date().toLocaleTimeString("en-US", {timeZone: TZ, hour: "numeric", minute: "2-digit", second: "2-digit"}) + " ET");
     if (first || manual) {
-      setStatus(matched + " of " + v.games.length + " games priced · " +
+      setStatus(matched + " of " + v.games.length + " games have a market · " +
         (config.live_betting ? (keys ? "each bet takes two taps" : "tap a team to add your API key") : "betting is off"));
     }
   }
@@ -844,8 +919,16 @@
     tools.appendChild(summary);
     var key = el("p", "gc-key");
     key.innerHTML = '<span class="gc-key-model">' + MARK.model + '<b>Model</b> your model\'s chance</span> ' +
-      '<span class="gc-key-pm">' + MARK.pm + '<b>Polymarket</b> its price to buy now, 96¢ = 96%</span>';
+      '<span class="gc-key-pm">' + MARK.pm + '<b>Polymarket</b> its price to buy now, 96¢ = 96%</span> ' +
+      '<span class="gc-key-edge">' + MARK.edge + '<b>Edge</b> model at least ' + EDGE_MIN + ' points above the price</span>' +
+      '<small>An edge isn\'t a forecast that the bet wins. On past games, gaps of 5 or more points didn\'t beat the sportsbook line.</small>';
     tools.appendChild(key);
+    // Which games aren't listed, with the report that lists them all.
+    var left = el("p", "gc-left"), leftText = el("span");
+    left.appendChild(leftText);
+    left.insertAdjacentHTML("beforeend", ' <a href="' + esc(sport.page) + '" target="_blank" rel="noopener">See every game in the full report ↗</a>');
+    left.hidden = true;
+    tools.appendChild(left);
     wrap.appendChild(tools);
     if (sport.id === "cbb" && !games.some(hasAgents)) {
       var off = el("p", "gc-dim gc-agents-off");
@@ -853,6 +936,9 @@
       wrap.appendChild(off);
     }
 
+    var wait = el("div");
+    wait.innerHTML = skeletonHTML(4);
+    wrap.appendChild(wait);
     var upList = el("div", "gc-list");
     wrap.appendChild(upList);
     var empty = el("p", "gc-empty");
@@ -872,12 +958,12 @@
     var foot = el("p", "gc-foot");
     foot.innerHTML = (picks.generated_at ? "Model picks from " + esc(whenET(picks.generated_at)) + " · " : "") +
       '<a href="' + esc(sport.page) + '" target="_blank" rel="noopener">Full ' + esc(sport.short || sport.name) + ' report ↗</a>' +
-      '<br>Model and Polymarket are separate sources: neither number is worked out from the other. A Polymarket price is close to a chance but not the same thing, so the two teams can add to more than 100%. In a test on past games, teams the model rated above the price didn\'t win more often than the sportsbook line said. Estimates are before Polymarket US fees.';
+      '<br>Model and Polymarket are separate sources: neither number is worked out from the other. A Polymarket price is close to a chance but not the same thing, so the two teams can add to more than 100%. Estimates are before Polymarket US fees.';
     wrap.appendChild(foot);
     host.appendChild(wrap);
 
     view = {sport: sport, el: host, games: games, rows: games.map(function () { return null; }), cards: [], html: [],
-      loading: true,
+      loading: true, loaded: false, slow: false, skel: wait, left: left, leftText: leftText,
       upList: upList, liveList: liveList, liveBox: liveBox, liveCount: liveCount, empty: empty, summary: summary};
     games.forEach(function (g, i) {
       var c = el("article", "gc");
@@ -888,6 +974,8 @@
     setStatus("Loading Polymarket US prices…");
     setStamp("");
     loadPrices();
+    var mine = view;
+    setTimeout(function () { mine.slow = true; if (mine === view && mine.loading) layout(); }, SLOW_MS);
     view.timer = setInterval(function () { if (!document.hidden && !(sheet && sheet.open)) loadPrices(); }, REFRESH_MS);
     return true;
   }
