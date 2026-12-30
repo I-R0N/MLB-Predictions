@@ -14,7 +14,7 @@
       if(u.includes('api.polymarket.us')){if(!u.includes('/portfolio/positions')||(o&&o.method!=='GET'))throw new Error('blocked');
         const p={};document.querySelectorAll('.gc-sec-today .gc');slugs.forEach((s,i)=>{if(i%6===(+'${q.get('mod')||2}'))p[s]={netPositionDecimal:i%4?'3':'-3'}});p.other={netPosition:'1'};
         return new Response(JSON.stringify({positions:p,eof:true}),{status:200})}
-      const r=await f(u,o);if(u.includes('/events?')){const d=await r.clone().json();(d.events||[]).forEach(e=>(e.markets||[]).forEach(m=>{if(/moneyline/i.test(m.sportsMarketType||m.marketType||''))slugs.push(m.slug)}))}return r}})()<\/script>`;
+      const r=await f(u,o);if(u.includes('/events?')){const d=await r.clone().json();(d.events||[]).forEach(e=>(e.markets||[]).forEach(m=>{if(/moneyline|game_winner/i.test(m.sportsMarketType||m.marketType||'')&&Date.parse(e.startTime||e.startDate)>Date.now()-36e5)slugs.push(m.slug)}))}return r}})()<\/script>`;
     let t = html.replace('<head>', '<head><base href="' + location.href.replace(/[^/]*$/, '') + '">' + stub)
       .replace(/<link rel="stylesheet"[^>]*>/, () => '<style>' + c + '</style>').replace(/<script src="bet[^>]*><\/script>/, () => '<script>' + j.replace(/<\/script/g, '<\\/script') + '<\/script>');
     const f = document.createElement('iframe'); f.style.cssText = `width:${w}px;height:${h}px;border:0;flex:none`; f.title = mode; f.srcdoc = t; f.onload = () => setTimeout(() => { const d = f.contentDocument; if (q.get('tab')) d.getElementById('gf-' + q.get('tab')).click(); if (q.get('open')) d.querySelectorAll('.gc-sec .gc')[+q.get('open')].open = true; if (q.get('y')) f.contentWindow.scrollTo(0, +q.get('y')); }, 6000); document.body.appendChild(f);
