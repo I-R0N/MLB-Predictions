@@ -171,7 +171,7 @@ test("card shows both teams' prices, what $2 pays on each, and disabled Bets whi
   assert.match(h, /VILL[^]*?gc-c-model">34%<\/td><td class="gc-c-pm">44%/);      // both sources on each row
   assert.match(h, /CREI[^]*?gc-c-model">66%<\/td><td class="gc-c-pm">58%/);
   assert.match(h, /<b>Betting is off\.<\/b>/);
-  assert.match(h, /Neutral/);
+  assert.match(B.closedHTML({g: G, r: both(), now: Date.parse("2029-12-31T00:00Z")}), /Neutral/);
 });
 
 test("card with betting on and a key has a live Bet button on each side", () => {

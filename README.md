@@ -43,14 +43,33 @@ page is open. The full report stays one tap away at the bottom. The layout
 is built for phones first: one column, the whole page scrolls, large tap
 targets; two columns on wider screens.
 
+Games are sorted into four tabs, and in each tab into Live, Today and Tomorrow
+(Eastern time), by game time. Live and Today start open, Tomorrow closed.
+
+- **All**: every listed game.
+- **High edge** and **Low edge**: by the game's better side, the team whose model
+  chance is furthest above its price. High is `EDGE_MIN` (5) points and up, low is
+  1 to 4. A switch keeps the edges on the predicted winner or the predicted loser.
+  A live game sorts by its edge from before tip-off, so one without a saved price
+  is only under All, and a line says how many there are.
+- **My bets**: games this device's API key holds a position in, read from
+  `/v1/portfolio/positions` on api.polymarket.us (`loadBets`, a signed GET). The
+  answer stays in the page's memory. Positions on something that isn't listed are
+  counted in a line. No key, no bets and a failed read each say so.
+
+A card starts closed: both teams' full names, game date and time, and the edge.
+A tap opens the full card, with the Bet buttons, under that line. The 30-second
+refresh keeps the tab, open sections, open cards and scroll place, and a game
+whose edge passes a cutoff stays in the tab until its card is closed.
+
 Only games with a Polymarket US market are listed, upcoming or in progress; a
 line at the top counts the ones left out, and the full report lists them all.
 A market with a seller on just one side still counts. Until prices load
 nobody knows which games those are, so placeholders show first, and every game
 is listed if prices are slow or fail.
 
-A game that has tipped off stays until it ends, first on the page under "Live
-now", marked Live and with the card it had before tip-off: cbb_predictor's
+A game that has tipped off stays until it ends, first on the page under
+"Live", marked Live and with the card it had before tip-off: cbb_predictor's
 `deploy/keep_started.py` keeps the published card in the picks file when a later
 run comes, and the Polymarket column and edge show the last price this device
 saw before tip-off (kept in the browser under `pm-pregame-v1`, never published).
@@ -65,7 +84,7 @@ chance is at least 5 points above Polymarket US's price to buy that team
 (`EDGE_BIG`). No edge shows on a side with no seller or when the last
 price refresh failed, and a live price never makes one. It is a comparison, not a
 forecast: on past games, gaps of 5 or more points didn't beat the sportsbook
-line, and the page says so beside the legend. Nothing sorts or filters by it.
+line, and the page says so beside the legend. The edge tabs sort games by it.
 
 A pick is matched to its market by both teams' names. Where the two sites spell
 a school differently ("Florida State" and "FSU"), it takes the other team's full
@@ -140,12 +159,11 @@ filled in from the other; a missing price reads "No sellers", "No market" or
 "Didn't load". A buy price is close to a chance but not the same, so the two
 teams can add to more than 100%. One line says in words how far apart the two
 are. Below, like Polymarket's own game cards, is one bet button per team with
-only its price and what the default bet pays. Either team can be bet. The gap
-is plain text: nothing marks, sorts or filters games by it, because in cbb_predictor's test on past games
+only its price and what the default bet pays. Either team can be bet. The edge
+tabs group games by the gap, and the page says beside the legend that it is no forecast: in cbb_predictor's test on past games
 (`evaluation/RESULTS.md` there, Dec 2026) teams with a gap of 5 points or more
 over the sportsbook line won no more often than the line said. Games are in
-order of start time. Games in progress come first, in a "Live now" section that
-is open until it's tapped closed. Model controls sit in a
+order of start time. Games in progress come first. Model controls sit in a
 drawer at the top. Paused and off sports show a short panel; their last report
 opens on tap.
 

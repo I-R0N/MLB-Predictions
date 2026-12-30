@@ -37,8 +37,8 @@ const I = (started, market, edge) => ({g: G('x'), started, market, edge});
 
 test('summary counts games with a market and the edges among them', () => {
   const items = [I(false, true, true), I(false, true, false), I(false, false, false), I(true, true, false), I(true, false, false)];
-  assert.equal(B.summaryText(items, 'ok'), '1 live game · 2 upcoming games with a market · 1 with an edge');
-  assert.equal(B.summaryText([I(false, true, false)], 'ok'), '1 upcoming game with a market · none with an edge');
+  assert.equal(B.summaryText(items, 'ok'), '1 live game · 2 upcoming games with a market · 1 with a high edge');
+  assert.equal(B.summaryText([I(false, true, false)], 'ok'), '1 upcoming game with a market · none with a high edge');
   assert.equal(B.summaryText([I(false, false, false)], 'ok'), '0 upcoming games with a market');
   assert.equal(B.summaryText(items, 'stale'), "1 live game · 2 upcoming games with a market · prices didn't refresh");
   assert.equal(B.summaryText(items, 'loading'), '3 upcoming games · loading prices…');
@@ -57,11 +57,14 @@ test('games left out are counted, and never before prices have loaded', () => {
 });
 
 test('an empty list says why, and only claims no markets once prices have loaded', () => {
-  assert.match(B.emptyText([I(false, false), I(true, true)], 'ok'), /^No upcoming game has a Polymarket US market right now/);
-  assert.equal(B.emptyText([I(false, false)], 'loading'), '');
-  assert.equal(B.emptyText([I(false, false)], 'failed'), '');
-  assert.equal(B.emptyText([I(false, true)], 'ok'), '');
-  assert.match(B.emptyText([I(true, true)], 'ok'), /^Every game in these picks has started/);
+  const one = [I(false, false)];
+  assert.match(B.emptyText(one, 'ok', 'all'), /^No game has a Polymarket US market right now/);
+  assert.equal(B.emptyText(one, 'loading', 'all'), '');
+  assert.match(B.emptyText([], 'ok', 'all'), /^Every game in these picks is over/);
+  assert.match(B.emptyText(one, 'loading', 'high'), /^Loading/);
+  assert.match(B.emptyText(one, 'failed', 'high'), /didn't load/);
+  assert.equal(B.emptyText(one, 'ok', 'high', 'both'), 'No game has an edge of 5 points or more right now.');
+  assert.equal(B.emptyText(one, 'ok', 'low', 'lose'), 'No game has an edge of 1 to 4 points on the predicted loser right now.');
 });
 
 test('stale picks age in hours', () => {
@@ -87,7 +90,7 @@ test('each team shows the model and Polymarket in their own labeled column', () 
   assert.match(h, /Colgate Raiders<\/span><\/th><td class="gc-c-model">69%<\/td><td class="gc-c-pm">82%/);
   assert.match(h, /The model rates SIE 11 points above Polymarket&#39;s price\./);
   assert.match(h, /aria-label="Bet \$2 on Siena Saints at Polymarket&#39;s price of 20 cents, pays \$10\.00\. Not available now"/);
-  assert.match(h, /Tomorrow · 12:00 PM ET/);
+  assert.match(B.closedHTML({g, r: dog, now: NOW}), /Sun, Dec 20 · 12:00 PM ET/);
   assert.match(h, /COLG −5\.6/);
   assert.match(h, /Proj SIE 71–76 COLG/);
   assert.match(h, /O\/U 146\.7/);
@@ -140,15 +143,15 @@ test('the marked points always equal the difference of the two shown numbers', (
   }
 });
 
-test('the page keeps the past-games caution next to the edge legend, and no sort or filter by edge', () => {
+test('the page keeps the past-games caution next to the edge legend', () => {
   const src = require('node:fs').readFileSync(require('node:path').join(__dirname, '../bet/bet.js'), 'utf8');
   assert.match(src, /gc-key-edge[^]{0,300}didn\\'t beat the sportsbook line/);
-  assert.doesNotMatch(src, /best edge|valueOnly|value pick/i);
+  assert.doesNotMatch(src, /valueOnly|value pick/i);
 });
 
 test('card for a started game: Live, no gaps, a note about live prices', () => {
   const h = B.cardHTML({g: G('2026-12-20T01:00Z'), r: row(G('2026-12-20T01:00Z'), 0.98, 0.99), amount: 2, liveBetting: false, hasKey: false, now: NOW});
-  assert.match(h, /<span class="gc-live">Live<\/span>/);
+  assert.match(B.closedHTML({g: G('2026-12-20T01:00Z'), r: row(G('2026-12-20T01:00Z'), 0.98, 0.99), now: NOW}), /<span class="gc-live">Live<\/span>[^]*No saved edge/);
   assert.doesNotMatch(h, /gc-gap|points (above|below)|agree on/);
   assert.match(h, /Prices are live; the model/);
   assert.match(h, /<small>live price<\/small>/);
@@ -251,7 +254,7 @@ test('a live card shows the price and edge from before tip-off, and bets at the 
   const g = G('2026-12-20T01:00Z', 'home', 0.69, {id: '7'});
   const v = {g, r: row(g, 0.90, 0.95), pre: {home: 0.60, away: 0.45, at: TIP - 8 * 60e3}, amount: 2, liveBetting: true, hasKey: true, now: NOW};
   const h = B.cardHTML(v);
-  assert.match(h, /<span class="gc-live">Live<\/span>/);
+  assert.match(B.closedHTML(v), /<span class="gc-live">Live<\/span>[^]*COLG \+9<[^]*predicted winner/);
   assert.match(h, /<small>before tip<\/small>/);
   assert.match(h, /<td class="gc-c-model">69%<\/td><td class="gc-c-pm">60%<\/td>/);
   assert.match(h, /Edge \+9/);
