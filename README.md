@@ -49,11 +49,21 @@ A market with a seller on just one side still counts. Until prices load
 nobody knows which games those are, so placeholders show first, and every game
 is listed if prices are slow or fail.
 
+A game that has tipped off stays until it ends, first on the page under "Live
+now", marked Live and with the card it had before tip-off: cbb_predictor's
+`deploy/keep_started.py` keeps the published card in the picks file when a later
+run comes, and the Polymarket column and edge show the last price this device
+saw before tip-off (kept in the browser under `pm-pregame-v1`, never published).
+On a device that didn't have the page open before tip-off, that column shows the
+live price and no edge. The Bet buttons always show the live price. A game
+leaves the page when Polymarket US says it ended or stops listing it, and at the
+latest 5 hours after tip-off (`gameState` in `bet/bet.js`).
+
 A market edge is highlighted in green on the team's own row: the model's
 chance is at least 5 points above Polymarket US's price to buy that team
 (`EDGE_MIN` in `bet/bet.js`), with a stronger mark from 10 points
-(`EDGE_BIG`). No edge shows on a side with no seller, once the game has
-started, or when the last price refresh failed. It is a comparison, not a
+(`EDGE_BIG`). No edge shows on a side with no seller or when the last
+price refresh failed, and a live price never makes one. It is a comparison, not a
 forecast: on past games, gaps of 5 or more points didn't beat the sportsbook
 line, and the page says so beside the legend. Nothing sorts or filters by it.
 
@@ -134,8 +144,8 @@ only its price and what the default bet pays. Either team can be bet. The gap
 is plain text: nothing marks, sorts or filters games by it, because in cbb_predictor's test on past games
 (`evaluation/RESULTS.md` there, Dec 2026) teams with a gap of 5 points or more
 over the sportsbook line won no more often than the line said. Games are in
-order of start time. Games that have started move to a collapsed "In progress"
-section, where the gap is hidden because the price is live. Model controls sit in a
+order of start time. Games in progress come first, in a "Live now" section that
+is open until it's tapped closed. Model controls sit in a
 drawer at the top. Paused and off sports show a short panel; their last report
 opens on tap.
 
