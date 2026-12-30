@@ -1,0 +1,22 @@
+<!DOCTYPE html><meta charset="utf-8"><title>Layout check</title><body style="margin:0;background:#888;display:flex;gap:16px">
+<script>
+// Layout check only: the page at phone width, with made-up bets and every order-API call blocked.
+(async function () {
+  const q = new URLSearchParams(location.search), w = q.get('w') || 390, h = q.get('h') || 900;
+  let html = await (await fetch('index.html')).text(), css = await (await fetch('assets/app.css')).text(), js = await (await fetch('bet/bet.js')).text();
+  for (const mode of (q.get('modes') || 'light,dark').split(',')) {
+    let c = css;
+    if (mode === 'dark') c = c.replace('@media (prefers-color-scheme: light)', '@media not all'); else c = c.replace('@media (prefers-color-scheme: light)', '@media all');
+    let j = js;
+    if (q.get('bets')) j = j.replace('    loadKeys();\n', '    keys = {id: "made-up", secret: btoa(String.fromCharCode(...new Uint8Array(32).fill(7)))};\n');
+    const stub = `<script>(function(){const f=window.fetch;let slugs=[];window.fetch=async function(u,o){u=String(u);
+      if(u.includes('api.polymarket.us')){if(!u.includes('/portfolio/positions')||(o&&o.method!=='GET'))throw new Error('blocked');
+        const p={};document.querySelectorAll('.gc-sec-today .gc');slugs.forEach((s,i)=>{if(i%6===2)p[s]={netPositionDecimal:i%4?'3':'-3'}});p.other={netPosition:'1'};
+        return new Response(JSON.stringify({positions:p,eof:true}),{status:200})}
+      const r=await f(u,o);if(u.includes('/events?')){const d=await r.clone().json();(d.events||[]).forEach(e=>(e.markets||[]).forEach(m=>{if(/moneyline/i.test(m.sportsMarketType||m.marketType||''))slugs.push(m.slug)}))}return r}})()<\/script>`;
+    let t = html.replace('<head>', '<head><base href="' + location.href.replace(/[^/]*$/, '') + '">' + stub)
+      .replace(/<link rel="stylesheet"[^>]*>/, () => '<style>' + c + '</style>').replace(/<script src="bet[^>]*><\/script>/, () => '<script>' + j.replace(/<\/script/g, '<\\/script') + '<\/script>');
+    const f = document.createElement('iframe'); f.style.cssText = `width:${w}px;height:${h}px;border:0;flex:none`; f.title = mode; f.srcdoc = t; document.body.appendChild(f);
+  }
+})();
+</script>
