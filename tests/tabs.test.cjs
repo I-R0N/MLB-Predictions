@@ -67,7 +67,7 @@ test('sections go by the day in Eastern time', () => {
 
 test('a closed card has both full names, date and time, and the edge, and no way to bet', () => {
   const h = B.closedHTML(V(G(T), 0.49, 0.50));
-  assert.match(h, /Lafayette Leopards<[^]*@ <\/span>Navy Midshipmen</);
+  assert.match(h, /Lafayette Leopards<[^]*at <\/span>Navy Midshipmen</);
   assert.match(h, /Wed, Dec 30 · 7:00 PM ET/);
   assert.match(h, /gs-high"[^]*NAVY \+7<[^]*predicted winner/);
   assert.match(B.closedHTML(V(G(T), 0.65, 0.66)), /LAF \+8<[^]*predicted loser/);
