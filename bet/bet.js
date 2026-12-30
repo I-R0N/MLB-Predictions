@@ -476,7 +476,8 @@
         "Couldn't read your bets from Polymarket US" + (s.status ? " (it answered " + s.status + ")" : "") + ".";
       return {text: why + (s.had ? " These are from the last time it worked." : " The other tabs still work."), button: "retry"};
     }
-    if (s.state !== "ok") return {text: s.had ? "" : "Reading your bets from Polymarket US…", button: ""};
+    // A repeat read keeps the last line, so the list doesn't jump each time.
+    if (s.state !== "ok" && !s.had) return {text: "Reading your bets from Polymarket US…", button: ""};
     if (s.prices === "failed") return {text: "Polymarket's list of games didn't load, so your bets can't be matched to games yet. It tries again every 30 seconds.", button: ""};
     if (s.prices === "loading") return {text: "Matching your bets to games…", button: ""};
     var more = s.others ? plural(s.others, "other open position") + (s.others === 1 ? " is" : " are") + " for something not listed on this page." : "";
