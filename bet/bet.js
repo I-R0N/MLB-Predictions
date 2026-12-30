@@ -666,11 +666,11 @@
       pill = '<span class="gs-none">' + (kind === "none" ? "No edge" : v.loading ? "Loading…" : live && v.r ? "No saved edge" : v.failed && v.r ? "Old price" : v.failed ? "No price yet" : v.r ? "No sellers" : "No market") + '</span>';
     }
     return '<span class="gs-main"><span class="gs-names">' + name("away") + name("home") + '</span>' +
-        '<span class="gs-when">' + (live ? '<span class="gc-live">Live</span>' : "") + '<span>' + esc(dateET(g.start_time)) + '</span>' +
+        '<span class="gs-when"><span>' + esc(dateET(g.start_time)) + '</span>' +
           (g.neutral_site ? '<span class="gc-badge">Neutral</span>' : "") + '</span>' +
         (v.bet ? '<span class="gs-bet">' + (v.bet.team ? "Your bet: " + esc(v.bet.team.abbr || v.bet.team.name) : "You have a bet on this game") + '</span>' : "") +
         (v.moved ? '<span class="gs-moved">' + esc(v.moved) + '</span>' : "") + '</span>' +
-      '<span class="gs-edge">' + pill + '</span>';
+      '<span class="gs-edge">' + (live ? '<span class="gc-live">Live</span>' : "") + pill + '</span>';
   }
 
   // The open part of a game card: the model's chance beside Polymarket US's price for each
