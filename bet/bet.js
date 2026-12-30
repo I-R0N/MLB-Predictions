@@ -8,6 +8,11 @@
  *     the model rates well above its price. Games with no market are left out.
  *   - Keeps a game that has tipped off on the page, marked Live and first in
  *     the list, with its card from before tip-off, until the game ends.
+ *   - Sorts the games into tabs (All, High edge, Low edge, My bets) and, in
+ *     each, into Live, Today and Tomorrow by game time. Cards start closed.
+ *   - With an API key on this device, reads which games it holds a position in
+ *     for the My bets tab. That is a read: it can't place or change a bet, and
+ *     the answer stays in this page's memory.
  *   - With betting turned on in sports.json AND API keys entered on this
  *     device, each pick gets a Bet button. A bet takes two taps: Bet opens a
  *     summary, Place bet sends one limit order. Nothing is ever sent without
@@ -269,6 +274,14 @@
     return day + " · " + new Date(t).toLocaleTimeString("en-US", {timeZone: TZ, hour: "numeric", minute: "2-digit"}) + " ET";
   }
 
+  // "Wed, Dec 30 · 7:00 PM ET": the date in full, for a closed card.
+  function dateET(iso) {
+    var t = iso ? Date.parse(iso) : NaN;
+    if (!isFinite(t)) return "Time not listed";
+    return new Date(t).toLocaleDateString("en-US", {timeZone: TZ, weekday: "short", month: "short", day: "numeric"}) + " · " +
+      new Date(t).toLocaleTimeString("en-US", {timeZone: TZ, hour: "numeric", minute: "2-digit"}) + " ET";
+  }
+
   function hasStarted(g, now) {
     var t = g && g.start_time ? Date.parse(g.start_time) : NaN;
     return isFinite(t) && t <= (now == null ? Date.now() : now);
@@ -356,26 +369,119 @@
   // evaluation/RESULTS.md), and the page says so beside the legend.
   var EDGE_MIN = 5, EDGE_BIG = 10;
 
-  // The edge on one side of a card, or null. None without a seller or while
-  // the prices shown aren't current. Once the game has started the live price
-  // says nothing about the model's pre-game chance, so the only edge is the
+  // How far the model's chance for one side sits above its price, whatever the
+  // size, or null when there is nothing current to compare: no seller, or the
+  // prices shown are old. Once the game has started the live price says
+  // nothing about the model's pre-game chance, so the only comparison is the
   // one from before tip-off, if this device saved that price (v.pre).
   // v: as for cardHTML.
-  function cardEdge(v, side) {
+  function sideGap(v, side) {
+    var of = function (pts, pre) {
+      if (pts == null) return null;
+      var e = {side: side, team: v.g[side], pts: pts, big: pts >= EDGE_BIG};
+      if (pre) e.pre = true;
+      return e;
+    };
     if (hasStarted(v.g, v.now)) {
-      var was = v.pre && v.pre[side] > 0 ? sideEdge({team: v.g[side], q: {cost: v.pre[side]}}) : null;
-      return was != null && was >= EDGE_MIN ? {side: side, team: v.g[side], pts: was, big: was >= EDGE_BIG, pre: true} : null;
+      return v.pre && v.pre[side] > 0 ? of(sideEdge({team: v.g[side], q: {cost: v.pre[side]}}), true) : null;
     }
     var rs = v.r && v.r.sides ? v.r.sides[side] : null;
     if (!rs || !rs.q || !rs.q.tradable || !(rs.q.cost > 0) || v.loading || v.failed) return null;
-    var pts = sideEdge(rs);
-    return pts != null && pts >= EDGE_MIN ? {side: side, team: v.g[side], pts: pts, big: pts >= EDGE_BIG} : null;
+    return of(sideEdge(rs));
   }
 
-  // The larger edge of a card's two sides, or null.
-  function bestCardEdge(v) {
-    return ["away", "home"].map(function (k) { return cardEdge(v, k); }).filter(Boolean)
+  // The better of a game's two sides, or null. This one number is what a
+  // closed card shows and what the edge tabs go by; it can be zero or less.
+  function bestGap(v) {
+    return ["away", "home"].map(function (k) { return sideGap(v, k); }).filter(Boolean)
       .sort(function (a, b) { return b.pts - a.pts; })[0] || null;
+  }
+
+  // The edge a card highlights on one side (EDGE_MIN or more), or null.
+  function cardEdge(v, side) {
+    var e = sideGap(v, side);
+    return e && e.pts >= EDGE_MIN ? e : null;
+  }
+
+  // The larger highlighted edge of a card's two sides, or null.
+  function bestCardEdge(v) {
+    var e = bestGap(v);
+    return e && e.pts >= EDGE_MIN ? e : null;
+  }
+
+  // ── Tabs and sections (tested in tests/tabs.test.cjs) ───────────────────
+
+  // "high" from EDGE_MIN points, "low" from 1 up to that, "none" at zero or
+  // below, null when there is no edge to go by. e: from bestGap.
+  function edgeKind(e) { return !e ? null : e.pts >= EDGE_MIN ? "high" : e.pts >= 1 ? "low" : "none"; }
+
+  // Whether a game belongs in a tab. x: {gap (bestGap), bet, pick}, side: on
+  // the edge tabs, "win" keeps edges on the team the model picks to win,
+  // "lose" those on the other team, "both" all of them.
+  function inTab(x, tab, side) {
+    if (tab === "all") return true;
+    if (tab === "bets") return !!x.bet;
+    if (edgeKind(x.gap) !== tab) return false;
+    return side !== "win" && side !== "lose" || (x.gap.side === x.pick) === (side === "win");
+  }
+
+  // The section a game is listed under, by its day in Eastern time.
+  function sectionOf(g, started, now) {
+    if (started) return "live";
+    var t = g.start_time ? Date.parse(g.start_time) : NaN;
+    if (!isFinite(t)) return "later";
+    return dayKey(t) === dayKey(now) ? "today" : dayKey(t) === dayKey(now + 864e5) ? "tomorrow" : "later";
+  }
+
+  // ── My bets: positions read from Polymarket US ──────────────────────────
+
+  // Contracts held, from one entry of /v1/portfolio/positions. Above zero is
+  // the market's long side, below zero its short side.
+  function netPosition(p) {
+    var n = num(p && p.netPositionDecimal);
+    return n == null ? num(p && p.netPosition) || 0 : n;
+  }
+
+  // The position on a listed game, or null: {side, team, contracts} on the
+  // winner market, or {other: true} on another market of the same game.
+  // r: the game's market row; positions: {market slug: position}.
+  function betOn(r, positions) {
+    if (!r || !r.m || !positions) return null;
+    var m = r.m.market, n = Object.prototype.hasOwnProperty.call(positions, m.slug) ? netPosition(positions[m.slug]) : 0;
+    if (n) {
+      var s = (m.marketSides || []).filter(function (x) { return !!x.long === n > 0; })[0];
+      var id = s && (s.teamId != null ? s.teamId : s.team && s.team.id);
+      var side = id == null ? null : r.m.home && r.m.home.id === id ? "home" : r.m.away && r.m.away.id === id ? "away" : null;
+      return side ? {side: side, team: r.g[side], contracts: Math.abs(n)} : {other: true};
+    }
+    return ((r.m.event || {}).markets || []).some(function (x) {
+      return x !== m && Object.prototype.hasOwnProperty.call(positions, x.slug) && netPosition(positions[x.slug]);
+    }) ? {other: true} : null;
+  }
+
+  // Open positions that no listed game accounts for.
+  function otherPositions(rows, positions) {
+    var here = {};
+    rows.forEach(function (r) { if (r && r.m) [r.m.market].concat((r.m.event || {}).markets || []).forEach(function (x) { here[x.slug] = true; }); });
+    return Object.keys(positions || {}).filter(function (k) { return !here[k] && netPosition(positions[k]); }).length;
+  }
+
+  // The line above the My bets list, and the button it offers.
+  // s: {hasKey, state: "idle" | "loading" | "failed" | "ok", status (HTTP),
+  //     had (an earlier read is still shown), listed, others, prices}
+  function betsNote(s) {
+    if (!s.hasKey) return {text: "Add your Polymarket US API key to see the games you've bet on. Your bets are read on this device and stay on it.", button: "key"};
+    if (s.state === "failed") {
+      var why = s.status === 401 || s.status === 403 ? "Polymarket US turned the saved key down (" + s.status + "). You can change it in Model controls." :
+        "Couldn't read your bets from Polymarket US" + (s.status ? " (it answered " + s.status + ")" : "") + ".";
+      return {text: why + (s.had ? " These are from the last time it worked." : " The other tabs still work."), button: "retry"};
+    }
+    // A repeat read keeps the last line, so the list doesn't jump each time.
+    if (s.state !== "ok" && !s.had) return {text: "Reading your bets from Polymarket US…", button: ""};
+    if (s.prices === "failed") return {text: "Polymarket's list of games didn't load, so your bets can't be matched to games yet. It tries again every 30 seconds.", button: ""};
+    if (s.prices === "loading") return {text: "Matching your bets to games…", button: ""};
+    var more = s.others ? plural(s.others, "other open position") + (s.others === 1 ? " is" : " are") + " for something not listed on this page." : "";
+    return {text: s.listed ? more : "You have no open bets on the games listed here." + (more ? " " + more : ""), button: ""};
   }
 
   function fmtEdge(pts) {
@@ -403,7 +509,7 @@
     var m = up.filter(function (x) { return x.market; }), e = m.filter(function (x) { return x.edge; }).length;
     var on = items.filter(function (x) { return x.started && x.market; }).length;
     return (on ? plural(on, "live game") + " · " : "") + plural(m.length, "upcoming game") + " with a market" +
-      (state === "stale" ? " · prices didn't refresh" : m.length ? " · " + (e || "none") + " with an edge" : "");
+      (state === "stale" ? " · prices didn't refresh" : m.length ? " · " + (e || "none") + " with a high edge" : "");
   }
 
   // How many games the list leaves out, so a missing one isn't a mystery.
@@ -415,12 +521,30 @@
       (on ? on === out.length ? ", already started" : ", " + on + " of them already started" : "") + ".";
   }
 
-  // In place of the upcoming list when it has nothing to show.
-  function emptyText(items, state) {
-    var up = items.filter(function (x) { return !x.started; });
-    if (!up.length) return "Every game in these picks has started. New picks come with the next model run.";
-    if (state === "loading" || state === "failed" || up.some(function (x) { return x.market; })) return "";
-    return "No upcoming game has a Polymarket US market right now. This list checks again every 30 seconds.";
+  // In place of the sections when a tab has no games. items: all games still
+  // on the page, state: as for summaryText.
+  function emptyText(items, state, tab, side) {
+    if (!items.length) return "Every game in these picks is over. New picks come with the next model run.";
+    if (state === "loading") return tab === "all" ? "" : "Loading Polymarket's prices…";
+    if (tab === "high" || tab === "low") {
+      if (state === "failed") return "Edges need Polymarket's prices, which didn't load. They try again every 30 seconds.";
+      return "No game has " + (tab === "high" ? "an edge of " + EDGE_MIN + " points or more" : "an edge of 1 to " + (EDGE_MIN - 1) + " points") +
+        (side === "win" ? " on the predicted winner" : side === "lose" ? " on the predicted loser" : "") + " right now.";
+    }
+    if (tab === "bets") return "";   // betsNote says why
+    return "No game has a Polymarket US market right now. This list checks again every 30 seconds.";
+  }
+
+  // On an edge tab: live games that can't be sorted, and where they are.
+  function unsortedText(n) {
+    return n ? plural(n, "live game") + (n === 1 ? " has" : " have") + " no edge saved from before tip-off on this device. Find " + (n === 1 ? "it" : "them") + " under All." : "";
+  }
+
+  // Inside a section with no games in this tab.
+  function sectionEmptyText(sec, tab) {
+    var what = tab === "high" ? "high-edge games" : tab === "low" ? "low-edge games" : tab === "bets" ? "games you've bet on" : "games";
+    return sec === "live" ? (tab === "all" ? "No games are being played right now." : "No " + what + " are being played right now.") :
+      "No " + what + " " + (sec === "today" ? "still to come today." : "listed for tomorrow yet.");
   }
 
   // Picks older than this many hours get a warning.
@@ -526,7 +650,31 @@
       new Date(pre.at).toLocaleTimeString("en-US", {timeZone: TZ, hour: "numeric", minute: "2-digit"}) + " ET. The buttons show the live price.";
   }
 
-  // One game card: the model's chance beside Polymarket US's price for each
+  // The closed card, which stays on top as the card opens: both teams' full
+  // names, game date and time, and the edge. Nothing in it places a bet.
+  // v: as for cardHTML, plus bet (betOn) and moved (the tab this game now
+  // belongs in, when it only stays here because its card is open).
+  function closedHTML(v) {
+    var g = v.g, live = hasStarted(g, v.now), e = bestGap(v), kind = edgeKind(e);
+    var name = function (side) {
+      return '<span class="gs-team' + (g.pick === side ? " gs-pick" : "") + '">' + (side === "home" ? '<span class="gc-at" aria-hidden="true">@ </span><span class="sr-only">at </span>' : "") + esc(g[side].name) + '</span>';
+    };
+    var pill;
+    if (kind === "high" || kind === "low") {
+      pill = '<span class="gs-pill' + (kind === "high" ? " gs-high" + (e.big ? " gs-big" : "") : "") + '"><span class="sr-only">Edge: </span>' + esc(e.team.abbr || e.team.name) + ' ' + fmtEdge(e.pts) + '</span>' +
+        '<span class="gs-sub">' + (e.side === g.pick ? "predicted winner" : "predicted loser") + '</span>';
+    } else {
+      pill = '<span class="gs-none">' + (kind === "none" ? "No edge" : v.loading ? "Loading…" : live && v.r ? "No saved edge" : v.failed && v.r ? "Old price" : v.failed ? "No price yet" : v.r ? "No sellers" : "No market") + '</span>';
+    }
+    return '<span class="gs-main"><span class="gs-names">' + name("away") + name("home") + '</span>' +
+        '<span class="gs-when"><span>' + esc(dateET(g.start_time)) + '</span>' +
+          (g.neutral_site ? '<span class="gc-badge">Neutral</span>' : "") + '</span>' +
+        (v.bet ? '<span class="gs-bet">' + (v.bet.team ? "Your bet: " + esc(v.bet.team.abbr || v.bet.team.name) : "You have a bet on this game") + '</span>' : "") +
+        (v.moved ? '<span class="gs-moved">' + esc(v.moved) + '</span>' : "") + '</span>' +
+      '<span class="gs-edge">' + (live ? '<span class="gc-live">Live</span>' : "") + pill + '</span>';
+  }
+
+  // The open part of a game card: the model's chance beside Polymarket US's price for each
   // team, the edge if there is one (or how far apart they are), the model's
   // score forecast, and a Bet button for each side.
   // Once the game starts it's the same card, marked Live: the model's numbers
@@ -542,18 +690,16 @@
     var pre = live ? v.pre : null;
     var gap = pre ? gapText(g, pregameRow(g, pre)).replace(/^On /, "Before tip-off, on ").replace("the model is ", "the model was ").replace(/^Model and Polymarket agree/, "Before tip-off, the model and Polymarket agreed") :
       live || v.loading ? "" : gapText(g, r);
-    var edge = bestCardEdge(v);
+    // A smaller edge on the team the plain line isn't about gets its own words,
+    // so the open card says what the closed one does.
+    var best = bestGap(v), edge = bestCardEdge(v);
+    if (!edge && best && best.pts >= 1 && best.side !== g.pick) gap = edgeText(best);
     var meta = [];
     if (fav) meta.push(esc(fav.abbr || fav.name) + " −" + Math.abs(g.spread).toFixed(1));
     if (ps) meta.push("Proj " + esc(g.away.abbr || "Away") + " " + ps.away + "–" + ps.home + " " + esc(g.home.abbr || "Home"));
     if (g.total != null) meta.push("O/U " + Number(g.total).toFixed(1));
 
-    var h =
-      '<header class="gc-head"><span class="gc-when">' + (live ? '<span class="gc-live">Live</span>' : "") +
-        esc(whenET(g.start_time, v.now)) + '</span>' +
-        (g.neutral_site ? '<span class="gc-badge">Neutral</span>' : "") +
-      '</header>' +
-      compareHTML(v) + (edge ? '<p class="gc-gap gc-gap-edge">' + esc(edgeText(edge)) + '</p>' : gap ? '<p class="gc-gap">' + esc(gap) + '</p>' : "") +
+    var h = compareHTML(v) + (edge ? '<p class="gc-gap gc-gap-edge">' + esc(edgeText(edge)) + '</p>' : gap ? '<p class="gc-gap">' + esc(gap) + '</p>' : "") +
       (meta.length ? '<p class="gc-meta"><b>' + MARK.model + 'Model forecast</b> ' + meta.map(function (m) { return "<span>" + m + "</span>"; }).join('<span aria-hidden="true"> · </span>') + '</p>' : "") +
       '<div class="gc-pm">';
     if (v.loading) return h + '<div class="gc-outcomes" aria-hidden="true"><div class="sk sk-b"></div><div class="sk sk-b"></div></div><p class="gc-dim">Loading Polymarket US prices…</p></div>';
@@ -691,7 +837,7 @@
   }
 
   function skeletonHTML(n) {
-    var one = '<article class="gc gc-skel" aria-hidden="true"><div class="sk sk-s"></div><div class="sk"></div><div class="sk"></div><div class="sk sk-s"></div><div class="sk sk-b"></div></article>';
+    var one = '<article class="gc gc-skel" aria-hidden="true"><div class="sk"></div><div class="sk"></div><div class="sk sk-s"></div></article>';
     return '<div class="gc-list" aria-busy="true" aria-label="Loading games">' + new Array((n || 4) + 1).join(one) + '</div>';
   }
 
@@ -758,7 +904,7 @@
 
   var api = {esc: esc, norm: norm, teamScore: teamScore, matchPick: matchPick, sideQuote: sideQuote,
     sizeBet: sizeBet, estimate: estimate, projScores: projScores, cardHTML: cardHTML, gapText: gapText, cardEdge: cardEdge, bestCardEdge: bestCardEdge, whenET: whenET, hasStarted: hasStarted, gameState: gameState, savePregame: savePregame, pregameOf: pregameOf,
-    edgePts: edgePts, sideRow: sideRow, priceRow: priceRow, sideEdge: sideEdge, fmtEdge: fmtEdge, sortItems: sortItems, summaryText: summaryText, leftOutText: leftOutText, emptyText: emptyText, staleHours: staleHours,
+    edgePts: edgePts, sideRow: sideRow, priceRow: priceRow, sideEdge: sideEdge, bestGap: bestGap, edgeKind: edgeKind, inTab: inTab, sectionOf: sectionOf, dateET: dateET, closedHTML: closedHTML, betOn: betOn, otherPositions: otherPositions, betsNote: betsNote, unsortedText: unsortedText, sectionEmptyText: sectionEmptyText, fmtEdge: fmtEdge, sortItems: sortItems, summaryText: summaryText, leftOutText: leftOutText, emptyText: emptyText, staleHours: staleHours,
     skeletonHTML: skeletonHTML, agentsHTML: agentsHTML, statsHTML: statsHTML, moreHTML: moreHTML, hasAgents: hasAgents, lean: lean, sampleGames: sampleGames, amountChoices: amountChoices, noGamesBar: noGamesBar, keyRow: keyRow, buildOrder: buildOrder, pkcs8FromSecret: pkcs8FromSecret, b64encode: b64encode,
     signingMessage: signingMessage, isSharedHost: function (h) { return SHARED_HOSTS.indexOf(h) >= 0; },
     canRemember: function (h) { return REMEMBER_HOSTS.indexOf(String(h || "").toLowerCase()) >= 0; }};
@@ -797,6 +943,18 @@
     if (idem) h["Idempotency-Key"] = idem;
     return fetch(API + path, {method: method, headers: h, body: body ? JSON.stringify(body) : undefined,
       cache: "no-store", referrerPolicy: "no-referrer"});
+  }
+
+  // A signed read, separate from authed() so it can only ever be a GET. As in
+  // Polymarket US's own client, the signature covers the path without the query.
+  async function signedGet(path, query) {
+    var ts = Date.now();
+    var sig = new Uint8Array(await crypto.subtle.sign({name: "Ed25519"}, await signer(),
+      new TextEncoder().encode(signingMessage(ts, "GET", path))));
+    var r = await fetch(API + path + (query || ""), {method: "GET", cache: "no-store", referrerPolicy: "no-referrer",
+      headers: {"X-PM-Access-Key": keys.id, "X-PM-Timestamp": String(ts), "X-PM-Signature": b64encode(sig)}});
+    if (!r.ok) { var e = new Error("HTTP " + r.status); e.status = r.status; throw e; }
+    return r.json();
   }
 
   async function getJSON(url) {
@@ -846,30 +1004,69 @@
     try { localStorage.setItem(PREGAME_KEY, JSON.stringify(pregame)); } catch (e) { /* storage off or full */ }
   }
 
+  // ── My bets ─────────────────────────────────────────────────────────────
+  // The positions this key holds, in memory only: never saved, never sent
+  // anywhere. Read when the page opens with a key, every price refresh while
+  // My bets is open, otherwise every few minutes, and after a bet sheet closes.
+  var BETS_MS = 5 * 60e3, BETS_PAGES = 10;
+  var bets = {key: null, state: "idle", positions: null, at: 0, status: 0};
+
+  async function loadBets(force) {
+    if (bets.key !== keys) bets = {key: keys, state: "idle", positions: null, at: 0, status: 0};
+    if (!keys || !view || bets.state === "loading") return;
+    if (!force && ui.tab !== "bets" && Date.now() - bets.at < BETS_MS) return;
+    var mine = bets, all = {}, cursor = "";
+    mine.state = "loading";
+    try {
+      for (var n = 0; n < BETS_PAGES; n++) {
+        var d = await signedGet("/v1/portfolio/positions", cursor ? "?cursor=" + encodeURIComponent(cursor) : "");
+        // An answer in another shape is a failed read, not "no bets".
+        if (!d || typeof d !== "object" || (d.positions != null && (typeof d.positions !== "object" || Array.isArray(d.positions))) || (d.positions == null && d.eof == null)) throw new Error("unexpected answer");
+        Object.assign(all, d.positions || {});
+        if (d.eof || !d.nextCursor || d.nextCursor === cursor) break;
+        cursor = d.nextCursor;
+      }
+      mine.positions = all;
+      mine.state = "ok";
+      mine.status = 0;
+    } catch (e) {
+      mine.state = "failed";
+      mine.status = e.status || 0;
+    }
+    mine.at = Date.now();
+    if (mine === bets && view) redraw();
+  }
+
+  // Tab, side switch and which sections are open. Kept while the page is open.
+  var TABS = [["all", "All"], ["high", "High edge"], ["low", "Low edge"], ["bets", "My bets"]];
+  var SIDES = [["both", "Both"], ["win", "Predicted winner"], ["lose", "Predicted loser"]];
+  var SECTIONS = [["live", "Live"], ["today", "Today"], ["tomorrow", "Tomorrow"], ["later", "Later"]];
+  var ui = {tab: "all", side: "both", open: {live: true, today: true, tomorrow: false, later: false}};
+
   // What card i is drawn from right now.
   function cardView(i) {
-    return {g: view.games[i], r: view.rows[i], pre: pregameOf(pregame, view.games[i], Date.now()), amount: defaultAmount(), liveBetting: !!config.live_betting,
+    return {g: view.games[i], r: view.rows[i], bet: bets.key === keys ? betOn(view.rows[i], bets.positions) : null, moved: view.moved[i] || "", pre: pregameOf(pregame, view.games[i], Date.now()), amount: defaultAmount(), liveBetting: !!config.live_betting,
       hasKey: !!keys, now: Date.now(), loading: view.loading, failed: view.failed};
   }
 
   function paint(i) {
     var g = view.games[i], r = view.rows[i];
     var card = view.cards[i];
-    var v = cardView(i), html = cardHTML(v), edge = bestCardEdge(v);
-    // Repaint only what changed, so a refresh doesn't move focus or flicker.
-    if (view.html[i] === html) return;
-    view.html[i] = html;
+    var v = cardView(i), html = cardHTML(v), top = closedHTML(v), edge = bestCardEdge(v);
     // The drop-downs live outside the part that repaints, so a price refresh
-    // never closes one that's open.
+    // never closes one that's open. The same goes for the card itself.
     var main = card.querySelector(".gc-main");
     if (!main) {
-      card.innerHTML = '<div class="gc-main"></div>' + moreHTML(g);
+      card.innerHTML = '<summary class="gs"></summary><div class="gc-body"><div class="gc-main"></div>' + moreHTML(g) + '</div>';
       main = card.querySelector(".gc-main");
     }
+    // Repaint only what changed, so a refresh doesn't move focus or flicker.
+    if (view.tops[i] !== top) { view.tops[i] = top; card.firstChild.innerHTML = top; }
+    if (view.html[i] === html) return;
+    view.html[i] = html;
     main.innerHTML = html;
     card.classList.toggle("gc-has-edge", !!edge);
     card.classList.toggle("gc-has-edge-big", !!(edge && edge.big));
-    card.setAttribute("aria-label", g.away.name + " at " + g.home.name);
     main.querySelectorAll(".gc-out[data-side]").forEach(function (b) {
       var rs = r && r.sides ? r.sides[b.dataset.side] : null;
       if (rs && !b.disabled) b.addEventListener("click", function () {
@@ -882,37 +1079,115 @@
   function items() {
     var now = Date.now();
     return view.games.map(function (g, i) {
-      var st = gameState(g, view.rows[i], now);
-      return {g: g, i: i, started: st !== "upcoming", over: st === "over", market: !!view.rows[i] || !!g.sample, edge: !!bestCardEdge(cardView(i))};
+      var st = gameState(g, view.rows[i], now), cv = cardView(i), gap = bestGap(cv);
+      // While prices can't refresh no edge is shown, but games stay in the tab
+      // they were in.
+      if (gap || !view.failed) view.gaps[i] = gap;
+      return {g: g, i: i, pick: g.pick, started: st !== "upcoming", over: st === "over", market: !!view.rows[i] || !!g.sample,
+        edge: !!bestCardEdge(cv), gap: view.gaps[i], bet: cv.bet};
     });
   }
 
-  // Put each card in its section, by start time. Moving the same nodes keeps
-  // their state. Once prices have loaded, a game with no market is left out;
-  // until then nobody knows which those are, so placeholders stand in for the
-  // first seconds, and every game is listed if prices are slow or fail.
-  // A game that is over leaves the list and the counts.
-  function layout() {
-    var v = view, all = items();
-    all.forEach(function (x) { if (x.over) v.cards[x.i].remove(); });
-    all = all.filter(function (x) { return !x.over; });
+  // Put the cards in this order, moving only those out of place, so a card
+  // that stays put keeps its focus and its state.
+  function place(list, cards) {
+    cards.forEach(function (c, n) { if (list.children[n] !== c) list.insertBefore(c, list.children[n] || null); });
+    while (list.children.length > cards.length) list.lastChild.remove();
+  }
+
+  // Run fn, then scroll so what's being read stays where it was: an open card
+  // on screen, or else the first card on screen that is still listed.
+  function holdScroll(fn) {
+    var top = view.bar.getBoundingClientRect().bottom;
+    var seen = view.cards.filter(function (c) { return c.isConnected; }).map(function (c) { return {c: c, r: c.getBoundingClientRect()}; })
+      .filter(function (x) { return x.r.height && x.r.bottom > top && x.r.top < innerHeight; })
+      .sort(function (a, b) { return b.c.open - a.c.open || a.r.top - b.r.top; });
+    var scrolled = scrollY > 0;
+    fn();
+    if (!scrolled) return;
+    var at = seen.filter(function (x) { return x.c.isConnected && x.c.getBoundingClientRect().height; })[0];
+    var by = at ? at.c.getBoundingClientRect().top - at.r.top : 0;
+    if (Math.abs(by) >= 1) scrollBy({top: by, behavior: "instant"});
+  }
+
+  // Put each card in its section for the open tab, by start time. Once prices
+  // have loaded, a game with no market is left out; until then nobody knows
+  // which those are, so placeholders stand in for the first seconds, and every
+  // game is listed if prices are slow or fail. A game that is over leaves the
+  // list and the counts. fresh: the tab or switch was just changed; otherwise
+  // a game whose edge moved past a cutoff stays while its card is open.
+  function layout(fresh) {
+    var v = view, all = items().filter(function (x) { return !x.over; });
     var state = v.loaded ? (v.failed ? "stale" : "ok") : v.loading ? "loading" : "failed";
-    var wait = state === "loading" && !v.slow;
-    var shown = sortItems(all.filter(function (x) { return !v.loaded || x.market; }));
-    var up = shown.filter(function (x) { return !x.started; });
-    var on = shown.filter(function (x) { return x.started; });
-    all.forEach(function (x) { if (shown.indexOf(x) < 0) v.cards[x.i].remove(); });
-    up.forEach(function (x) { v.upList.appendChild(v.cards[x.i]); });
-    on.forEach(function (x) { v.liveList.appendChild(v.cards[x.i]); });
-    v.skel.hidden = !wait;
-    v.upList.hidden = wait;
-    v.liveBox.hidden = wait || !on.length;
-    v.liveCount.textContent = on.length;
-    v.empty.textContent = emptyText(all, state);
+    var wait = state === "loading" && !v.slow, now = Date.now();
+    var listed = sortItems(all.filter(function (x) { return !v.loaded || x.market; }));
+    var shown = [];
+    listed.forEach(function (x) {
+      var fits = inTab(x, ui.tab, ui.side), stays = !fits && !fresh && v.shown[x.i] && v.cards[x.i].open;
+      var kind = edgeKind(x.gap);
+      var note = !stays ? "" : ui.tab === "bets" ? "No longer an open bet" : kind === ui.tab ? "The edge is now on the other team" : kind === "high" ? "Now under High edge" : kind === "low" ? "Now under Low edge" : "No longer an edge";
+      if ((v.moved[x.i] || "") !== note) { v.moved[x.i] = note; paint(x.i); }
+      if (fits || stays) shown.push(x);
+    });
+    v.shown = {};
+    shown.forEach(function (x) { v.shown[x.i] = true; });
+
+    TABS.forEach(function (t) {
+      var b = v.tabs[t[0]], on = ui.tab === t[0];
+      b.setAttribute("aria-selected", on);
+      b.tabIndex = on ? 0 : -1;
+      var n = listed.filter(function (x) { return inTab(x, t[0], "both"); }).length;
+      var known = t[0] === "all" ? !wait : t[0] === "bets" ? !!bets.positions && v.loaded : v.loaded;
+      b.lastChild.textContent = known ? n : "–";
+    });
+    v.panel.setAttribute("aria-labelledby", v.tabs[ui.tab].id);
+    var edges = ui.tab === "high" || ui.tab === "low";
+    v.sides.hidden = !edges;
+    SIDES.forEach(function (s) { v.sideBtns[s[0]].setAttribute("aria-pressed", ui.side === s[0]); });
+
+    var note = {text: "", button: ""};
+    if (edges && v.loaded) note.text = unsortedText(listed.filter(function (x) { return x.started && !x.gap; }).length);
+    if (ui.tab === "bets") note = betsNote({hasKey: !!keys, state: bets.state, status: bets.status, had: !!bets.positions,
+      listed: shown.length, others: otherPositions(v.rows, bets.positions), prices: v.loaded ? "ok" : v.loading ? "loading" : "failed"});
+    v.noteText.textContent = note.text;
+    v.noteBtn.hidden = !note.button;
+    v.noteBtn.textContent = note.button === "key" ? "Add API key" : "Try again";
+    v.noteBtn.dataset.do = note.button;
+    v.note.hidden = !note.text;
+
+    SECTIONS.forEach(function (k) {
+      var s = v.secs[k[0]], here = shown.filter(function (x) { return sectionOf(x.g, x.started, now) === k[0]; });
+      place(s.list, here.map(function (x) { return v.cards[x.i]; }));
+      s.count.textContent = here.length;
+      s.box.classList.toggle("gc-sec-none", !here.length);
+      s.none.textContent = here.length ? "" : sectionEmptyText(k[0], ui.tab);
+      s.none.hidden = !!here.length;
+      s.box.hidden = wait || !shown.length || (k[0] === "later" && !here.length);
+    });
+    v.skel.hidden = !wait || ui.tab === "bets";
+    v.empty.textContent = shown.length ? "" : emptyText(all, state, ui.tab, ui.side);
     v.empty.hidden = wait || !v.empty.textContent;
-    v.summary.textContent = summaryText(all, state);
+    // The tabs and sections carry the counts once prices are in.
+    v.summary.textContent = state === "ok" ? "" : summaryText(all, state);
+    v.summary.hidden = !v.summary.textContent;
     v.leftText.textContent = leftOutText(all, state);
     v.left.hidden = !v.leftText.textContent;
+  }
+
+  // A tap on a tab or on the winner/loser switch.
+  function choose(what, id) {
+    if (!view || ui[what] === id) return;
+    ui[what] = id;
+    layout(true);
+    // Deep in a long list, start the new one from its top.
+    var gap = view.panel.getBoundingClientRect().top - view.bar.getBoundingClientRect().bottom;
+    if (gap < 0) scrollBy({top: gap, behavior: "instant"});
+    if (ui.tab === "bets") loadBets(true);
+    layout();
+  }
+
+  function redraw() {
+    holdScroll(function () { view.games.forEach(function (_, i) { paint(i); }); layout(); });
   }
 
   async function loadPrices(manual) {
@@ -924,9 +1199,8 @@
       if (v !== view) return;
       v.loading = false;
       v.failed = true;
-      setStatus("Couldn't load Polymarket US prices (" + e.message + "). " + (v.loaded ? "The prices below are the last ones that loaded, with no edges marked" : "The model's picks are below") + "; prices try again in 30 seconds.");
-      v.games.forEach(function (_, i) { paint(i); });
-      layout();
+      setStatus("Couldn't load Polymarket US prices (" + e.message + "). " + (v.loaded ? "The prices below are the last ones that loaded, so no edges are marked and games stay in the tabs they were in" : "The model's picks are below") + "; prices try again in 30 seconds.");
+      redraw();
       return;
     }
     if (v !== view) return;
@@ -940,14 +1214,13 @@
       return priceRow(g, m);
     });
     keepPregame(v);
-    v.games.forEach(function (_, i) { paint(i); });
-    layout();
+    redraw();
+    loadBets();
     var there = items().filter(function (x) { return !x.over; });
     var matched = there.filter(function (x) { return v.rows[x.i]; }).length;
-    setStamp("Prices " + new Date().toLocaleTimeString("en-US", {timeZone: TZ, hour: "numeric", minute: "2-digit", second: "2-digit"}) + " ET");
+    setStamp("Prices " + new Date().toLocaleTimeString("en-US", {timeZone: TZ, hour: "numeric", minute: "2-digit"}) + " ET");
     if (first || manual) {
-      setStatus(matched + " of " + there.length + " games have a market · " +
-        (config.live_betting ? (keys ? "each bet takes two taps" : "tap a team to add your API key") : "betting is off"));
+      setStatus(!config.live_betting ? matched + " of " + there.length + " games have a market · betting is off" : manual ? "Prices refreshed." : keys ? "" : "To bet, open a game and tap a team to add your API key.");
     }
   }
 
@@ -996,14 +1269,16 @@
         " hours ago. Run predictions in Model controls for fresh ones.";
       wrap.appendChild(stale);
     }
-    var tools = el("div", "gc-tools");
+    // What an edge is, and what it isn't, sits right under the tabs. The rest of
+    // the key and the games left out close the list, so the cards start high up.
     var summary = el("p", "gc-summary");
-    tools.appendChild(summary);
+    var about = el("p", "gc-edge-about");
+    about.innerHTML = '<b>' + MARK.edge + 'Edge</b> is how many points the model is above Polymarket\'s price: high from ' + EDGE_MIN + ', low 1 to ' + (EDGE_MIN - 1) + '. ' +
+      'It isn\'t a forecast that the bet wins. On past games, gaps of 5 or more points didn\'t beat the sportsbook line.';
+    var tools = el("div", "gc-tools");
     var key = el("p", "gc-key");
     key.innerHTML = '<span class="gc-key-model">' + MARK.model + '<b>Model</b> your model\'s chance</span> ' +
-      '<span class="gc-key-pm">' + MARK.pm + '<b>Polymarket</b> its price to buy now, 96¢ = 96%</span> ' +
-      '<span class="gc-key-edge">' + MARK.edge + '<b>Edge</b> model at least ' + EDGE_MIN + ' points above the price</span>' +
-      '<small>An edge isn\'t a forecast that the bet wins. On past games, gaps of 5 or more points didn\'t beat the sportsbook line.</small>';
+      '<span class="gc-key-pm">' + MARK.pm + '<b>Polymarket</b> its price to buy now, 96¢ = 96%</span>';
     tools.appendChild(key);
     // Which games aren't listed, with the report that lists them all.
     var left = el("p", "gc-left"), leftText = el("span");
@@ -1011,34 +1286,89 @@
     left.insertAdjacentHTML("beforeend", ' <a href="' + esc(sport.page) + '" target="_blank" rel="noopener">See every game in the full report ↗</a>');
     left.hidden = true;
     tools.appendChild(left);
-    wrap.appendChild(tools);
     if (sport.id === "cbb" && !games.some(hasAgents)) {
       var off = el("p", "gc-dim gc-agents-off");
       off.textContent = "The agent team's view of each game will show under its card once the agents run with the daily predictions.";
       wrap.appendChild(off);
     }
 
+    // Tabs, then the winner/loser switch, both kept in reach while scrolling.
+    var fbar = el("div", "gf"), tablist = el("div", "gf-tabs"), tabEls = {};
+    tablist.setAttribute("role", "tablist");
+    tablist.setAttribute("aria-label", "Which games to list");
+    TABS.forEach(function (t, n) {
+      var b = el("button", "gf-tab");
+      b.type = "button";
+      b.id = "gf-" + t[0];
+      b.setAttribute("role", "tab");
+      b.setAttribute("aria-controls", "gf-panel");
+      b.appendChild(el("span", "gf-name", t[1]));
+      b.appendChild(el("span", "gf-n", "–"));
+      b.addEventListener("click", function () { choose("tab", t[0]); });
+      b.addEventListener("keydown", function (e) {
+        var to = e.key === "ArrowRight" ? n + 1 : e.key === "ArrowLeft" ? n - 1 : e.key === "Home" ? 0 : e.key === "End" ? TABS.length - 1 : null;
+        if (to == null) return;
+        e.preventDefault();
+        var id = TABS[(to + TABS.length) % TABS.length][0];
+        choose("tab", id);
+        tabEls[id].focus({preventScroll: true});
+      });
+      tabEls[t[0]] = b;
+      tablist.appendChild(b);
+    });
+    fbar.appendChild(tablist);
+    var sidesBox = el("div", "gf-sides"), sideBtns = {};
+    sidesBox.setAttribute("role", "group");
+    sidesBox.setAttribute("aria-label", "Which team the edge is on");
+    SIDES.forEach(function (d) {
+      var b = el("button", "gf-side", d[1]);
+      b.type = "button";
+      b.addEventListener("click", function () { choose("side", d[0]); });
+      sideBtns[d[0]] = b;
+      sidesBox.appendChild(b);
+    });
+    fbar.appendChild(sidesBox);
+    wrap.appendChild(fbar);
+
+    var tabPanel = el("div", "gf-panel");
+    tabPanel.id = "gf-panel";
+    tabPanel.setAttribute("role", "tabpanel");
+    wrap.appendChild(tabPanel);
+    var noteBox = el("div", "gf-note"), noteText = el("p"), noteBtn = el("button", "btn");
+    noteText.setAttribute("role", "status");
+    noteBtn.type = "button";
+    noteBtn.addEventListener("click", function () {
+      if (noteBtn.dataset.do === "key") openKeys();
+      else { loadBets(true); layout(); }
+    });
+    noteBox.appendChild(noteText);
+    noteBox.appendChild(noteBtn);
+    tabPanel.appendChild(about);
+    tabPanel.appendChild(summary);
+    tabPanel.appendChild(noteBox);
     var wait = el("div");
     wait.innerHTML = skeletonHTML(4);
-    wrap.appendChild(wait);
-    // Games being played come first, open; the heading closes the list.
-    var liveBox = el("details", "gc-started");
-    liveBox.open = true;
-    var liveSum = el("summary");
-    var liveCount = el("span", "gc-count");
-    liveSum.appendChild(document.createTextNode("Live now "));
-    liveSum.appendChild(liveCount);
-    liveSum.appendChild(el("span", "gc-dim", " · original cards, live prices to bet"));
-    liveBox.appendChild(liveSum);
-    var liveList = el("div", "gc-list");
-    liveBox.appendChild(liveList);
-    wrap.appendChild(liveBox);
-    var upList = el("div", "gc-list");
-    wrap.appendChild(upList);
+    tabPanel.appendChild(wait);
+    var secs = {};
+    SECTIONS.forEach(function (k) {
+      var box = el("details", "gc-sec gc-sec-" + k[0]), sum = el("summary"), count = el("span", "gc-count");
+      box.open = ui.open[k[0]];
+      box.addEventListener("toggle", function () { ui.open[k[0]] = box.open; });
+      sum.appendChild(el("span", "gc-sec-name", k[1]));
+      sum.appendChild(count);
+      box.appendChild(sum);
+      if (k[0] === "tomorrow") box.appendChild(el("p", "gc-dim gc-sec-note", "Each model run covers the next 24 hours, so tomorrow's later games join after the next run."));
+      var none = el("p", "gc-dim gc-sec-note"), list = el("div", "gc-list");
+      box.appendChild(none);
+      box.appendChild(list);
+      tabPanel.appendChild(box);
+      secs[k[0]] = {box: box, count: count, none: none, list: list};
+    });
     var empty = el("p", "gc-empty");
     empty.hidden = true;
-    wrap.appendChild(empty);
+    tabPanel.appendChild(empty);
 
+    wrap.appendChild(tools);
     var foot = el("p", "gc-foot");
     foot.innerHTML = (picks.generated_at ? "Model picks from " + esc(whenET(picks.generated_at)) + " · " : "") +
       '<a href="' + esc(sport.page) + '" target="_blank" rel="noopener">Full ' + esc(sport.short || sport.name) + ' report ↗</a>' +
@@ -1046,11 +1376,12 @@
     wrap.appendChild(foot);
     host.appendChild(wrap);
 
-    view = {sport: sport, el: host, games: games, rows: games.map(function () { return null; }), cards: [], html: [],
+    view = {sport: sport, el: host, games: games, rows: games.map(function () { return null; }), cards: [], html: [], tops: [], moved: {}, gaps: [], shown: {},
       loading: true, loaded: false, slow: false, skel: wait, left: left, leftText: leftText,
-      upList: upList, liveList: liveList, liveBox: liveBox, liveCount: liveCount, empty: empty, summary: summary};
+      bar: fbar, tabs: tabEls, sides: sidesBox, sideBtns: sideBtns, panel: tabPanel, note: noteBox, noteText: noteText, noteBtn: noteBtn,
+      secs: secs, empty: empty, summary: summary};
     games.forEach(function (g, i) {
-      var c = el("article", "gc");
+      var c = el("details", "gc");
       view.cards.push(c);
       paint(i);
     });
@@ -1276,7 +1607,7 @@
   var bar;
   function refreshAll() {
     paintKeyRow();
-    if (view) view.games.forEach(function (_, i) { paint(i); });
+    if (view) { loadBets(); redraw(); }   // loadBets first: it drops the bets of a key that changed
     else if (noGamesSport) showNoGames(noGamesSport);
   }
 
@@ -1294,6 +1625,13 @@
     sheet = document.createElement("dialog");
     sheet.className = "pm-dialog";
     document.body.appendChild(sheet);
+    // A bet may just have been placed: read the positions again.
+    sheet.addEventListener("close", function () { if (keys) loadBets(true); });
+    // The filter tabs stick right under the page header, whatever its height.
+    var top = document.querySelector(".top");
+    if (top && root.ResizeObserver) new ResizeObserver(function () {
+      document.documentElement.style.setProperty("--top-h", top.offsetHeight + "px");
+    }).observe(top);
     loadKeys();
     loadPregame();
     if (root.PredControls && root.PredControls.addSection) root.PredControls.addSection(keySection);
