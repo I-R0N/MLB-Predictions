@@ -63,7 +63,7 @@ refresh keeps the tab, open sections, open cards and scroll place, and a game
 whose edge passes a cutoff stays in the tab until its card is closed.
 
 Only games with a Polymarket US market are listed, upcoming or in progress; a
-line at the top counts the ones left out, and the full report lists them all.
+line under the list counts the ones left out, and the full report lists them all.
 A market with a seller on just one side still counts. Until prices load
 nobody knows which games those are, so placeholders show first, and every game
 is listed if prices are slow or fail.
@@ -84,7 +84,7 @@ chance is at least 5 points above Polymarket US's price to buy that team
 (`EDGE_BIG`). No edge shows on a side with no seller or when the last
 price refresh failed, and a live price never makes one. It is a comparison, not a
 forecast: on past games, gaps of 5 or more points didn't beat the sportsbook
-line, and the page says so beside the legend. The edge tabs sort games by it.
+line, and the page says so under the tabs. The edge tabs sort games by it.
 
 A pick is matched to its market by both teams' names. Where the two sites spell
 a school differently ("Florida State" and "FSU"), it takes the other team's full
@@ -160,7 +160,7 @@ filled in from the other; a missing price reads "No sellers", "No market" or
 teams can add to more than 100%. One line says in words how far apart the two
 are. Below, like Polymarket's own game cards, is one bet button per team with
 only its price and what the default bet pays. Either team can be bet. The edge
-tabs group games by the gap, and the page says beside the legend that it is no forecast: in cbb_predictor's test on past games
+tabs group games by the gap, and the page says under the tabs that it is no forecast: in cbb_predictor's test on past games
 (`evaluation/RESULTS.md` there, Dec 2026) teams with a gap of 5 points or more
 over the sportsbook line won no more often than the line said. Games are in
 order of start time. Games in progress come first. Model controls sit in a

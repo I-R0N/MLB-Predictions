@@ -143,9 +143,9 @@ test('the marked points always equal the difference of the two shown numbers', (
   }
 });
 
-test('the page keeps the past-games caution next to the edge legend', () => {
+test('the page keeps the past-games caution right under the tabs', () => {
   const src = require('node:fs').readFileSync(require('node:path').join(__dirname, '../bet/bet.js'), 'utf8');
-  assert.match(src, /gc-key-edge[^]{0,300}didn\\'t beat the sportsbook line/);
+  assert.match(src, /gc-edge-about[^]{0,500}didn\\'t beat the sportsbook line/);
   assert.doesNotMatch(src, /valueOnly|value pick/i);
 });
 

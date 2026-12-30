@@ -656,7 +656,7 @@
   function closedHTML(v) {
     var g = v.g, live = hasStarted(g, v.now), e = bestGap(v), kind = edgeKind(e);
     var name = function (side) {
-      return '<span class="gs-team' + (g.pick === side ? " gs-pick" : "") + '">' + (side === "home" ? '<span class="gc-at" aria-label="at">@ </span>' : "") + esc(g[side].name) + '</span>';
+      return '<span class="gs-team' + (g.pick === side ? " gs-pick" : "") + '">' + (side === "home" ? '<span class="gc-at" aria-hidden="true">@ </span><span class="sr-only">at </span>' : "") + esc(g[side].name) + '</span>';
     };
     var pill;
     if (kind === "high" || kind === "low") {
@@ -1166,7 +1166,9 @@
     v.skel.hidden = !wait || ui.tab === "bets";
     v.empty.textContent = shown.length ? "" : emptyText(all, state, ui.tab, ui.side);
     v.empty.hidden = wait || !v.empty.textContent;
-    v.summary.textContent = summaryText(all, state);
+    // The tabs and sections carry the counts once prices are in.
+    v.summary.textContent = state === "ok" ? "" : summaryText(all, state);
+    v.summary.hidden = !v.summary.textContent;
     v.leftText.textContent = leftOutText(all, state);
     v.left.hidden = !v.leftText.textContent;
   }
@@ -1215,10 +1217,9 @@
     loadBets();
     var there = items().filter(function (x) { return !x.over; });
     var matched = there.filter(function (x) { return v.rows[x.i]; }).length;
-    setStamp("Prices " + new Date().toLocaleTimeString("en-US", {timeZone: TZ, hour: "numeric", minute: "2-digit", second: "2-digit"}) + " ET");
+    setStamp("Prices " + new Date().toLocaleTimeString("en-US", {timeZone: TZ, hour: "numeric", minute: "2-digit"}) + " ET");
     if (first || manual) {
-      setStatus(matched + " of " + there.length + " games have a market · " +
-        (config.live_betting ? (keys ? "each bet takes two taps" : "tap a team to add your API key") : "betting is off"));
+      setStatus(!config.live_betting ? matched + " of " + there.length + " games have a market · betting is off" : manual ? "Prices refreshed." : keys ? "" : "To bet, open a game and tap a team to add your API key.");
     }
   }
 
@@ -1267,14 +1268,16 @@
         " hours ago. Run predictions in Model controls for fresh ones.";
       wrap.appendChild(stale);
     }
-    var tools = el("div", "gc-tools");
+    // What an edge is, and what it isn't, sits right under the tabs. The rest of
+    // the key and the games left out close the list, so the cards start high up.
     var summary = el("p", "gc-summary");
-    tools.appendChild(summary);
+    var about = el("p", "gc-edge-about");
+    about.innerHTML = '<b>' + MARK.edge + 'Edge</b> is how many points the model is above Polymarket\'s price: high from ' + EDGE_MIN + ', low 1 to ' + (EDGE_MIN - 1) + '. ' +
+      'It isn\'t a forecast that the bet wins. On past games, gaps of 5 or more points didn\'t beat the sportsbook line.';
+    var tools = el("div", "gc-tools");
     var key = el("p", "gc-key");
     key.innerHTML = '<span class="gc-key-model">' + MARK.model + '<b>Model</b> your model\'s chance</span> ' +
-      '<span class="gc-key-pm">' + MARK.pm + '<b>Polymarket</b> its price to buy now, 96¢ = 96%</span> ' +
-      '<span class="gc-key-edge">' + MARK.edge + '<b>Edge</b> points the model is above the price: high from ' + EDGE_MIN + ', low 1 to ' + (EDGE_MIN - 1) + '</span>' +
-      '<small>An edge isn\'t a forecast that the bet wins. On past games, gaps of 5 or more points didn\'t beat the sportsbook line.</small>';
+      '<span class="gc-key-pm">' + MARK.pm + '<b>Polymarket</b> its price to buy now, 96¢ = 96%</span>';
     tools.appendChild(key);
     // Which games aren't listed, with the report that lists them all.
     var left = el("p", "gc-left"), leftText = el("span");
@@ -1282,7 +1285,6 @@
     left.insertAdjacentHTML("beforeend", ' <a href="' + esc(sport.page) + '" target="_blank" rel="noopener">See every game in the full report ↗</a>');
     left.hidden = true;
     tools.appendChild(left);
-    wrap.appendChild(tools);
     if (sport.id === "cbb" && !games.some(hasAgents)) {
       var off = el("p", "gc-dim gc-agents-off");
       off.textContent = "The agent team's view of each game will show under its card once the agents run with the daily predictions.";
@@ -1340,6 +1342,8 @@
     });
     noteBox.appendChild(noteText);
     noteBox.appendChild(noteBtn);
+    tabPanel.appendChild(about);
+    tabPanel.appendChild(summary);
     tabPanel.appendChild(noteBox);
     var wait = el("div");
     wait.innerHTML = skeletonHTML(4);
@@ -1363,6 +1367,7 @@
     empty.hidden = true;
     tabPanel.appendChild(empty);
 
+    wrap.appendChild(tools);
     var foot = el("p", "gc-foot");
     foot.innerHTML = (picks.generated_at ? "Model picks from " + esc(whenET(picks.generated_at)) + " · " : "") +
       '<a href="' + esc(sport.page) + '" target="_blank" rel="noopener">Full ' + esc(sport.short || sport.name) + ' report ↗</a>' +
