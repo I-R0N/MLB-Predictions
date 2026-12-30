@@ -119,6 +119,7 @@ test('my bets says which of no key, failed, reading and no bets it is', () => {
   assert.match(n({state: 'failed', status: 500, had: true}).text, /500.*last time it worked/);
   assert.equal(n({state: 'failed'}).button, 'retry');
   assert.match(n({state: 'loading', had: false}).text, /^Reading your bets/);
+  assert.equal(n({state: 'loading', listed: 1, others: 2}).text, n({listed: 1, others: 2}).text, 'a repeat read changes nothing');
   assert.equal(n({}).text, 'You have no open bets on the games listed here.');
   assert.match(n({others: 2}).text, /^You have no open bets .* 2 other open positions are for something not listed/);
   assert.equal(n({listed: 2}).text, '');

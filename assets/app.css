@@ -24,6 +24,7 @@
   --live-bg: rgba(255, 180, 84, .14);
   --bad: #ff7b72;
   --track: #233041;
+  --tab-on: #2a3848;
   --shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px -12px rgba(0,0,0,.6);
   --radius: 16px;
   --radius-s: 10px;
@@ -53,6 +54,7 @@
     --live-bg: rgba(154, 86, 0, .10);
     --bad: #c4291c;
     --track: #e3e8ee;
+    --tab-on: #ffffff;
     --shadow: 0 1px 2px rgba(15,23,32,.06), 0 8px 24px -14px rgba(15,23,32,.25);
   }
 }
@@ -324,7 +326,7 @@ input, select { font-size: 16px !important; } /* no zoom-in on iPhone */
 .gf-name { font-size: 13.5px; font-weight: 700; white-space: nowrap; }
 .gf-n { font-size: 12px; font-weight: 600; color: var(--text-3); font-variant-numeric: tabular-nums; }
 .gf-tab:hover { color: var(--text); }
-.gf-tab[aria-selected="true"] { background: var(--card); border-color: var(--line-2); color: var(--text); box-shadow: 0 1px 3px rgba(0,0,0,.18); }
+.gf-tab[aria-selected="true"] { background: var(--tab-on); border-color: var(--line-2); color: var(--text); box-shadow: 0 1px 3px rgba(0,0,0,.18); }
 .gf-tab[aria-selected="true"] .gf-n { color: var(--text-2); }
 .gf-sides { display: flex; gap: 6px; margin-top: 8px; }
 .gf-side { flex: 1 1 auto; min-height: var(--tap); padding: 0 8px; border-radius: 999px; border: 1px solid var(--line-2); background: var(--card); color: var(--text-2); font-size: 13px; font-weight: 650; white-space: nowrap; cursor: pointer; }
