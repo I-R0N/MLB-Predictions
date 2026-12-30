@@ -37,20 +37,20 @@ const I = (started, market, edge) => ({g: G('x'), started, market, edge});
 
 test('summary counts games with a market and the edges among them', () => {
   const items = [I(false, true, true), I(false, true, false), I(false, false, false), I(true, true, false), I(true, false, false)];
-  assert.equal(B.summaryText(items, 'ok'), '2 upcoming games with a market · 1 with an edge');
+  assert.equal(B.summaryText(items, 'ok'), '1 live game · 2 upcoming games with a market · 1 with an edge');
   assert.equal(B.summaryText([I(false, true, false)], 'ok'), '1 upcoming game with a market · none with an edge');
   assert.equal(B.summaryText([I(false, false, false)], 'ok'), '0 upcoming games with a market');
-  assert.equal(B.summaryText(items, 'stale'), "2 upcoming games with a market · prices didn't refresh");
+  assert.equal(B.summaryText(items, 'stale'), "1 live game · 2 upcoming games with a market · prices didn't refresh");
   assert.equal(B.summaryText(items, 'loading'), '3 upcoming games · loading prices…');
   assert.equal(B.summaryText(items, 'failed'), "3 upcoming games · prices didn't load, so every game is listed");
 });
 
 test('games left out are counted, and never before prices have loaded', () => {
   const items = [I(false, true), I(false, false), I(false, false), I(true, false), I(true, true)];
-  assert.equal(B.leftOutText(items, 'ok'), '3 games left out with no Polymarket US market, 1 of them in progress.');
+  assert.equal(B.leftOutText(items, 'ok'), '3 games left out with no Polymarket US market, 1 of them already started.');
   assert.equal(B.leftOutText(items, 'stale'), B.leftOutText(items, 'ok'));
   assert.equal(B.leftOutText([I(false, false), I(false, true)], 'ok'), '1 game left out with no Polymarket US market.');
-  assert.equal(B.leftOutText([I(true, false)], 'ok'), '1 game left out with no Polymarket US market, already in progress.');
+  assert.equal(B.leftOutText([I(true, false)], 'ok'), '1 game left out with no Polymarket US market, already started.');
   assert.equal(B.leftOutText([I(false, true)], 'ok'), '');
   assert.equal(B.leftOutText(items, 'loading'), '');
   assert.equal(B.leftOutText(items, 'failed'), '');
@@ -150,7 +150,8 @@ test('card for a started game: Live, no gaps, a note about live prices', () => {
   const h = B.cardHTML({g: G('2026-12-20T01:00Z'), r: row(G('2026-12-20T01:00Z'), 0.98, 0.99), amount: 2, liveBetting: false, hasKey: false, now: NOW});
   assert.match(h, /<span class="gc-live">Live<\/span>/);
   assert.doesNotMatch(h, /gc-gap|points (above|below)|agree on/);
-  assert.match(h, /Live in-game prices/);
+  assert.match(h, /Prices are live; the model/);
+  assert.match(h, /<small>live price<\/small>/);
   assert.match(h, /gc-out-home/);
 });
 
@@ -209,4 +210,59 @@ test('skeleton has the asked number of placeholder cards and hides from screen r
   const h = B.skeletonHTML(3);
   assert.equal((h.match(/gc-skel/g) || []).length, 3);
   assert.match(h, /aria-busy="true"/);
+});
+
+// Games in progress keep the card they had before tip-off.
+const TIP = Date.parse('2026-12-20T01:00Z'), HOUR = 3600e3;
+const ev = (x) => ({m: {event: x}});
+
+test('a game is live from tip-off until Polymarket US says it ended', () => {
+  const g = G('2026-12-20T01:00Z');
+  assert.equal(B.gameState(g, ev({}), TIP - 1), 'upcoming');
+  assert.equal(B.gameState(g, ev({}), TIP), 'live');
+  assert.equal(B.gameState(g, ev({ended: false, live: true}), TIP + 3.5 * HOUR), 'live', 'overtime past the 3-hour mark stays');
+  assert.equal(B.gameState(g, ev({ended: true}), TIP + 2 * HOUR), 'over');
+  assert.equal(B.gameState(g, ev({eventState: {ended: true}}), TIP + 2 * HOUR), 'over');
+  assert.equal(B.gameState(g, ev({closed: true}), TIP + 2 * HOUR), 'over');
+  assert.equal(B.gameState(g, ev({}), TIP + 5 * HOUR), 'over', 'backstop for a market that never says');
+});
+
+test('without a market the clock decides, three hours after tip-off', () => {
+  const g = G('2026-12-20T01:00Z');
+  assert.equal(B.gameState(g, null, TIP + 2.9 * HOUR), 'live');
+  assert.equal(B.gameState(g, null, TIP + 3 * HOUR), 'over');
+  assert.equal(B.gameState(G(null), null, TIP), 'upcoming', 'no time listed');
+});
+
+test('prices are saved up to tip-off and never after', () => {
+  const g = G('2026-12-20T01:00Z', 'home', 0.69, {id: '7'});
+  const before = B.savePregame({}, [g], [row(g, 0.55, 0.60)], TIP - 60e3);
+  assert.deepEqual(before['7'], {home: 0.60, away: 0.45, at: TIP - 60e3});
+  const after = B.savePregame(before, [g], [row(g, 0.90, 0.95)], TIP + 60e3);
+  assert.deepEqual(after['7'], before['7'], 'a live price never replaces it');
+  assert.deepEqual(B.savePregame(before, [], [], TIP + 49 * HOUR), {}, 'old ones go');
+  assert.equal(B.pregameOf(before, g, TIP - 1), null, 'nothing to restore before tip-off');
+  assert.deepEqual(B.pregameOf(before, g, TIP), before['7']);
+  assert.equal(B.pregameOf({}, g, TIP), null);
+  assert.equal(B.pregameOf({7: {home: 0.6, away: 0.4, at: TIP + 1}}, g, TIP + 2), null, 'not from before the game');
+});
+
+test('a live card shows the price and edge from before tip-off, and bets at the live price', () => {
+  const g = G('2026-12-20T01:00Z', 'home', 0.69, {id: '7'});
+  const v = {g, r: row(g, 0.90, 0.95), pre: {home: 0.60, away: 0.45, at: TIP - 8 * 60e3}, amount: 2, liveBetting: true, hasKey: true, now: NOW};
+  const h = B.cardHTML(v);
+  assert.match(h, /<span class="gc-live">Live<\/span>/);
+  assert.match(h, /<small>before tip<\/small>/);
+  assert.match(h, /<td class="gc-c-model">69%<\/td><td class="gc-c-pm">60%<\/td>/);
+  assert.match(h, /Edge \+9/);
+  assert.match(h, /Before tip-off, the model rated COLG 9 points above Polymarket/);
+  assert.match(h, /price at 7:52 PM ET/);
+  assert.match(h, /<span class="gc-out-price">95¢<\/span>/, 'the button follows the live price');
+  assert.doesNotMatch(h, /<span class="gc-out-price">60¢/);
+  const small = B.cardHTML({...v, pre: {home: 0.66, away: 0.36, at: TIP - 1}});
+  assert.match(small, /Before tip-off, on COLG, the model was 3 points above Polymarket\./);
+  const same = B.cardHTML({...v, pre: {home: 0.69, away: 0.33, at: TIP - 1}});
+  assert.match(same, /Before tip-off, the model and Polymarket agreed on COLG: both 69%\./);
+  const down = B.cardHTML({...v, r: null, failed: true});
+  assert.match(down, /<td class="gc-c-pm">60%<\/td>/, 'still there when live prices fail');
 });
